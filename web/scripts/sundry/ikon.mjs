@@ -13,7 +13,7 @@ const telusuri = (d) => {
       const s = fs.readFileSync(p, 'utf8');
       for (const m of s.matchAll(/<Ikon\s[^>]*?nama=(?:"([\w-]+)"|\{([^}]*)\})/g))
         for (const n of (m[1] ?? m[2]).match(/[\w-]+/g) ?? []) if (ph[n]) dipakai.add(n);
-      if (/sundry\/katalog|ZonaPilih|form-pdf|home\/index/.test(p))
+      if (/sundry\/(katalog|daftarBaru)|ZonaPilih|form-pdf|home\/index/.test(p))
         for (const m of s.matchAll(/'([a-z][a-z0-9-]+)'/g)) if (ph[m[1]]) dipakai.add(m[1]);
       for (const m of s.matchAll(/ikon: '([\w-]+)'/g)) if (!ph[m[1]]) throw new Error('Ikon tidak ada: ' + m[1]);
     }

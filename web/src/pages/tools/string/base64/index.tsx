@@ -1,4 +1,4 @@
-import { tx } from 'sundry/tx';
+import { dwi, tx } from 'sundry/tx';
 import { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import ToolTextInput from '@components/input/ToolTextInput';
@@ -8,12 +8,14 @@ import { CardExampleType } from '@components/examples/ToolExamples';
 import { ToolComponentProps } from '@tools/defineTool';
 import { GetGroupsType } from '@components/options/ToolOptions';
 import { Box } from '@mui/material';
+import CheckboxWithDesc from '@components/options/CheckboxWithDesc';
 import SimpleRadio from '@components/options/SimpleRadio';
 import { InitialValuesType } from './types';
 import { useTranslation } from 'react-i18next';
 
 const initialValues: InitialValuesType = {
-  mode: 'encode'
+  mode: 'encode',
+  amanLink: false
 };
 
 const exampleCards: CardExampleType<InitialValuesType>[] = [
@@ -22,7 +24,7 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
     description: tx("This example shows how to encode a simple text using Base64."),
     sampleText: 'Hello, World!',
     sampleResult: 'SGVsbG8sIFdvcmxkIQ==',
-    sampleOptions: { mode: 'encode' }
+    sampleOptions: { mode: 'encode', amanLink: false }
   },
   {
     title: tx("Decode Base64-encoded data to UTF-8"),
@@ -30,7 +32,7 @@ const exampleCards: CardExampleType<InitialValuesType>[] = [
       tx("This example shows how to decode data that was encoded with Base64."),
     sampleText: 'SGVsbG8sIFdvcmxkIQ==',
     sampleResult: 'Hello, World!',
-    sampleOptions: { mode: 'decode' }
+    sampleOptions: { mode: 'decode', amanLink: false }
   }
 ];
 
@@ -40,7 +42,7 @@ export default function Base64({ title }: ToolComponentProps) {
   const [result, setResult] = useState<string>('');
 
   const compute = (optionsValues: InitialValuesType, input: string) => {
-    if (input) setResult(base64(input, optionsValues.mode === 'encode'));
+    setResult(base64(input, optionsValues.mode === 'encode', optionsValues.amanLink));
   };
 
   const getGroups: GetGroupsType<InitialValuesType> = ({
@@ -61,6 +63,14 @@ export default function Base64({ title }: ToolComponentProps) {
             checked={values.mode === 'decode'}
             title={t('base64.decode')}
           />
+          {values.mode === 'encode' && (
+            <CheckboxWithDesc
+              checked={!!values.amanLink}
+              onChange={(v) => updateField('amanLink', v)}
+              title={dwi('Aman untuk link', 'Safe for links')}
+              description={dwi('Memakai - dan _ sebagai ganti + dan /, tanpa = di akhir (base64url)', 'Uses - and _ instead of + and /, with no = at the end (base64url)')}
+            />
+          )}
         </Box>
       )
     }

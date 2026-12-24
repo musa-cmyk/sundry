@@ -3,6 +3,7 @@ import { useContext, useRef } from 'react';
 import InputHeader from '../InputHeader';
 import InputFooter from './InputFooter';
 import { useTranslation } from 'react-i18next';
+import { tinggiKotak } from 'sundry/tinggi';
 import { tx, dwi } from 'sundry/tx';
 import { useKirimanTeks } from 'sundry/masuk';
 import { terlaluBesar } from 'sundry/berkas';
@@ -35,7 +36,7 @@ export default function ToolTextInput({ value, onChange, title = tx('Input text'
     <Box component="section">
       <InputHeader title={title || t('toolTextInput.input')} />
       <TextField
-        value={value ?? ''} onChange={(e) => onChange(e.target.value)} multiline minRows={5} maxRows={14}
+        value={value ?? ''} onChange={(e) => onChange(e.target.value)} multiline {...tinggiKotak(value, 5, 14)}
         placeholder={placeholder || t('toolTextInput.placeholder')}
         inputProps={{
           'data-testid': 'text-input', 'aria-label': title,

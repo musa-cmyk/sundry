@@ -1,5 +1,5 @@
 """Membuka kembali setiap berkas hasil semua.mjs untuk memastikan tidak rusak dan isinya sesuai."""
-import glob, io, json, os, subprocess, sys, zipfile
+import glob, io, json, os, re, subprocess, sys, zipfile
 from PIL import Image
 import pikepdf
 
@@ -71,5 +71,14 @@ for p in sorted(glob.glob(D + "/*__[0-9]*.*")):
         salah = repr(e)
     if salah: gagal.append(alat)
     if salah or x not in ("txt", "json", "csv", "xml", "yaml", "tsv"): print("SALAH" if salah else "ok   ", alat, {k: v for k, v in i.items() if k != "teks"}, salah)
+# Jawaban alat hitung dan teks dibandingkan dengan yang seharusnya.
+H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "harapan.json"), encoding="utf8"))
+L = {r["alat"]: r for r in json.load(open(os.path.join(D, "laporan.json"), encoding="utf8"))["laporan"]}
+for alat, pola in H.items():
+    if alat not in L: continue
+    t = re.sub(r"[\u200b\ufeff]", "", L[alat].get("teks") or ""); t2 = re.sub(r"\n{2,}", "\n", t)
+    benar = bool(re.search(pola, t) or re.search(pola, t2))
+    print("ok   " if benar else "SALAH", alat, "" if benar else repr(t[:200]))
+    if not benar: gagal.append(alat)
 print(f"\n{len(gagal)} hasil bermasalah", gagal)
 sys.exit(bool(gagal))

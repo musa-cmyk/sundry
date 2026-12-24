@@ -170,6 +170,7 @@ export default function PasswordGenerator({ title }: ToolComponentProps) {
       compute={compute}
       resultComponent={
         <ToolTextResult
+          rahasia
           title={t('passwordGenerator.resultTitle')}
           value={result}
         />

@@ -1,6 +1,7 @@
 import i18n, { Namespace, ParseKeys, Resource } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { bahasa } from 'sundry/tx';
+import { teksBaru } from 'sundry/daftarBaru';
 
 export const validNamespaces = [
   'string', 'number', 'video', 'list', 'json', 'time', 'csv', 'pdf',
@@ -19,13 +20,14 @@ for (const [jalur, isi] of Object.entries(berkas)) {
   const [, bhs, ns] = jalur.match(/locales\/(\w+)\/(\w+)\.json$/)!;
   (resources[bhs] ??= {})[ns] = isi;
 }
+for (const b of ['id', 'en'] as const) (resources[b] ??= {}).baru = teksBaru(b);
 
 i18n.use(initReactI18next).init({
   resources: resources as Resource,
   lng: bahasa(),
   supportedLngs: ['id', 'en'],
   fallbackLng: 'en',
-  ns: [...validNamespaces],
+  ns: [...validNamespaces, 'baru'],
   defaultNS: 'translation',
   showSupportNotice: false,
   interpolation: { escapeValue: false }

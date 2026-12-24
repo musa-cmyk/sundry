@@ -8,7 +8,7 @@ import com.musacmyk.sundry.dwi
  */
 object StandarConfig {
     const val APP_ID = "sundry"
-    const val APP_NAME = "Sundry"
+    const val APP_NAME = "Olahin"
     const val OWNER = "musa-cmyk"
     const val REPO = "sundry"
 
@@ -33,8 +33,8 @@ object StandarConfig {
     // Support (used when meta/info.json can't be reached).
     const val DEFAULT_SAWERIA = "https://saweria.co/pixeldev"
     val DEFAULT_DONATION_MESSAGE get() = dwi(
-        "Sundry gratis, tanpa iklan, dan open source. Kalau aplikasi ini membantu, dukung pengembangannya supaya bisa terus diperbaiki dan diperbarui.",
-        "Sundry is free, has no ads and is open source. If it helps you, support its development so it can keep improving.",
+        "Olahin gratis, tanpa iklan, dan open source. Kalau aplikasi ini membantu, dukung pengembangannya supaya bisa terus diperbaiki dan diperbarui.",
+        "Olahin is free, has no ads and is open source. If it helps you, support its development so it can keep improving.",
     )
     val DONATION_NOTE get() = dwi("Dukungan ini untuk pengembangan aplikasi. Semua fitur tetap gratis.", "Your support goes to developing the app. Every feature stays free.")
 

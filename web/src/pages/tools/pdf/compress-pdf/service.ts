@@ -5,7 +5,7 @@ import { CompressionLevel, InitialValuesType } from './types';
 
 /**
  * Kompresi PDF tanpa Ghostscript. Berkas Ghostscript di OmniTools tidak menyebut lisensi maupun
- * asalnya dan diambil dari CDN pihak ketiga, jadi Sundry memakai cara sendiri dengan pdf-lib (MIT):
+ * asalnya dan diambil dari CDN pihak ketiga, jadi Olahin memakai cara sendiri dengan pdf-lib (MIT):
  * gambar di dalam PDF diperkecil dan disimpan ulang sebagai JPEG, sedangkan teks dan garis tidak disentuh.
  */
 const TINGKAT: Record<CompressionLevel, { sisi: number; mutu: number }> = {

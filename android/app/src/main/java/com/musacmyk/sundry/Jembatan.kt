@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import android.os.PersistableBundle
 import android.util.Base64
 import android.webkit.WebView
 import androidx.lifecycle.lifecycleScope
@@ -89,7 +90,7 @@ class Jembatan(private val act: MainActivity) {
                 val i = Intent(Intent.ACTION_VIEW).setDataAndType(uri, act.contentResolver.getType(uri) ?: p.optString("mime"))
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 if (runCatching { act.startActivity(i) }.isFailure) {
-                    throw Penyimpan.Galat(dwi("Belum ada aplikasi untuk membuka berkas ini. Berkasnya tetap tersimpan di Download/Sundry.", "No app can open this file. It is still saved in Download/Sundry."))
+                    throw Penyimpan.Galat(dwi("Belum ada aplikasi untuk membuka berkas ini. Berkasnya tetap tersimpan di Download/Olahin.", "No app can open this file. It is still saved in Download/Olahin."))
                 }
             }
             "bagikan" -> {
@@ -105,9 +106,14 @@ class Jembatan(private val act: MainActivity) {
                 val teks = p.getString("teks")
                 // Lewat batas ini Android menutup aplikasinya, jadi arahkan ke Simpan.
                 if (teks.length > 400_000) throw Penyimpan.Galat(dwi("Teksnya terlalu panjang untuk disalin. Pakai Simpan.", "The text is too long to copy. Use Save."))
-                klip().setPrimaryClip(ClipData.newPlainText("Sundry", teks))
+                val isi = ClipData.newPlainText("Olahin", teks)
+                if (p.optBoolean("rahasia")) {
+                    // Android 13 ke atas menyembunyikan isinya di pratinjau papan klip.
+                    isi.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+                }
+                klip().setPrimaryClip(isi)
             }
-            "salinBerkas" -> klip().setPrimaryClip(ClipData.newUri(act.contentResolver, "Sundry", milikSendiri(p.getString("uri"))))
+            "salinBerkas" -> klip().setPrimaryClip(ClipData.newUri(act.contentResolver, "Olahin", milikSendiri(p.getString("uri"))))
             "tempel" -> ok.put("teks", klip().primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(act)?.toString().orEmpty().take(2_000_000))
         }
         return ok
@@ -115,7 +121,7 @@ class Jembatan(private val act: MainActivity) {
 
     private fun klip() = act.getSystemService(ClipboardManager::class.java)
 
-    /** Hanya berkas yang ditulis Sundry sendiri yang boleh dibuka atau dibagikan dari halaman. */
+    /** Hanya berkas yang ditulis Olahin sendiri yang boleh dibuka atau dibagikan dari halaman. */
     private fun milikSendiri(s: String): Uri {
         val u = Uri.parse(s)
         require(u.scheme == "content" && (u.authority == "${act.packageName}.files" || u.authority == "media")) { "uri" }

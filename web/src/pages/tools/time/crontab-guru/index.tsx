@@ -1,4 +1,4 @@
-import { tx } from 'sundry/tx';
+import { dwi, tx } from 'sundry/tx';
 import React, { useState } from 'react';
 import ToolContent from '@components/ToolContent';
 import { ToolComponentProps } from '@tools/defineTool';
@@ -6,6 +6,7 @@ import ToolTextInput from '@components/input/ToolTextInput';
 import ToolTextResult from '@components/result/ToolTextResult';
 import { CardExampleType } from '@components/examples/ToolExamples';
 import { main } from './service';
+import SusunJadwal from './SusunJadwal';
 
 const initialValues = {};
 
@@ -58,11 +59,16 @@ export default function CrontabGuru({
       title={title}
       input={input}
       inputComponent={
-        <ToolTextInput
-          value={input}
-          onChange={setInput}
-          placeholder="e.g. 35 16 * * 0-5"
-        />
+        <>
+          <SusunJadwal pakai={setInput} />
+          <ToolTextInput
+            kode
+            title={dwi('Jadwal cron', 'Cron schedule')}
+            value={input}
+            onChange={setInput}
+            placeholder="35 16 * * 0-5"
+          />
+        </>
       }
       resultComponent={<ToolTextResult value={result} />}
       initialValues={initialValues}
@@ -70,7 +76,7 @@ export default function CrontabGuru({
       getGroups={null}
       setInput={setInput}
       compute={compute}
-      toolInfo={{ title: `What is a ${title}?`, description: longDescription }}
+      toolInfo={{ title: dwi('Apa itu cron?', 'What is cron?'), description: longDescription }}
     />
   );
 }

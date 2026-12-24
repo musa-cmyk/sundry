@@ -23,11 +23,11 @@ const klikAsli = HTMLAnchorElement.prototype.click;
 /** Nama berkas yang aman untuk semua HP. */
 export function rapikanNama(nama: string): string {
   const bersih = nama
-    .replace(/omni-?tools/gi, 'sundry')
+    .replace(/omni-?tools/gi, 'olahin')
     .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_')
     .trim()
     .replace(/^\.+/, '');
-  if (!bersih) return 'sundry';
+  if (!bersih) return 'olahin';
   if (bersih.length <= 120) return bersih;
   const titik = bersih.lastIndexOf('.');
   const ext = titik > 0 && bersih.length - titik < 12 ? bersih.slice(titik) : '';
@@ -79,7 +79,7 @@ function kirim(
   return kerja;
 }
 
-/** Menyimpan ke Download/Sundry. Di browser biasa: unduhan biasa. */
+/** Menyimpan ke Download/Olahin. Di browser biasa: unduhan biasa. */
 export async function simpan(blob: Blob, nama: string): Promise<void> {
   const uji = (window as unknown as { __hasil?: { nama: string; blob: Blob }[] })
     .__hasil;
@@ -128,9 +128,10 @@ export const bukaTersimpan = (t: Tersimpan) =>
 export const bagikanTersimpan = (t: Tersimpan) =>
   panggil('bagikan', { uri: t.uri, mime: t.mime });
 
-export async function salinTeks(teks: string): Promise<void> {
+/** `rahasia` membuat Android tidak menampilkan isinya di pratinjau papan klip. */
+export async function salinTeks(teks: string, rahasia = false): Promise<void> {
   if (diAndroid) {
-    await panggil('salinTeks', { teks });
+    await panggil('salinTeks', { teks, rahasia });
     void panggil('sukses');
   } else await papanKlipAsli?.writeText(teks);
 }
@@ -145,7 +146,7 @@ export function pasangPengalih(): void {
   const alihkan = (a: HTMLAnchorElement): boolean => {
     if (!a.hasAttribute('download') || !/^(blob|data):/.test(a.href))
       return false;
-    const nama = a.download || 'sundry';
+    const nama = a.download || 'olahin';
     // fetch() memegang isi blob sejak dipanggil, jadi tetap aman walau URL-nya langsung dicabut.
     fetch(a.href)
       .then((r) => r.blob())
@@ -176,14 +177,14 @@ export function pasangPengalih(): void {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
-        writeText: salinTeks,
+        writeText: (teks: string) => salinTeks(teks),
         write: async (isi: ClipboardItem[]) => {
           const item = isi[0];
           const jenis = item.types[0];
           const blob = await item.getType(jenis);
           const t = await kirim(
             blob,
-            'sundry.' + (jenis.split('/')[1] || 'png'),
+            'olahin.' + (jenis.split('/')[1] || 'png'),
             'klip'
           );
           await panggil('salinBerkas', { uri: t.uri });

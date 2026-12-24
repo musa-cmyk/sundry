@@ -51,7 +51,7 @@ object Updater {
         job = scope.launch {
             previous?.join() // a cancelled download may still be tidying up
             _state.value = State.Downloading(r.version, 0)
-            val target = File(dir(app), "Sundry-${r.version}.apk")
+            val target = File(dir(app), "Olahin-${r.version}.apk")
             try {
                 if (!(r.sha256 != null && target.exists() && sha256(target) == r.sha256)) {
                     dir(app).deleteRecursively()
@@ -124,7 +124,7 @@ object Updater {
         return md.digest().joinToString("") { "%02x".format(it) }
     }
 
-    /** False while Android doesn't yet allow Sundry to open the installer (asked once). */
+    /** False while Android doesn't yet allow Olahin to open the installer (asked once). */
     fun canInstall(context: Context) = context.packageManager.canRequestPackageInstalls()
 
     fun askPermission(context: Context) {

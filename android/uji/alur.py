@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uji Sundry di emulator, dalam mode pesawat: pembuka, pilih berkas, simpan, bagikan, terima kiriman,
+"""Uji Olahin di emulator, dalam mode pesawat: pembuka, pilih berkas, simpan, bagikan, terima kiriman,
 tema, bahasa, putar layar, tombol kembali, dan alat-alat berat. Pakai: alur.py <folder-apk> <folder-hasil>"""
 import base64, json, os, re, subprocess, sys, time, urllib.request
 import websocket
@@ -45,7 +45,7 @@ def cek(nama, ok, info=""):
     if not ok: gagal.append(nama); foto("GAGAL-" + re.sub(r"\W+", "-", nama))
 def atas(): return shell("dumpsys activity activities | grep -m1 -E 'topResumedActivity|ResumedActivity'").strip()
 def pilih_app(): return any(x in atas() for x in ("Chooser", "intentresolver", "Resolver"))
-def unduhan(): return shell("ls /sdcard/Download/Sundry 2>/dev/null").split("\n")
+def unduhan(): return shell("ls /sdcard/Download/Olahin 2>/dev/null").split("\n")
 
 class Halaman:
     """Bicara dengan halaman di dalam WebView (hanya build uji yang mengizinkannya)."""
@@ -105,7 +105,7 @@ class Halaman:
         s.js("document.querySelector('#simpan').click()")
         for _ in range(40):
             baru = [f for f in unduhan() if f and f not in lama and not f.startswith(".pending")]
-            if baru: time.sleep(1); adb("pull", f"/sdcard/Download/Sundry/{baru[0]}", f"{OUT}/hasil-{baru[0]}"); return baru[0]
+            if baru: time.sleep(1); adb("pull", f"/sdcard/Download/Olahin/{baru[0]}", f"{OUT}/hasil-{baru[0]}"); return baru[0]
             time.sleep(1)
 
 def mulai(tunggu_siap=True):
@@ -121,12 +121,23 @@ shell("settings put global hide_error_dialogs 1"); time.sleep(40); shell("am for
 shell("mkdir -p /sdcard/Download"); adb("push", f"{BERKAS}/foto.jpg", "/sdcard/Download/foto-uji.jpg")
 shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/foto-uji.jpg")
 print(shell("dumpsys package com.google.android.webview | grep -m1 versionName"))
-rilis = f"{APKDIR}/Sundry.apk"
+rilis = f"{APKDIR}/Olahin.apk"
 
 # 0. APK rilis bertanda tangan tetap terpasang dan terbuka
 if os.path.exists(rilis):
     print(adb("install", rilis, timeout=400)); shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(12)
-    ada = tunggu("Sundry", 40); foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(ada), atas()[-80:]); adb("uninstall", PKG)
+    ada = tunggu("Olahin", 40); foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(ada), atas()[-80:]); adb("uninstall", PKG)
+# 0b. Versi baru dipasang di atas versi lama yang benar-benar sudah dirilis: favorit dan pengaturan harus tetap ada
+lama = f"{APKDIR}/lama.apk"
+if os.path.exists(rilis) and os.path.exists(lama):
+    print(adb("install", lama, timeout=400)); shell(f"am start -W -n {PKG}/.MainActivity"); tunggu("Mau mengerjakan apa", 60)
+    versi = lambda: re.search(r"versionName=(\S+)", shell(f"dumpsys package {PKG}"))[1]
+    v1 = versi(); ketuk("Pakai tema gelap"); time.sleep(2); ketuk("PDF", persis=True) or ketuk("PDF"); ketuk("Gabung PDF"); time.sleep(3); ketuk("Tambah ke favorit"); time.sleep(2); foto("0c-lama")
+    shell("input keyevent BACK"); time.sleep(2); tutup()
+    print(adb("install", "-r", rilis, timeout=400)); v2 = versi(); cek("versi baru menimpa versi lama", v1 != v2, f"{v1} -> {v2}")
+    shell(f"am start -W -n {PKG}/.MainActivity"); ada = tunggu("Olahin", 60); time.sleep(3); foto("0d-baru")
+    cek("nama baru tampil", bool(ada)); cek("favorit tetap ada setelah pembaruan", bool(cari("Favorit")) and bool(cari("Gabung PDF"))); cek("tema tetap gelap setelah pembaruan", bool(cari("Pakai tema terang")))
+    adb("uninstall", PKG)
 print(adb("install", f"{APKDIR}/app-debug.apk", timeout=400))
 shell("cmd connectivity airplane-mode enable"); time.sleep(3)
 cek("mode pesawat aktif", "enabled" in shell("cmd connectivity airplane-mode"))
@@ -157,7 +168,7 @@ cek("foto selesai dikompres", bool(h.proses())); nama = h.simpan()
 def gambar(n):
     try: i = Image.open(f"{OUT}/hasil-{n}"); i.load(); return i.format, i.size, os.path.getsize(f"{OUT}/hasil-{n}")
     except Exception as e: return str(e)
-cek("hasil tersimpan di Download/Sundry dan bisa dibuka", bool(nama) and isinstance(gambar(nama), tuple) and gambar(nama)[2] < 1395296, (nama, gambar(nama)))
+cek("hasil tersimpan di Download/Olahin dan bisa dibuka", bool(nama) and isinstance(gambar(nama), tuple) and gambar(nama)[2] < 1395296, (nama, gambar(nama)))
 time.sleep(1); foto("3-tersimpan")
 h.js("[...document.querySelectorAll('#hasil button')].find(b => /Bagikan/.test(b.innerText)).click()"); time.sleep(6)
 cek("Bagikan membuka pilihan aplikasi", pilih_app(), atas()[-90:]); foto("4-bagikan"); shell("input keyevent BACK"); time.sleep(3)
@@ -219,6 +230,26 @@ alat("video/trim", "video.mp4")
 alat("video/compress", "video.mp4")
 alat("audio/change-speed", "audio.mp3")
 alat("converters/video-to-gif", "video.mp4")
+
+# 7b. Alat baru, masih dalam mode pesawat
+def tulis(*isi): return h.js("(" + """(isi) => { const k = [...document.querySelectorAll('#tool [data-testid=text-input], #tool [data-kolom]')];
+  isi.forEach((v, i) => { const e = k[i], s = Object.getOwnPropertyDescriptor(e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set; s.call(e, v); e.dispatchEvent(new Event('input', {bubbles: true})); }); return k.length }""" + f")({json.dumps(isi)})")
+def isi(): return h.js("[...document.querySelectorAll('[data-testid=text-result]')].map(e => e.value).join('\\n') || document.querySelector('#hasil')?.innerText || ''")
+for jalur, masuk, harap in (("number/persen", ("150.000", "20"), "120.000"), ("number/rumus", ("(25.000 × 3) + 10%",), "82.500"), ("time/format-tanggal", ("25 Desember 2026 14.30",), "Jumat, 25 Desember 2026"),
+        ("string/telepon", ("0812-3456-7890",), "+62 812"), ("string/teks-biner", ("Hai",), "01001000 01100001 01101001"), ("string/emoji", ("kucing",), "🐈"), ("image-generic/kode-warna", ("merah",), "#FF0000"), ("keamanan/otp", ("JBSW Y3DP EHPK 3PXP",), "Kode sekarang")):
+    h.log = []; h.buka(jalur); tulis(*masuk); time.sleep(2); t = isi(); cek(jalur, harap in t, repr(t[:120])); foto("9b-" + jalur.replace("/", "-"))
+h.buka("keamanan/kunci-teks"); tulis("rahasia 🌙", "sandi uji"); h.proses(60); kunci = isi(); cek("teks terkunci", kunci.startswith("OLAHIN1.600000."), kunci[:60])
+h.js("document.querySelector('[data-pilih=buka]').click()"); time.sleep(1); tulis(kunci, "sandi uji"); h.proses(60); cek("teks terbuka lagi", isi() == "rahasia 🌙", repr(isi()))
+h.buka("keamanan/otp"); tulis("JBSW Y3DP EHPK 3PXP"); time.sleep(1); h.js("document.querySelector('#salin').click()"); time.sleep(2); foto("9c-salin-rahasia")
+h.buka("keamanan/rsa"); cek("pasangan kunci RSA", bool(h.proses(90)) and "BEGIN PRIVATE KEY" in isi())
+h.buka("time/stopwatch"); h.js("document.querySelector('[data-pilih=turun]').click()"); time.sleep(1); tulis("", "0", "3"); h.js("document.querySelector('#utama').click()"); time.sleep(5); cek("hitung mundur selesai", "Waktu habis" in h.js("document.querySelector('#tool').innerText"))
+
+# 7c. Sidik berkas 500 MB lewat pemilih berkas Android
+shell("dd if=/dev/urandom of=/sdcard/Download/besar-uji.bin bs=1048576 count=500", timeout=400); benar = shell("sha256sum /sdcard/Download/besar-uji.bin", timeout=400).split()[0]
+h.buka("keamanan/sidik"); time.sleep(1); ketuk("Pilih berkas"); time.sleep(5)
+if not ketuk("besar-uji", 10): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("besar-uji", 10)
+t0 = time.time(); ok = h.tunggu(f"document.querySelector('#hasil')?.innerText.includes('{benar}')", 300)
+cek("sidik berkas 500 MB benar", bool(ok), f"{time.time() - t0:.0f} dtk, memori aplikasi {(re.search(r'TOTAL PSS:\\s+(\\d+)', shell('dumpsys meminfo ' + PKG)) or [0, '?'])[1]} KB"); foto("9d-sidik"); shell("rm /sdcard/Download/besar-uji.bin")
 
 # 8. Menerima berkas dari menu Bagikan aplikasi lain
 tutup(); baris = shell("content query --uri content://media/external/images/media --projection _id:_display_name")

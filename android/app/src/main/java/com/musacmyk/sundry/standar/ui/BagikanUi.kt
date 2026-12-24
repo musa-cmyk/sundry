@@ -42,7 +42,7 @@ fun BagikanDialog(version: String, onClose: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onClose,
-        title = { Text(dwi("Bagikan Sundry", "Share Sundry"), style = MaterialTheme.typography.titleLarge) },
+        title = { Text(dwi("Bagikan Olahin", "Share Olahin"), style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Option(

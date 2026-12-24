@@ -108,7 +108,7 @@ export default function ToolContent<T extends FormikValues, I>({
               </Lipat>
             )}
             {toolInfo?.title && toolInfo.description && (
-              <Lipat judul={toolInfo.title}>
+              <Lipat judul={toolInfo.title.replace(/^What is (?:an? )?(.+)\?$/, (_, n) => dwi(`Tentang ${n}`, `About ${n}`))}>
                 <Typography color="text.secondary">{toolInfo.description}</Typography>
               </Lipat>
             )}

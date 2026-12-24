@@ -1,29 +1,34 @@
-# Sundry
+# Olahin
 
-**134 alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
+**157 alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
 
 Dibuat oleh **musa-cmyk · Ruang Digital** · [☕ Dukung pengembangan](https://saweria.co/pixeldev) · Lisensi [GPL-3.0-or-later + NOTICE](#lisensi)
 
 Berbasis [OmniTools](https://github.com/iib0011/omni-tools) karya Ibrahima Gaye Coulibaly dan para kontributornya (lisensi MIT).
-Sundry adalah proyek terpisah, tidak berafiliasi dengan OmniTools.
+Gagasan sebagian alat dari [IT Tools](https://github.com/CorentinTh/it-tools) karya Corentin Thomasset; kodenya ditulis sendiri.
+Olahin adalah proyek terpisah, tidak berafiliasi dengan keduanya.
+
+> Dulu bernama **Sundry**. Versi 1.0.10 ke bawah bisa langsung diperbarui, dan favorit Anda tetap ada.
 
 ## Memasang
 
-1. Dari HP, unduh **[Sundry.apk](https://github.com/musa-cmyk/sundry/releases/latest/download/Sundry.apk)**.
+1. Dari HP, unduh **[Olahin.apk](https://github.com/musa-cmyk/sundry/releases/latest/download/Olahin.apk)**.
 2. Buka berkasnya, lalu izinkan **Instal dari sumber ini**.
 
 Perlu Android 8 atau lebih baru, dengan Android System WebView versi 100 ke atas (diperbarui lewat Play Store).
-Versi baru muncul di lonceng di dalam aplikasi. Sundry tidak dirilis di Play Store.
+Versi baru muncul di lonceng di dalam aplikasi. Olahin tidak dirilis di Play Store.
 
 ## Isinya
 
 - **Gambar:** kompres, ubah ukuran, potong, hapus latar foto orang, tanda air, kode QR, ambil tulisan dari gambar (Indonesia, Inggris, Arab), buka HEIC
 - **PDF:** gabung, pisah, putar, kompres, kunci, isi dan buat formulir, beri catatan, ubah ke PNG atau EPUB
 - **Video dan audio:** potong, kompres, gabung, putar, ubah kecepatan, ambil suara, buat GIF
-- **Teks, angka, waktu, daftar, CSV, JSON, XML:** puluhan pekerjaan kecil sehari-hari
+- **Teks, angka, dan waktu:** hitung diskon, kalkulator, ubah suhu, cari emoji, rapikan nomor telepon, gaya huruf, stopwatch, dan lainnya
+- **Keamanan:** uji kekuatan sandi, sidik berkas (SHA dan MD5), kunci teks dengan sandi, kode OTP, kode acak, kunci RSA
+- **Teknis:** olah CSV, JSON, dan XML
 
-Cari dengan kalimat biasa ("kecilkan foto"), simpan favorit, atau kirim berkas langsung dari aplikasi lain lewat **Bagikan → Sundry**.
-Hasilnya tersimpan di **Download/Sundry**. Bahasa Indonesia dan Inggris, tema terang dan gelap.
+Cari dengan kalimat biasa ("kecilkan foto"), simpan favorit, atau kirim berkas langsung dari aplikasi lain lewat **Bagikan → Olahin**.
+Hasilnya tersimpan di **Download/Olahin**. Bahasa Indonesia dan Inggris, tema terang dan gelap.
 
 ## Privasi
 
@@ -33,8 +38,16 @@ Aplikasi hanya memakai internet untuk memeriksa info dan versi baru di GitHub. T
 ## Batas yang perlu diketahui
 
 - Hapus latar hanya untuk foto **orang**.
-- Memproses video di HP lebih lambat daripada di laptop. Biarkan Sundry terbuka sampai selesai.
+- Memproses video di HP lebih lambat daripada di laptop. Biarkan Olahin terbuka sampai selesai.
 - Kompres PDF bekerja dengan mengecilkan gambar di dalamnya. PDF yang isinya hanya teks hampir tidak berubah ukurannya.
+
+## Keamanan alat kunci dan kode
+
+- Semua kode acak, kunci, dan undian memakai `crypto.getRandomValues`, tanpa sisa pembagian yang membuat hasilnya berat sebelah.
+- Kunci teks memakai AES-256-GCM. Kuncinya diturunkan dari sandi dengan PBKDF2-SHA256, 600.000 putaran.
+- Sandi, kunci, dan kode OTP tidak pernah disimpan, dan disembunyikan dari pratinjau papan klip di Android 13 ke atas.
+- MD5 dan SHA-1 hanya untuk mencocokkan berkas, bukan untuk keamanan.
+- Hasilnya diuji dengan contoh resmi NIST, RFC 4231, RFC 4648, dan RFC 6238.
 
 ## Yang berubah dari OmniTools
 
@@ -43,13 +56,14 @@ Asal: [iib0011/omni-tools](https://github.com/iib0011/omni-tools) commit
 
 **Ditambah**
 - Cangkang Android (`android/`): pemilih berkas, simpan ke Download, buka, bagikan, terima kiriman, pembaruan
+- 23 alat baru buatan sendiri: angka, waktu, teks, warna, dan keamanan
 - Tampilan baru untuk HP, pencarian dengan kalimat, terjemahan Indonesia penuh
 - Semua mesin dan data (FFmpeg, OCR, PDF, model) disertakan, jadi tidak ada yang diambil dari internet
 - Tombol **Proses** dan batas ukuran untuk pekerjaan berat, dengan kemajuan dan tombol batal
 
 **Diganti**
 
-| Di OmniTools | Di Sundry | Alasan |
+| Di OmniTools | Di Olahin | Alasan |
 |---|---|---|
 | Ghostscript WASM (kompres dan kunci PDF) | pdf-lib (`@cantoo/pdf-lib`, MIT) | Lisensi dan asal binernya tidak jelas |
 | `@imgly/background-removal` | MODNet (Apache-2.0) | Data latih modelnya hanya untuk nonkomersial |
@@ -87,7 +101,7 @@ APK rilis dibangun oleh [GitHub Actions](.github/workflows/build.yml) dan ditand
 
 ## Dukungan
 
-Sundry gratis dan semua fiturnya terbuka. Kalau membantu, dukung lewat [Saweria](https://saweria.co/pixeldev).
+Olahin gratis dan semua fiturnya terbuka. Kalau membantu, dukung lewat [Saweria](https://saweria.co/pixeldev).
 Masalah dan saran: [Issues](https://github.com/musa-cmyk/sundry/issues).
 
 ## Lisensi

@@ -98,7 +98,7 @@ fun NotifPanel(s: StandarState, onClose: () -> Unit) {
                     }
                 }
                 if (update == null && s.announcements.isEmpty()) {
-                    Text(dwi("Belum ada info baru. Sundry v${s.installedVersion} adalah versi terbaru yang diketahui.", "Nothing new. Sundry v${s.installedVersion} is the latest known version."),
+                    Text(dwi("Belum ada info baru. Olahin v${s.installedVersion} adalah versi terbaru yang diketahui.", "Nothing new. Olahin v${s.installedVersion} is the latest known version."),
                         fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.size(12.dp))
@@ -150,7 +150,7 @@ private fun UpdateActions(context: Context, update: ReleaseInfo) {
         }
         is Updater.State.Ready -> {
             Text(
-                if (asked) dwi("Izinkan \"Pasang aplikasi tidak dikenal\" untuk Sundry, kembali ke sini, lalu tekan Pasang.", "Allow \"Install unknown apps\" for Sundry, come back here, then tap Install.")
+                if (asked) dwi("Izinkan \"Pasang aplikasi tidak dikenal\" untuk Olahin, kembali ke sini, lalu tekan Pasang.", "Allow \"Install unknown apps\" for Olahin, come back here, then tap Install.")
                 else dwi("Pembaruan siap dipasang. Pengaturan dan favorit tetap tersimpan.", "The update is ready to install. Your settings and favourites are kept."),
                 fontSize = 13.sp, color = muted,
             )

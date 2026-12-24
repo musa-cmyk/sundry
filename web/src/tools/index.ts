@@ -10,6 +10,7 @@ import { timeTools } from '../pages/tools/time';
 import { pdfTools } from '../pages/tools/pdf';
 import { xmlTools } from '../pages/tools/xml';
 import { convertersTools } from '../pages/tools/converters';
+import { alatBaru } from '../pages/tools/baru';
 import type { DefinedTool } from './defineTool';
 
 export const tools: DefinedTool[] = [
@@ -24,5 +25,6 @@ export const tools: DefinedTool[] = [
   ...timeTools,
   ...audioTools,
   ...xmlTools,
-  ...convertersTools
+  ...convertersTools,
+  ...alatBaru
 ];

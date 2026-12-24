@@ -124,5 +124,5 @@ class Penyimpan(private val context: Context) {
     private fun penuh() = dwi("Penyimpanan HP penuh. Hapus beberapa berkas, lalu coba lagi.", "Your phone's storage is full. Delete some files and try again.")
     private fun umum() = dwi("Berkas gagal disimpan. Coba lagi.", "The file could not be saved. Try again.")
 
-    companion object { const val FOLDER = "Sundry" }
+    companion object { const val FOLDER = "Olahin" }
 }

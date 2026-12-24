@@ -26,7 +26,7 @@ export function tx(teks: string): string {
   return aktif === 'id' ? daftar[teks] ?? teks : teks;
 }
 
-/** Teks buatan Sundry sendiri: ditulis dua bahasa di tempat pemakaiannya. */
+/** Teks buatan Olahin sendiri: ditulis dua bahasa di tempat pemakaiannya. */
 export const dwi = (id: string, en: string): string =>
   aktif === 'id' ? id : en;
 

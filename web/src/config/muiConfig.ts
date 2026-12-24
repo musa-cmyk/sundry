@@ -1,6 +1,6 @@
 import { createTheme, Theme } from '@mui/material';
 
-/** Palet Sundry: kertas dingin, tinta biru-hitam, satu aksen kobalt. Sama dengan ui/Tema.kt di Android. */
+/** Palet Olahin: kertas dingin, tinta biru-hitam, satu aksen kobalt. Sama dengan ui/Tema.kt di Android. */
 const TERANG = {
   latar: '#F5F6F8', kertas: '#FFFFFF', lembut: '#ECEEF3', tinta: '#141A29',
   redup: '#5A6274', garis: '#DDE1E9', aksen: '#2747C7', diAksen: '#FFFFFF', aksenLembut: '#E6EBFB'

@@ -9,10 +9,10 @@ import com.musacmyk.sundry.dwi
 import com.musacmyk.sundry.MainActivity
 import java.io.File
 
-/** Passing Sundry on to a friend: the installed APK itself, or a link that downloads the newest one. */
+/** Passing Olahin on to a friend: the installed APK itself, or a link that downloads the newest one. */
 object Bagikan {
     /** Same address for every release (the release job always uploads the APK under this fixed name). */
-    const val LINK = "${StandarConfig.REPO_URL}/releases/latest/download/Sundry.apk"
+    const val LINK = "${StandarConfig.REPO_URL}/releases/latest/download/Olahin.apk"
 
     private fun dir(context: Context) = File(context.cacheDir, "bagikan")
 
@@ -23,7 +23,7 @@ object Bagikan {
     /** Copies the installed APK under a friendly name (receiving apps read it from there). Slow: call off the main thread. */
     fun prepareApk(context: Context, version: String): File {
         val src = installed(context)
-        val out = File(dir(context), "Sundry-$version.apk")
+        val out = File(dir(context), "Olahin-$version.apk")
         if (out.length() == src.length()) return out
         dir(context).deleteRecursively()
         dir(context).mkdirs()
@@ -43,23 +43,23 @@ object Bagikan {
                 clipData = ClipData.newRawUri(apk.name, uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             },
-            dwi("Kirim aplikasi Sundry", "Send the Sundry app"),
+            dwi("Kirim aplikasi Olahin", "Send the Olahin app"),
         )
     }
 
     fun sendLink(context: Context) {
         val text = dwi(
-            "Sundry, alat harian untuk gambar, PDF, video, audio, dan teks. Gratis dan bisa dipakai tanpa internet (Android 8 ke atas).\n\n" +
+            "Olahin, alat harian untuk gambar, PDF, video, audio, dan teks. Gratis dan bisa dipakai tanpa internet (Android 8 ke atas).\n\n" +
                 "Ketuk untuk mengunduh:\n$LINK\n\nSetelah selesai, buka berkasnya lalu izinkan \"Instal dari sumber ini\".",
-            "Sundry, everyday tools for images, PDF, video, audio and text. Free, and it works offline (Android 8 and up).\n\n" +
+            "Olahin, everyday tools for images, PDF, video, audio and text. Free, and it works offline (Android 8 and up).\n\n" +
                 "Tap to download:\n$LINK\n\nWhen it finishes, open the file and allow \"Install from this source\".",
         )
-        open(context, Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), dwi("Kirim link Sundry", "Send the Sundry link"))
+        open(context, Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), dwi("Kirim link Olahin", "Send the Olahin link"))
     }
 
     private fun open(context: Context, send: Intent, title: String) {
         val chooser = Intent.createChooser(send, title)
-            // Sundry accepts shared links itself; it makes no sense as a destination here.
+            // Olahin accepts shared links itself; it makes no sense as a destination here.
             .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, MainActivity::class.java)))
         context.startActivity(chooser)
     }

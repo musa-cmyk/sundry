@@ -2,15 +2,17 @@ import { describe, expect, it } from 'vitest';
 import type { TFunction } from 'i18next';
 import { ALAT, alatUntuk } from './katalog';
 import { akar, cari } from './cari';
+import { teksBaru } from './daftarBaru';
 import ikon from './ikon.json';
 import { rapikanNama } from './berkas';
 import { siapkanPerintah } from '../lib/ffmpeg';
 import { lepasPrediktor } from '../pages/tools/pdf/compress-pdf/service';
 import { susunParagraf } from '../pages/tools/pdf/pdf-to-epub/service';
 
-const namaId = Object.fromEntries(
+const namaId: Record<string, unknown> = Object.fromEntries(
   Object.entries(import.meta.glob<Record<string, unknown>>('../locales/id/*.json', { eager: true, import: 'default' })).map(([k, v]) => [k.match(/(\w+)\.json/)![1], v])
 );
+namaId.baru = teksBaru('id');
 const t = ((k: string) => {
   const [ns, jalur] = k.split(':');
   return jalur.split('.').reduce((o, x) => (o as Record<string, unknown>)?.[x], namaId[ns] as unknown) ?? k;
@@ -36,6 +38,9 @@ describe('katalog', () => {
 
 describe('pencarian kalimat biasa', () => {
   it.each([
+    ['diskon 20 persen', 'number/persen'], ['cek sidik berkas', 'keamanan/sidik'], ['nomor hp jadi +62', 'string/telepon'], ['kunci pesan pakai sandi', 'keamanan/kunci-teks'],
+    ['cek kekuatan password', 'keamanan/kekuatan-sandi'], ['cari emoji ketawa', 'string/emoji'], ['celsius ke fahrenheit', 'number/suhu'], ['angka romawi 2026', 'number/romawi'], ['kapan selesai koreksi', 'time/perkiraan-selesai'],
+    ['hitung mundur', 'time/stopwatch'], ['kalkulator', 'number/rumus'], ['huruf besar tiap kata', 'string/gaya-huruf'], ['kode warna hex', 'image-generic/kode-warna'], ['lorem ipsum', 'string/teks-contoh'], ['biner ke desimal', 'number/basis'], ['buat kode voucher', 'keamanan/kode-acak'],
     ['aku mau mengecilkan foto', 'image-generic/compress'], ['kecilin pdf', 'pdf/compress-pdf'], ['gabungin pdf jadi satu', 'pdf/merge-pdf'],
     ['potong lagu buat nada dering', 'audio/trim'], ['video jadi mp3', 'audio/extract-audio'], ['ambil suara dari video', 'audio/extract-audio'],
     ['hapus latar belakang foto', 'image-generic/remove-background'], ['bikin qr wifi', 'image-generic/qr-code'], ['foto jadi pdf', 'pdf/convert-to-pdf'],
@@ -53,7 +58,7 @@ describe('pencarian kalimat biasa', () => {
 
 describe('berkas', () => {
   it('nama berkas dirapikan', () => {
-    expect(rapikanNama('output-omni-tools.txt')).toBe('output-sundry.txt');
+    expect(rapikanNama('output-omni-tools.txt')).toBe('output-olahin.txt');
     expect(rapikanNama('a/b:c?.pdf')).toBe('a_b_c_.pdf');
     expect(rapikanNama('x'.repeat(200) + '.pdf')).toMatch(/^x+\.pdf$/);
   });

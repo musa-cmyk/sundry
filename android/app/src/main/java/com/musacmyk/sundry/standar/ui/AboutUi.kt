@@ -46,9 +46,14 @@ fun AboutDialog(version: String, onSupport: () -> Unit, onLicenses: () -> Unit, 
                     dwi("Berbasis OmniTools, karya Ibrahima Gaye Coulibaly dan para kontributornya (lisensi MIT).", "Based on OmniTools by Ibrahima Gaye Coulibaly and contributors (MIT licence)."),
                     fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 6.dp),
                 )
+                Text(
+                    dwi("Gagasan sebagian alat dari IT Tools karya Corentin Thomasset. Kodenya ditulis sendiri.", "The idea for some tools comes from IT Tools by Corentin Thomasset. The code is our own."),
+                    fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.padding(top = 4.dp),
+                )
                 Tautan("OmniTools (GitHub)") { open(context, StandarConfig.UPSTREAM_URL) }
+                Tautan("IT Tools (GitHub)") { open(context, "https://github.com/CorentinTh/it-tools") }
                 Tautan(dwi("Lisensi komponen", "Component licences"), onLicenses)
-                Tautan(dwi("Kode sumber Sundry (GitHub)", "Sundry source code (GitHub)")) { open(context, StandarConfig.REPO_URL) }
+                Tautan(dwi("Kode sumber Olahin (GitHub)", "Olahin source code (GitHub)")) { open(context, StandarConfig.REPO_URL) }
                 Tautan(dwi("Kode sumber komponen GPL dan LGPL", "Source of GPL and LGPL components")) { open(context, StandarConfig.REPO_URL + "/blob/main/SUMBER.md") }
                 Tautan(dwi("Lisensi: GPL-3.0-or-later", "Licence: GPL-3.0-or-later")) { open(context, StandarConfig.LICENSE_URL) }
                 Tautan(dwi("Ketentuan tambahan (NOTICE)", "Additional terms (NOTICE)")) { open(context, StandarConfig.NOTICE_URL) }

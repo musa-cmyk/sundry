@@ -79,7 +79,7 @@ class MainActivity : ComponentActivity() {
         val d = r.data?.takeIf { r.resultCode == Activity.RESULT_OK }
         val clip = d?.clipData
         val uris = if (clip != null) (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri } else listOfNotNull(d?.data)
-        // Hanya content://, supaya aplikasi lain tidak bisa menyodorkan berkas dalam Sundry sendiri.
+        // Hanya content://, supaya aplikasi lain tidak bisa menyodorkan berkas dalam Olahin sendiri.
         pilihan?.onReceiveValue(uris.filter { it.scheme == "content" }.toTypedArray())
         pilihan = null
     }
@@ -150,8 +150,8 @@ class MainActivity : ComponentActivity() {
         Column(Modifier.fillMaxSize().safeDrawingPadding().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp, androidx.compose.ui.Alignment.CenterVertically)) {
             Text(dwi("Perbarui Android System WebView", "Update Android System WebView"), style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
             Text(
-                dwi("Sundry memakai komponen ini untuk menjalankan alat-alatnya, dan versi di HP ini sudah terlalu lama. Perbarui, lalu buka Sundry lagi.",
-                    "Sundry uses this component to run its tools, and the version on this phone is too old. Update it, then open Sundry again."),
+                dwi("Olahin memakai komponen ini untuk menjalankan alat-alatnya, dan versi di HP ini sudah terlalu lama. Perbarui, lalu buka Olahin lagi.",
+                    "Olahin uses this component to run its tools, and the version on this phone is too old. Update it, then open Olahin again."),
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Button(onClick = {
@@ -278,7 +278,7 @@ class MainActivity : ComponentActivity() {
 
     fun tetap() { web?.removeCallbacks(paksaKeluar) }
 
-    /** Seperti tombol beranda, supaya pekerjaan masih ada kalau Sundry dibuka lagi. */
+    /** Seperti tombol beranda, supaya pekerjaan masih ada kalau Olahin dibuka lagi. */
     fun keluar() {
         tetap()
         moveTaskToBack(true)

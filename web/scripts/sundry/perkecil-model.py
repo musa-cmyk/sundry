@@ -21,6 +21,6 @@ g.initializer.extend(ubah)
 nodes = list(g.node)
 del g.node[:]
 g.node.extend(baru + nodes)
-m.metadata_props.add(key="asal", value="https://github.com/ZHKKKe/MODNet (Apache-2.0), ekspor ONNX: huggingface.co/Xenova/modnet; bobot disimpan 16-bit untuk Sundry")
+m.metadata_props.add(key="asal", value="https://github.com/ZHKKKe/MODNet (Apache-2.0), ekspor ONNX: huggingface.co/Xenova/modnet; bobot disimpan 16-bit untuk Olahin")
 onnx.checker.check_model(m)
 onnx.save(m, sys.argv[2])
