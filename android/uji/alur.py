@@ -50,12 +50,16 @@ class Halaman:
                 if h: break
             except Exception: pass
             time.sleep(1)
-        s.ws = websocket.create_connection(h[0]["webSocketDebuggerUrl"], suppress_origin=True, timeout=400); s.n = 0
+        s.ws = websocket.create_connection(h[0]["webSocketDebuggerUrl"], suppress_origin=True, timeout=400); s.n = 0; s.log = []
+        for d in ('Runtime.enable', 'Log.enable'): s.n += 1; s.ws.send(json.dumps({'id': s.n, 'method': d}))
     def js(s, kode):
         s.n += 1
         s.ws.send(json.dumps({"id": s.n, "method": "Runtime.evaluate", "params": {"expression": kode, "awaitPromise": True, "returnByValue": True, "userGesture": True}}))
         while True:
-            r = json.loads(s.ws.recv())
+            r = json.loads(s.ws.recv()); m = r.get("method", ""); q = r.get("params", {})
+            if m == "Runtime.consoleAPICalled" and q["type"] in ("error", "warning"): s.log.append(" ".join(str(a.get("description", a.get("value"))) for a in q["args"])[:500])
+            if m == "Runtime.exceptionThrown": s.log.append("PENGECUALIAN " + str(q["exceptionDetails"].get("exception", {}).get("description", q["exceptionDetails"].get("text")))[:500])
+            if m == "Log.entryAdded": s.log.append(q["entry"]["text"][:300] + " " + str(q["entry"].get("url")))
             if r.get("id") == s.n:
                 r = r.get("result", {})
                 if "exceptionDetails" in r: return "GALAT " + str(r["exceptionDetails"].get("exception", {}).get("description"))[:300]
@@ -113,7 +117,7 @@ rilis = f"{APKDIR}/Sundry.apk"
 # 0. APK rilis bertanda tangan tetap terpasang dan terbuka
 if os.path.exists(rilis):
     print(adb("install", rilis, timeout=400)); shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(12)
-    foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(cari("Sundry")), atas()[-80:]); adb("uninstall", PKG)
+    ada = tunggu("Sundry", 40); foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(ada), atas()[-80:]); adb("uninstall", PKG)
 print(adb("install", f"{APKDIR}/app-debug.apk", timeout=400))
 shell("cmd connectivity airplane-mode enable"); time.sleep(3)
 cek("mode pesawat aktif", "enabled" in shell("cmd connectivity airplane-mode"))
@@ -135,10 +139,11 @@ kotak = h.js("(() => { const e = document.querySelector('input[data-masukan]'); 
 atap = int((re.search(r'class="android.webkit.WebView"[^>]*bounds="\[\d+,(\d+)\]', ui()) or [0, 0])[1])
 shell(f"input tap {int(kotak[0]*kotak[2])} {int(kotak[1]*kotak[2]) + atap}"); time.sleep(5)
 cek("pemilih berkas Android terbuka", "documentsui" in atas().lower() or "picker" in atas().lower(), atas()[-90:]); foto("2b-pemilih")
-if not ketuk("foto-uji", 8):
+# Android 13 ke atas memakai pemilih foto; yang lama memakai aplikasi Berkas.
+if not ketuk("Photo taken", 8) and not ketuk("foto-uji", 8):
     ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("foto-uji", 10)
 time.sleep(4)
-cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.includes('foto-uji')", 20)))
+cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.match(/[^\\s]+\\.jpe?g/i)?.[0]", 20)), h.js("document.querySelector('#tool').innerText.slice(0,120)"))
 cek("foto selesai dikompres", bool(h.proses())); nama = h.simpan()
 def gambar(n):
     try: i = Image.open(f"{OUT}/hasil-{n}"); i.load(); return i.format, i.size, os.path.getsize(f"{OUT}/hasil-{n}")
@@ -150,9 +155,9 @@ cek("Bagikan membuka pilihan aplikasi", pilih_app(), atas()[-90:]); foto("4-bagi
 
 # 3. Putar layar dan keluar sebentar: pekerjaan tetap ada
 shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(4); foto("5-mendatar")
-cek("hasil masih ada setelah layar diputar", h.js("document.querySelector('#tool').innerText.includes('foto-uji')"))
+cek("hasil masih ada setelah layar diputar", h.js("document.querySelector('#simpan')?.disabled === false"))
 shell("settings put system user_rotation 0"); time.sleep(2); shell("input keyevent HOME"); time.sleep(4); shell(f"am start -n {PKG}/.MainActivity"); time.sleep(3)
-cek("hasil masih ada setelah keluar sebentar", h.js("document.querySelector('#tool').innerText.includes('foto-uji')"))
+cek("hasil masih ada setelah keluar sebentar", h.js("document.querySelector('#simpan')?.disabled === false"))
 
 # 4. Tombol kembali: alat, beranda, keluar
 h.js("history.length"); shell("input keyevent BACK"); time.sleep(2)
@@ -188,11 +193,12 @@ for layar, teks in (("notif", "Notifikasi"), ("dukung", "Saweria"), ("bagikan", 
     time.sleep(1)
 
 # 7. Alat berat, semuanya dalam mode pesawat
-def alat(jalur, *berkas, detik=300):
-    t = time.time(); h.buka(jalur); h.isi(*berkas); ok = h.proses(detik)
+def alat(jalur, *berkas, detik=150):
+    t = time.time(); h.log = []; h.buka(jalur); h.isi(*berkas); ok = h.proses(detik)
     n = h.simpan() if ok else None
     info = h.js("(document.querySelector('.notistack-SnackbarContainer')?.innerText || '') + ' ' + (document.querySelector('#hasil')?.innerText || '').slice(0, 150)")
     cek(f"{jalur}", bool(n) and os.path.getsize(f"{OUT}/hasil-{n}") > 20, f"{n} {time.time()-t:.0f} dtk {info!r}")
+    for x in h.log[:8]: print("   catatan:", x, flush=True)
     foto("9-" + jalur.replace("/", "-")); return n
 alat("pdf/merge-pdf", "dokumen.pdf", "dokumen.pdf")
 alat("pdf/compress-pdf", "dokumen.pdf")
@@ -212,7 +218,9 @@ cek("foto uji terdaftar di galeri", bool(idm), baris[:200])
 if idm:
     u = f"content://media/external/images/media/{idm[1]}"
     shell(f"am start -n {PKG}/.MainActivity -a android.intent.action.SEND -d {u} -t image/jpeg --eu android.intent.extra.STREAM {u} --grant-read-uri-permission"); time.sleep(6)
-    h = Halaman(); cek("kiriman diterima", bool(h.tunggu("document.body.innerText.includes('foto-uji')", 20)), h.js("document.body.innerText.slice(-200)")); foto("10-kiriman")
+    h = Halaman(); cek("kiriman diterima", bool(h.tunggu("document.body.innerText.includes('foto-uji')", 20)), repr(h.js("document.body.innerText.slice(-400)"))); foto("10-kiriman")
+    print(shell("logcat -d | grep -iE 'Permission Denial|SecurityException' | tail -4"))
+    h.js("document.querySelector('.MuiDrawer-root [data-alat]').click()"); cek("kiriman terisi di alat", bool(h.tunggu("document.querySelector('#tool img')?.naturalWidth > 100", 20)), h.js("location.pathname")); foto("10b-kiriman")
 
 # 9. Tidak ada jalan ke internet dari halaman alat
 shell("cmd connectivity airplane-mode disable"); time.sleep(8)

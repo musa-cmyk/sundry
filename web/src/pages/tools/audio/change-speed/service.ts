@@ -65,7 +65,7 @@ export async function changeAudioSpeed(
 
     return new File(
       [blob],
-      fileName.replace(/\.[^/.]+$/, `-${speed}x.${outputFormat}`),
+      `${input.name.replace(/\.[^/.]+$/, '')}-${speed}x.${outputFormat}`,
       { type: mimeType }
     );
   });
