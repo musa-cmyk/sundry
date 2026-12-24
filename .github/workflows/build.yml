@@ -14,13 +14,13 @@ concurrency:
 
 jobs:
   bangun:
-    name: Bangun dan uji semua alat
+    name: Bangun APK
     runs-on: ubuntu-latest
     outputs:
       bertanda: ${{ steps.kunci.outputs.ada }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -34,21 +34,6 @@ jobs:
       - name: Halaman alat (tipe, build, lisensi)
         working-directory: web
         run: npm ci && npm run build
-      - name: Uji satuan
-        working-directory: web
-        run: npx vitest run
-      - name: Coba semua alat dengan berkas nyata, tanpa internet
-        working-directory: web
-        env: { HASIL: /tmp/hasil, BATAS: "180000" }
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils > /dev/null
-          pip install -q pillow pikepdf
-          node uji/semua.mjs
-          python3 uji/periksa.py
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: hasil-alat, path: /tmp/hasil, retention-days: 7 }
-
       - name: Gabungkan lisensi pustaka Android, gagal kalau ada yang belum disetujui
         run: |
           chmod +x android/gradlew
@@ -96,6 +81,33 @@ jobs:
         if: steps.kunci.outputs.ada == 'ya'
         with: { name: rilis, path: out, retention-days: 7 }
 
+  alat:
+    name: Coba semua alat
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: web
+      - name: Uji satuan
+        working-directory: web
+        run: npx vitest run
+      - name: Coba semua alat dengan berkas nyata, tanpa internet
+        working-directory: web
+        env: { HASIL: /tmp/hasil, BATAS: "180000" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils mupdf-tools qpdf > /dev/null
+          pip install -q pillow pikepdf
+          node uji/semua.mjs
+          python3 uji/periksa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: hasil-alat, path: /tmp/hasil, retention-days: 7 }
+
   emulator:
     name: Uji di emulator Android
     needs: bangun
@@ -125,7 +137,7 @@ jobs:
 
   rilis:
     name: Terbitkan di Releases
-    needs: [ bangun, emulator ]
+    needs: [ bangun, alat, emulator ]
     if: github.ref == 'refs/heads/main' && needs.bangun.outputs.bertanda == 'ya'
     runs-on: ubuntu-latest
     permissions:
