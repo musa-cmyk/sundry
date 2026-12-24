@@ -148,11 +148,11 @@ kotak = h.js("(() => { const e = document.querySelector('input[data-masukan]'); 
 atap = int((re.search(r'class="android.webkit.WebView"[^>]*bounds="\[\d+,(\d+)\]', ui()) or [0, 0])[1])
 shell(f"input tap {int(kotak[0]*kotak[2])} {int(kotak[1]*kotak[2]) + atap}"); time.sleep(5)
 cek("pemilih berkas Android terbuka", "documentsui" in atas().lower() or "picker" in atas().lower(), atas()[-90:]); foto("2b-pemilih")
-# Android 13 ke atas memakai pemilih foto; yang lama memakai aplikasi Berkas.
-if not ketuk("Photo taken", 8) and not ketuk("foto-uji", 8):
+if not ketuk("foto-uji", 10):
     ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("foto-uji", 10)
-ketuk("Add (", 6); time.sleep(4)
-cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.match(/[^\\s]+\\.jpe?g/i)?.[0]", 20)), h.js("document.querySelector('#tool').innerText.slice(0,120)"))
+time.sleep(4)
+cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.includes('foto-uji.jpg')", 20)), h.js("document.querySelector('#tool').innerText.slice(0,120)"))
+print("   baca:", h.js("fetch(document.querySelector('#tool img').src).then(r => r.arrayBuffer()).then(b => b.byteLength, e => String(e))"), h.log[:5])
 cek("foto selesai dikompres", bool(h.proses())); nama = h.simpan()
 def gambar(n):
     try: i = Image.open(f"{OUT}/hasil-{n}"); i.load(); return i.format, i.size, os.path.getsize(f"{OUT}/hasil-{n}")

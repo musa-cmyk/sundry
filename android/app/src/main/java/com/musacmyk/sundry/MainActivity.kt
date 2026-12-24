@@ -209,7 +209,8 @@ class MainActivity : ComponentActivity() {
                 override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                     pilihan?.onReceiveValue(null)
                     pilihan = cb
-                    val i = Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    // Bukan GET_CONTENT: pemilih foto Android mengganti nama berkas menjadi angka, padahal nama itu dipakai untuk hasilnya.
+                    val i = Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                         .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
                     val jenis = jenisBerkas(p.acceptTypes)
                     i.type = jenis.singleOrNull() ?: "*/*"
