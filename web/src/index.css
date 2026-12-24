@@ -1,0 +1,5 @@
+
+/* Label di ujung penggeser tidak boleh keluar dari kartu. */
+.rc-slider-mark-text:first-child { transform: none !important; }
+.rc-slider-mark-text:last-child { transform: translateX(-100%) !important; }
+.rc-slider-with-marks { margin-bottom: 28px; }

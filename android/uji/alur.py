@@ -16,8 +16,16 @@ def adb(*a, timeout=180):
 def shell(c, **k): return adb("shell", c, **k)
 def foto(n):
     with open(f"{OUT}/{n}.png", "wb") as f: subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+def rapikan():
+    """Emulator yang baru menyala sering memunculkan "Pixel Launcher isn't responding" di atas aplikasi."""
+    for _ in range(4):
+        shell("uiautomator dump /sdcard/u.xml"); x = adb("exec-out", "cat", "/sdcard/u.xml")
+        m = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if "responding" not in x or not m: return x
+        shell(f"input tap {(int(m[1]) + int(m[3])) // 2} {(int(m[2]) + int(m[4])) // 2}"); time.sleep(2)
+    return x
 def ui():
-    shell("uiautomator dump /sdcard/u.xml"); return adb("exec-out", "cat", "/sdcard/u.xml")
+    return rapikan()
 def cari(teks, persis=False):
     p = re.escape(teks) if persis else r'[^"]*' + re.escape(teks) + r'[^"]*'
     m = re.search(r'(?:text|content-desc)="' + p + r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', ui())
@@ -71,6 +79,7 @@ class Halaman:
             if v and not str(v).startswith("GALAT"): return v
             time.sleep(1)
     def buka(s, jalur):
+        s.js("history.pushState({}, '', '/'); dispatchEvent(new PopStateEvent('popstate', {state: {}}))"); s.tunggu("!document.querySelector('#tool')", 10)
         s.js(f"history.pushState({{}}, '', '/{jalur}'); dispatchEvent(new PopStateEvent('popstate', {{state: {{}}}}))")
         return s.tunggu(f"location.pathname === '/{jalur}' && !!document.querySelector('#tool')", 20)
     def isi(s, *berkas):
@@ -108,7 +117,7 @@ def mulai(tunggu_siap=True):
 def tutup(): shell(f"am force-stop {PKG}"); time.sleep(2)
 
 adb("root"); time.sleep(5); adb("wait-for-device")
-shell("settings put global hide_error_dialogs 1"); time.sleep(20)
+shell("settings put global hide_error_dialogs 1"); time.sleep(40); shell("am force-stop com.google.android.apps.nexuslauncher"); shell("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS"); time.sleep(10); rapikan()
 shell("mkdir -p /sdcard/Download"); adb("push", f"{BERKAS}/foto.jpg", "/sdcard/Download/foto-uji.jpg")
 shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/foto-uji.jpg")
 print(shell("dumpsys package com.google.android.webview | grep -m1 versionName"))
@@ -124,7 +133,7 @@ cek("mode pesawat aktif", "enabled" in shell("cmd connectivity airplane-mode"))
 
 # 1. Animasi pembuka, direkam dari keadaan mati
 shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(10); tutup()
-shell("settings put global animator_duration_scale 1")
+shell("settings put global animator_duration_scale 1"); rapikan()
 rek = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 7 --size 540x1200 /sdcard/buka.mp4"]); time.sleep(1.5)
 shell(f"am start -n {PKG}/.MainActivity"); rek.wait(); adb("pull", "/sdcard/buka.mp4", f"{OUT}/buka.mp4")
 shell("settings put global animator_duration_scale 0")
@@ -134,7 +143,7 @@ foto("1-beranda")
 cek("tidak ada yang lebih lebar dari layar", h.js("document.documentElement.scrollWidth <= innerWidth"), h.js("[document.documentElement.scrollWidth, innerWidth].join('/')"))
 
 # 2. Memilih berkas lewat pemilih Android, menyimpan, membagikan
-h.buka("image-generic/compress"); time.sleep(1); foto("2-alat")
+h.buka("image-generic/compress"); time.sleep(1); rapikan(); foto("2-alat")
 kotak = h.js("(() => { const e = document.querySelector('input[data-masukan]'); const r = (e.closest('label') ?? e.parentElement.querySelector('button') ?? e.parentElement).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, devicePixelRatio, screen.height * devicePixelRatio, innerHeight * devicePixelRatio] })()")
 atap = int((re.search(r'class="android.webkit.WebView"[^>]*bounds="\[\d+,(\d+)\]', ui()) or [0, 0])[1])
 shell(f"input tap {int(kotak[0]*kotak[2])} {int(kotak[1]*kotak[2]) + atap}"); time.sleep(5)
@@ -217,7 +226,8 @@ idm = re.search(r"_id=(\d+), _display_name=foto-uji", baris)
 cek("foto uji terdaftar di galeri", bool(idm), baris[:200])
 if idm:
     u = f"content://media/external/images/media/{idm[1]}"
-    shell(f"am start -n {PKG}/.MainActivity -a android.intent.action.SEND -d {u} -t image/jpeg --eu android.intent.extra.STREAM {u} --grant-read-uri-permission"); time.sleep(6)
+    # Bukan sebagai root: Android menolak izin baca yang diberikan oleh root.
+    shell(f"su shell am start -n {PKG}/.MainActivity -a android.intent.action.SEND -d {u} -t image/jpeg --eu android.intent.extra.STREAM {u} --grant-read-uri-permission"); time.sleep(6)
     h = Halaman(); cek("kiriman diterima", bool(h.tunggu("document.body.innerText.includes('foto-uji')", 20)), repr(h.js("document.body.innerText.slice(-400)"))); foto("10-kiriman")
     print(shell("logcat -d | grep -iE 'Permission Denial|SecurityException' | tail -4"))
     h.js("document.querySelector('.MuiDrawer-root [data-alat]').click()"); cek("kiriman terisi di alat", bool(h.tunggu("document.querySelector('#tool img')?.naturalWidth > 100", 20)), h.js("location.pathname")); foto("10b-kiriman")

@@ -11,7 +11,7 @@ import { diAndroid } from './native';
 import { CustomSnackBarContext } from '../contexts/CustomSnackBarContext';
 import { useLocation } from 'react-router-dom';
 
-const LACI = { sx: { borderRadius: '24px 24px 0 0', maxHeight: '82vh', px: 2.5, pt: 2.5, pb: 3, maxWidth: 640, mx: 'auto' } };
+const LACI = { sx: { borderRadius: '24px 24px 0 0', maxHeight: '82vh', px: 2.5, pt: 2.5, pb: 3, maxWidth: 640, mx: 'auto', '& > *': { flexShrink: 0 } } };
 
 /** Setelah menyimpan: tempat berkasnya, tombol Buka dan Bagikan. */
 export function LembarTersimpan() {
