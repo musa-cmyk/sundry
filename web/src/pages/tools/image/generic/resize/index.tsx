@@ -202,13 +202,7 @@ export default function ResizeImage({ title }: ToolComponentProps) {
           value={input}
           onChange={setInput}
           type="image"
-          accept={[
-            'image/jpeg',
-            'image/png',
-            'image/svg+xml',
-            'image/gif',
-            'image/webp'
-          ]}
+          accept={['image/*']}
           title={t('resize.inputTitle')}
         />
       }

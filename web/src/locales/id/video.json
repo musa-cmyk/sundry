@@ -46,7 +46,7 @@
     "description": "Perkecil video dengan menurunkan resolusinya (240p, 480p, 720p, dan lainnya). Mendukung MP4, WebM, OGG, dan format umum lainnya.",
     "inputTitle": "Video asal",
     "loadingText": "Mengompres video…",
-    "lossless": "Tanpa penurunan",
+    "lossless": "Utuh",
     "quality": "Mutu (CRF)",
     "resolution": "Resolusi",
     "resultTitle": "Video terkompres",

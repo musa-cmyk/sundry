@@ -1,1 +1,8 @@
 @import '@fontsource-variable/schibsted-grotesk/index.css';
+
+/* Penggeser rc-slider: warna aplikasi, dan label di ujung tidak keluar dari kartu. */
+.rc-slider-track, .rc-slider-handle { background-color: #2747c7 !important; }
+.rc-slider-handle, .rc-slider-dot-active { border-color: #2747c7 !important; opacity: 1 !important; }
+.rc-slider-mark-text { white-space: nowrap; }
+.rc-slider-mark-text:first-child { transform: none !important; }
+.rc-slider-mark-text:last-child { transform: translateX(-100%) !important; }

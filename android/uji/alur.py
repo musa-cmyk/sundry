@@ -151,7 +151,7 @@ cek("pemilih berkas Android terbuka", "documentsui" in atas().lower() or "picker
 # Android 13 ke atas memakai pemilih foto; yang lama memakai aplikasi Berkas.
 if not ketuk("Photo taken", 8) and not ketuk("foto-uji", 8):
     ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("foto-uji", 10)
-time.sleep(4)
+ketuk("Add (", 6); time.sleep(4)
 cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.match(/[^\\s]+\\.jpe?g/i)?.[0]", 20)), h.js("document.querySelector('#tool').innerText.slice(0,120)"))
 cek("foto selesai dikompres", bool(h.proses())); nama = h.simpan()
 def gambar(n):

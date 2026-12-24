@@ -85,7 +85,7 @@ export default function ImageToText({ title }: ToolComponentProps) {
         <ToolImageInput
           value={input}
           onChange={setInput}
-          accept={['image/jpeg', 'image/png', 'image/webp', 'image/bmp']}
+          accept={['image/*']}
           title={t('imageToText.inputTitle')}
         />
       }

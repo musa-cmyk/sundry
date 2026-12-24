@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -55,6 +56,8 @@ fun Pembuka(siap: Boolean, onSelesai: () -> Unit) {
 
     LaunchedEffect(lewati) {
         val tenang = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        // Bingkai pertama lambat karena halaman sedang disiapkan; mulai setelahnya supaya gerakannya terlihat utuh.
+        if (!lewati && !tenang) repeat(3) { withFrameNanos { } }
         if (lewati || tenang) t.snapTo(1f) else t.animateTo(1f, tween(LAMA, easing = LinearEasing))
         tamat = true
     }

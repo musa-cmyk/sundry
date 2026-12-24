@@ -8,6 +8,8 @@ import { isAcceptedFile } from '../../hooks/useFileDrop';
 import { Bingkai, JenisMasukan, ZonaPilih } from './ZonaPilih';
 import { terlaluBesar, ukuranTeks } from 'sundry/berkas';
 import { useKirimanBerkas } from 'sundry/masuk';
+import { heicKeJpeg } from '../../lib/heic';
+import { dwi } from 'sundry/tx';
 import { useTranslation } from 'react-i18next';
 
 interface Props extends BaseFileInputProps {
@@ -23,6 +25,7 @@ const EKSTENSI: Record<JenisMasukan, RegExp> = {
 export default function BaseFileInput({ value, onChange, accept, title, children, type }: Props) {
   const { t } = useTranslation();
   const [preview, setPreview] = useState<string | null>(null);
+  const [menyiapkan, setMenyiapkan] = useState(false);
   const pilih = useRef<HTMLInputElement>(null);
   const { showSnackBar } = useContext(CustomSnackBarContext);
 
@@ -41,6 +44,14 @@ export default function BaseFileInput({ value, onChange, accept, title, children
       return showSnackBar(t('toolMultipleInput.invalidFileType'), 'error');
     const besar = terlaluBesar([file]);
     if (besar) return showSnackBar(besar, 'error');
+    if (type === 'image' && /hei[cf]/i.test(file.type + file.name)) {
+      // Foto iPhone: diubah dulu ke JPG, karena WebView Android tidak bisa membukanya.
+      setMenyiapkan(true);
+      return void heicKeJpeg(file)
+        .then(onChange)
+        .catch(() => showSnackBar(dwi('Foto HEIC ini tidak bisa dibuka.', 'This HEIC photo could not be opened.'), 'error'))
+        .finally(() => setMenyiapkan(false));
+    }
     onChange(umum && type === 'pdf' ? new File([file], file.name, { type: 'application/pdf' }) : file);
   };
   useKirimanBerkas(
@@ -59,7 +70,10 @@ export default function BaseFileInput({ value, onChange, accept, title, children
           <InputFooter handleImport={buka} handleClear={() => onChange(null)} terisi />
         </>
       ) : (
-        <ZonaPilih type={type} onClick={buka} />
+        <>
+          <ZonaPilih type={type} onClick={buka} />
+          {menyiapkan && <Typography role="status" variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>{dwi('Membuka foto HEIC…', 'Opening the HEIC photo…')}</Typography>}
+        </>
       )}
       <input
         ref={pilih} hidden type="file" accept={accept.join(',')} data-masukan={type}
