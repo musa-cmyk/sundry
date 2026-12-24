@@ -122,8 +122,8 @@ def sidik_besar(h):
     shell(f"dd if=/dev/urandom of={F} bs=1048576 count=500", timeout=400); benar = shell(f"sha256sum {F}", timeout=400).split()[0]
     h.buka("keamanan/sidik"); time.sleep(1); pid = shell(f"pidof {PKG}").strip()
     ketuk("Pilih berkas"); time.sleep(5)
-    if not cari("besar-uji"): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3)
-    foto("9d-pemilih"); ketemu = ketuk("besar-uji", 15); t0 = time.time(); time.sleep(3)
+    if not cari("besar-uji.bin", persis=True): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3)
+    foto("9d-pemilih"); ketemu = ketuk("besar-uji.bin", 15, persis=True); t0 = time.time(); time.sleep(3)
     cek("berkas besar terpilih", ketemu and PKG in atas(), atas()[-90:])
     foto("9d-sidik-mulai"); ok = False; diam = 0
     h.ws.settimeout(15)
