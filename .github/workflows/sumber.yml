@@ -1,6 +1,6 @@
 name: Arsip kode sumber GPL dan LGPL
 
-# Menyimpan kode sumber persis dari komponen biner yang dipakai (lihat SUMBER.md).
+# Menyimpan kode sumber persis dari komponen biner yang ikut di dalam APK (lihat SUMBER.md).
 on:
   workflow_dispatch:
   push:
