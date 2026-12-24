@@ -1,0 +1,43 @@
+{
+  "xmlBeautifier": {
+    "description": "Rapikan XML dengan indentasi yang benar.",
+    "indentation": "Indentasi",
+    "inputTitle": "XML asal",
+    "resultTitle": "XML rapi",
+    "shortDescription": "Rapikan kode XML",
+    "title": "Rapikan XML",
+    "options": {
+      "title": "Pengaturan",
+      "preserveAttributesTitle": "Pertahankan atribut",
+      "preserveAttributesDesc": "Pertahankan format dan urutan atribut aslinya."
+    },
+    "toolInfo": {
+      "description": "Merapikan XML dengan indentasi dan spasi yang benar supaya mudah dibaca.",
+      "title": "Rapikan XML"
+    },
+    "useSpaces": "Pakai spasi",
+    "useSpacesDescription": "Indentasi hasil memakai spasi",
+    "useTabs": "Pakai tab",
+    "useTabsDescription": "Indentasi hasil memakai tab."
+  },
+  "xmlValidator": {
+    "description": "Periksa susunan XML.",
+    "placeholder": "Tempel atau buka XML di sini…",
+    "shortDescription": "Periksa kesalahan pada XML",
+    "title": "Periksa XML",
+    "toolInfo": {
+      "description": "Memeriksa apakah susunan XML sudah benar dan menunjukkan kesalahannya kalau ada.",
+      "title": "Periksa XML"
+    }
+  },
+  "xmlViewer": {
+    "description": "Lihat susunan XML dalam bentuk pohon.",
+    "inputTitle": "XML asal",
+    "resultTitle": "Pohon XML",
+    "title": "Lihat XML",
+    "toolInfo": {
+      "description": "Menampilkan XML dalam bentuk pohon bertingkat supaya susunannya mudah dipahami.",
+      "title": "Lihat XML"
+    }
+  }
+}

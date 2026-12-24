@@ -1,0 +1,70 @@
+{
+  "changeSpeed": {
+    "description": "Ubah kecepatan putar berkas audio. Percepat atau perlambat tanpa mengubah tinggi nada.",
+    "inputTitle": "Audio asal",
+    "newAudioSpeed": "Kecepatan baru",
+    "outputFormat": "Format hasil",
+    "resultTitle": "Audio hasil",
+    "settingSpeed": "Mengatur kecepatan",
+    "shortDescription": "Ubah kecepatan berkas audio",
+    "speedDescription": "Pengali kecepatan: 2 berarti dua kali lebih cepat",
+    "title": "Ubah kecepatan audio"
+  },
+  "extractAudio": {
+    "description": "Ambil suara dari berkas video.",
+    "extractingAudio": "Mengambil audio",
+    "inputTitle": "Video asal",
+    "outputFormat": "Format hasil",
+    "outputFormatDescription": "Pilih format audio hasilnya.",
+    "resultTitle": "Audio hasil",
+    "shortDescription": "Ambil suara dari video (MP4, MOV, dan lainnya) menjadi AAC, MP3, atau WAV.",
+    "title": "Ambil audio dari video",
+    "toolInfo": {
+      "description": "Mengambil suara dari berkas video. Format hasilnya bisa AAC, MP3, atau WAV.",
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "mergeAudio": {
+    "description": "Sambungkan beberapa audio menjadi satu berkas sesuai urutan.",
+    "inputTitle": "Audio asal",
+    "longDescription": "Menggabungkan beberapa berkas audio menjadi satu sesuai urutan pemilihan. Mendukung MP3, AAC, WAV, dan format umum lainnya.",
+    "outputFormat": "Format hasil",
+    "resultTitle": "Audio gabungan",
+    "shortDescription": "Gabungkan beberapa audio menjadi satu (MP3, AAC, WAV).",
+    "title": "Gabung audio",
+    "toolInfo": {
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "trim": {
+    "description": "Potong audio dengan menentukan waktu mulai dan selesai secara rinci.",
+    "endTime": "Waktu selesai",
+    "endTimeDescription": "Waktu selesai dalam format JJ:MM:DD.mmm (misalnya 00:01:30.450)",
+    "inputTitle": "Audio asal",
+    "longDescription": "Memotong audio dengan menentukan waktu mulai dan selesai. Cocok untuk mengambil bagian tertentu, membuang bagian yang tidak perlu, atau membuat nada dering.",
+    "outputFormat": "Format hasil",
+    "resultTitle": "Audio terpotong",
+    "shortDescription": "Ambil bagian tertentu dari audio (MP3, AAC, WAV).",
+    "startTime": "Waktu mulai",
+    "startTimeDescription": "Waktu mulai dalam format JJ:MM:DD.mmm (misalnya 00:00:30.820)",
+    "timeSettings": "Pengaturan waktu",
+    "title": "Potong audio",
+    "toolInfo": {
+      "longDescription": "Memotong audio dengan menentukan waktu mulai dan selesai. Cocok untuk mengambil bagian tertentu, membuang bagian yang tidak perlu, atau membuat nada dering.",
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "loop": {
+    "description": "Buat audio berulang dari satu audio.",
+    "inputTitle": "Audio asal",
+    "loops": "Pengulangan",
+    "numberOfLoops": "Jumlah pengulangan",
+    "resultTitle": "Audio berulang",
+    "shortDescription": "Buat audio yang berulang",
+    "title": "Ulangi audio",
+    "toolInfo": {
+      "description": "Mengulang audio beberapa kali menjadi satu berkas. Jumlah pengulangannya bisa ditentukan.",
+      "title": "Apa itu {{title}}?"
+    }
+  }
+}

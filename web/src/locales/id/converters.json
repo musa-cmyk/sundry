@@ -1,0 +1,57 @@
+{
+  "audioConverter": {
+    "description": "Ubah berkas audio dari satu format ke format lain.",
+    "inputTitle": "Audio asal",
+    "longDescription": "Alat ini mengubah berkas audio dari satu format ke format lain dan mendukung banyak format audio.",
+    "outputFormat": "Format hasil",
+    "outputFormatDescription": "Pilih format audio hasil",
+    "outputTitle": "Audio hasil",
+    "shortDescription": "Ubah berkas audio ke berbagai format.",
+    "title": "Pengubah Audio"
+  },
+  "convertToJPG": {
+    "description": "Ubah berbagai format gambar ke JPG. Mutu dan warna latarnya bisa diatur.",
+    "failedToConvert": "Gambar gagal diubah ke JPG. Silakan coba lagi.",
+    "inputTitle": "Gambar asal",
+    "options": {
+      "colorDescription": "Warna latar (untuk gambar transparan)",
+      "quality": "Mutu hasil:",
+      "qualityDescription": "Nilai besar berarti mutu lebih baik dan berkas lebih besar",
+      "title": "Pengaturan"
+    },
+    "resultTitle": "Gambar JPG",
+    "shortDescription": "Ubah gambar ke JPG",
+    "title": "Gambar ke JPG"
+  },
+  "convertToWebp": {
+    "description": "Ubah berbagai format gambar ke WebP. Mutu dan warna latarnya bisa diatur.",
+    "failedToConvert": "Gambar gagal diubah ke WebP. Silakan coba lagi.",
+    "inputTitle": "Gambar asal",
+    "options": {
+      "colorDescription": "Warna latar (untuk gambar transparan)",
+      "quality": "Mutu hasil:",
+      "qualityDescription": "Nilai besar berarti mutu lebih baik dan berkas lebih besar",
+      "title": "Pengaturan"
+    },
+    "resultTitle": "Gambar WebP",
+    "shortDescription": "Ubah gambar ke WebP",
+    "title": "Gambar ke WebP"
+  },
+  "videoToGif": {
+    "description": "Ubah video menjadi animasi GIF. Bagian video yang diambil bisa ditentukan.",
+    "inputTitle": "Video asal",
+    "options": {
+      "endTime": "Waktu selesai",
+      "high": "Tinggi",
+      "low": "Rendah",
+      "mid": "Sedang",
+      "quality": "Mutu",
+      "startTime": "Waktu mulai",
+      "timestamps": "Waktu",
+      "ultra": "Sangat tinggi"
+    },
+    "resultTitle": "GIF hasil",
+    "shortDescription": "Ubah video menjadi animasi GIF",
+    "title": "Video ke GIF"
+  }
+}

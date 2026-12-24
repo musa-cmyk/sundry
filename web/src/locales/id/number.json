@@ -1,0 +1,223 @@
+{
+  "arithmeticSequence": {
+    "commonDifferenceDescription": "Selisih antarsuku (d)",
+    "description": "Buat barisan aritmetika.",
+    "firstTermDescription": "Suku pertama (a₁)",
+    "numberOfTermsDescription": "Jumlah suku (n)",
+    "outputFormat": "Format hasil",
+    "resultTitle": "Barisan hasil",
+    "separatorDescription": "Pemisah antarsuku",
+    "sequenceParameters": "Pengaturan barisan",
+    "shortDescription": "Buat barisan aritmetika",
+    "title": "Barisan aritmetika",
+    "toolInfo": {
+      "description": "Barisan aritmetika adalah barisan bilangan yang selisih antarsukunya selalu sama. Selisih itu disebut beda. Jika suku pertama (a₁) dan beda (d) diketahui, setiap suku didapat dengan menambahkan beda ke suku sebelumnya.",
+      "title": "Apa itu barisan aritmetika?"
+    }
+  },
+  "byteConverter": {
+    "description": "Ubah satuan data antara sistem SI (desimal) dan IEC (biner). Bisa banyak baris sekaligus.",
+    "inputTitle": "Nilai asal",
+    "outputTitle": "Nilai hasil",
+    "shortDescription": "Ubah satuan data: KB, MB, GB, dan lainnya",
+    "title": "Pengubah satuan data",
+    "unit": {
+      "from": "Pilih satuan nilai asal (misalnya KB, MB, GiB).",
+      "precision": "Jumlah angka di belakang koma.",
+      "title": "Pengaturan",
+      "to": "Pilih satuan hasil."
+    }
+  },
+  "generate": {
+    "arithmeticSequenceOption": "Pengaturan deret",
+    "description": "Buat deret angka sesuai pengaturan Anda.",
+    "numberOfElementsDescription": "Jumlah angka dalam deret.",
+    "resultTitle": "Deret angka",
+    "separator": "Pemisah",
+    "separatorDescription": "Tanda pemisah antarangka.",
+    "shortDescription": "Buat angka acak dalam rentang tertentu",
+    "startSequenceDescription": "Angka pertama deret.",
+    "stepDescription": "Selisih antarangka",
+    "title": "Buat deret",
+    "toolInfo": {
+      "description": "Membuat deret angka. Angka awal, selisih, dan jumlah angkanya bisa ditentukan.",
+      "title": "Buat deret angka"
+    }
+  },
+  "numberToWords": {
+    "description": "Ubah angka menjadi kata. Bahasanya mengikuti bahasa aplikasi.",
+    "inputTitle": "Angka",
+    "options": {
+      "title": "Pengaturan",
+      "uppercase": "Huruf besar",
+      "uppercaseDescription": "Tampilkan dengan huruf besar, seperti pada kuitansi, cek, dan surat resmi.",
+      "useAnd": "Pakai kata \"and\"",
+      "useAndDescription": "Sisipkan \"and\" pada tempatnya (hanya berlaku untuk bahasa Inggris, misalnya \"One Hundred and Twenty\")."
+    },
+    "outputTitle": "Terbilang",
+    "shortDescription": "Ubah angka menjadi terbilang",
+    "title": "Angka ke terbilang",
+    "toolInfo": {
+      "description": "Mengubah angka menjadi tulisan (terbilang). Bahasanya mengikuti bahasa aplikasi. Tulis satu angka per baris untuk mengubah beberapa angka sekaligus.",
+      "title": "Apa itu Angka ke terbilang?"
+    }
+  },
+  "ohmsLaw": {
+    "description": "Hitung tegangan, arus, dan hambatan",
+    "longDescription": "Kalkulator ini memakai Hukum Ohm (V = I × R) untuk mencari tegangan (V), arus (I), atau hambatan (R) kalau dua nilai lainnya diketahui. Cocok untuk siswa dan penghobi elektronika.",
+    "shortDescription": "Hitung tegangan, arus, atau hambatan dengan Hukum Ohm",
+    "title": "Hukum Ohm"
+  },
+  "randomNumberGenerator": {
+    "description": "Buat angka acak dalam rentang tertentu.",
+    "error": {
+      "generationFailed": "Angka acak gagal dibuat. Periksa kembali isiannya."
+    },
+    "info": {
+      "description": "Pembuat angka acak menghasilkan angka yang tidak bisa ditebak dalam rentang tertentu. Alat ini memakai pengacak yang aman. Cocok untuk undian, permainan, dan pengambilan sampel.",
+      "title": "Apa itu Pembuat angka acak?"
+    },
+    "longDescription": "Buat angka acak dalam rentang tertentu, bulat atau desimal. Angka ganda bisa dicegah dan hasilnya bisa diurutkan.",
+    "options": {
+      "generation": {
+        "allowDecimals": {
+          "description": "Hasilnya angka desimal, bukan bilangan bulat",
+          "title": "Boleh desimal"
+        },
+        "allowDuplicates": {
+          "description": "Angka yang sama boleh muncul lagi",
+          "title": "Boleh ganda"
+        },
+        "countDescription": "Jumlah angka acak (1–10.000)",
+        "sortResults": {
+          "description": "Urutkan hasil dari kecil ke besar",
+          "title": "Urutkan hasil"
+        },
+        "title": "Pengaturan"
+      },
+      "output": {
+        "separatorDescription": "Tanda pemisah antarangka",
+        "title": "Pengaturan hasil"
+      },
+      "range": {
+        "maxDescription": "Nilai terbesar (termasuk)",
+        "minDescription": "Nilai terkecil (termasuk)",
+        "title": "Pengaturan rentang"
+      }
+    },
+    "result": {
+      "count": "Jumlah",
+      "hasDuplicates": "Ada yang ganda",
+      "isSorted": "Terurut",
+      "range": "Rentang",
+      "title": "Angka acak"
+    },
+    "shortDescription": "Buat angka acak dalam rentang sendiri",
+    "title": "Pembuat angka acak"
+  },
+  "randomPortGenerator": {
+    "description": "Buat nomor port jaringan secara acak dalam rentang tertentu.",
+    "error": {
+      "generationFailed": "Port acak gagal dibuat. Periksa kembali isiannya."
+    },
+    "info": {
+      "description": "Membuat nomor port jaringan secara acak dalam rentang tertentu, sesuai pembagian port IANA. Layanan yang umum memakai port itu juga disebutkan. Berguna untuk pengembangan dan pengujian.",
+      "title": "Apa itu Pembuat port acak?"
+    },
+    "longDescription": "Buat nomor port jaringan secara acak dalam rentang umum, terdaftar, dinamis, atau rentang sendiri. Nama layanan untuk port yang umum juga ditampilkan.",
+    "options": {
+      "generation": {
+        "allowDuplicates": {
+          "description": "Port yang sama boleh muncul lagi",
+          "title": "Boleh ganda"
+        },
+        "countDescription": "Jumlah port acak (1–1.000)",
+        "sortResults": {
+          "description": "Urutkan port dari kecil ke besar",
+          "title": "Urutkan hasil"
+        },
+        "title": "Pengaturan"
+      },
+      "output": {
+        "separatorDescription": "Tanda pemisah antarport",
+        "title": "Pengaturan hasil"
+      },
+      "range": {
+        "custom": "Rentang sendiri",
+        "dynamic": "Port dinamis (49152-65535)",
+        "maxPortDescription": "Nomor port terbesar (1-65535)",
+        "minPortDescription": "Nomor port terkecil (1-65535)",
+        "registered": "Port terdaftar (1024-49151)",
+        "title": "Pengaturan rentang port",
+        "wellKnown": "Port umum (1-1023)"
+      }
+    },
+    "result": {
+      "count": "Jumlah",
+      "hasDuplicates": "Ada yang ganda",
+      "isSorted": "Terurut",
+      "portDetails": "Rincian port",
+      "range": "Rentang port",
+      "title": "Port acak"
+    },
+    "shortDescription": "Buat nomor port jaringan acak",
+    "title": "Pembuat port acak"
+  },
+  "slackline": {
+    "description": "Hitung tegangan tali slackline",
+    "longDescription": "Kalkulator ini menganggap beban berada di tengah tali",
+    "shortDescription": "Hitung perkiraan tegangan tali slackline atau jemuran. Jangan dijadikan patokan keselamatan.",
+    "title": "Tegangan slackline"
+  },
+  "sphereArea": {
+    "description": "Luas permukaan bola",
+    "longDescription": "Menghitung luas permukaan bola dengan rumus A = 4πr². Masukkan jari-jari untuk mencari luas, atau masukkan luas untuk mencari jari-jari.",
+    "shortDescription": "Hitung luas permukaan bola dari jari-jarinya",
+    "title": "Luas permukaan bola"
+  },
+  "sphereVolume": {
+    "description": "Volume bola",
+    "longDescription": "Menghitung volume bola dengan rumus V = (4/3)πr³. Masukkan jari-jari atau diameter untuk mencari volume, atau masukkan volume untuk mencari jari-jari.",
+    "shortDescription": "Hitung volume bola dari jari-jari atau diameter",
+    "title": "Volume bola"
+  },
+  "sum": {
+    "description": "Hitung jumlah dari daftar angka. Pisahkan angkanya dengan koma atau baris baru.",
+    "example1Description": "Contoh ini menjumlahkan sepuluh bilangan positif. Angkanya ditulis menurun dan jumlahnya 19494.",
+    "example1Title": "Jumlah sepuluh bilangan positif",
+    "example2Description": "Contoh ini mengambil angka dari dalam teks lalu menjumlahkannya.",
+    "example2Title": "Menghitung pohon di taman",
+    "example3Description": "Contoh ini menjumlahkan sembilan puluh nilai: positif, negatif, bulat, dan desimal. Pemisahnya koma dan hasilnya 0.",
+    "example3Title": "Jumlah bilangan bulat dan desimal",
+    "example4Description": "Contoh ini menjumlahkan sepuluh angka dan mengaktifkan jumlah berjalan, sehingga hasil di setiap langkah terlihat: 0, 1, 3, 6, 10, dan seterusnya.",
+    "example4Title": "Jumlah berjalan",
+    "extractionTypes": {
+      "delimiter": {
+        "description": "Tentukan pemisah angkanya. (Bawaannya baris baru.)",
+        "title": "Pemisah angka"
+      },
+      "smart": {
+        "description": "Kenali angka di dalam teks secara otomatis.",
+        "title": "Jumlah pintar"
+      }
+    },
+    "inputTitle": "Teks asal",
+    "numberExtraction": "Cara mengambil angka",
+    "printRunningSum": "Tampilkan jumlah berjalan",
+    "printRunningSumDescription": "Tampilkan hasil penjumlahan langkah demi langkah.",
+    "resultTitle": "Total",
+    "runningSum": "Jumlah berjalan",
+    "shortDescription": "Hitung jumlah angka",
+    "title": "Jumlah",
+    "toolInfo": {
+      "description": "Menjumlahkan sekumpulan angka. Angkanya boleh dipisahkan koma, spasi, baris baru, atau tanda lain. Anda juga bisa menempel teks yang berisi angka, dan angkanya akan diambil lalu dijumlahkan.",
+      "title": "Apa itu penjumlah angka?"
+    }
+  },
+  "voltageDropInWire": {
+    "description": "Hitung penurunan tegangan dan daya hilang pada kabel dua inti",
+    "longDescription": "Menghitung penurunan tegangan dan daya yang hilang pada kabel dua inti berdasarkan panjang, ukuran, bahan, dan arusnya. Hasilnya mencakup penurunan tegangan bolak-balik, hambatan total, dan daya yang menjadi panas. Untuk pemasangan sungguhan, pastikan lagi kepada ahli listrik.",
+    "shortDescription": "Hitung penurunan tegangan dan daya hilang pada kabel",
+    "title": "Penurunan tegangan kabel"
+  }
+}

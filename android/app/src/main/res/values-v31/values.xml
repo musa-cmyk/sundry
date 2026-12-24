@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Sundry" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kobalt</item>
+        <item name="android:windowSplashScreenBackground">@color/kobalt</item>
+    </style>
+</resources>

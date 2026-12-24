@@ -1,0 +1,258 @@
+{
+  "chunk": {
+    "deleteEmptyItems": "Hapus isi kosong",
+    "deleteEmptyItemsDescription": "Abaikan isi yang kosong.",
+    "description": "Membagi daftar menjadi kelompok berukuran sama. Kelompok yang kurang bisa dilengkapi, dan pemisah serta pembungkusnya bisa diatur.",
+    "emptyItemsAndPadding": "Isi kosong dan pelengkap",
+    "groupNumberDescription": "Jumlah isi per kelompok",
+    "groupSeparatorDescription": "Pemisah antarkelompok",
+    "groupSizeAndSeparators": "Ukuran kelompok dan format hasil",
+    "inputItemSeparator": "Pemisah isi daftar",
+    "inputTitle": "Daftar asal",
+    "itemSeparatorDescription": "Pemisah isi di dalam kelompok",
+    "leftWrapDescription": "Tanda sebelum tiap kelompok",
+    "padNonFullGroups": "Lengkapi kelompok yang kurang",
+    "padNonFullGroupsDescription": "Isi kelompok terakhir kalau jumlahnya kurang.",
+    "paddingCharDescription": "Teks untuk melengkapi kelompok yang kurang.",
+    "resultTitle": "Daftar berkelompok",
+    "rightWrapDescription": "Tanda setelah tiap kelompok",
+    "shortDescription": "Bagi daftar menjadi kelompok sama besar",
+    "splitOperators": {
+      "regex": {
+        "description": "Pisah isi daftar dengan regex.",
+        "title": "Pakai regex"
+      },
+      "symbol": {
+        "description": "Pisah isi daftar dengan satu tanda.",
+        "title": "Pakai tanda"
+      }
+    },
+    "splitSeparatorDescription": "Tanda atau regex untuk memisah isi daftar.",
+    "title": "Bagi daftar"
+  },
+  "duplicate": {
+    "concatenate": "Sambung",
+    "concatenateDescription": "Sambung salinan (kalau tidak dicentang, isinya diselang-seling)",
+    "copyDescription": "Jumlah salinan (boleh pecahan)",
+    "description": "Menggandakan isi daftar. Masukkan daftar dan tentukan jumlah salinannya.",
+    "duplicationOptions": "Pengaturan penggandaan",
+    "error": "Kesalahan",
+    "example1Description": "Contoh menggandakan daftar kata.",
+    "example1Title": "Penggandaan sederhana",
+    "example2Description": "Contoh menggandakan daftar dengan urutan terbalik.",
+    "example2Title": "Penggandaan terbalik",
+    "example3Description": "Contoh menyelang-nyeling isi, bukan menyambungnya.",
+    "example3Title": "Selang-seling",
+    "example4Description": "Contoh menggandakan daftar dengan jumlah salinan pecahan.",
+    "example4Title": "Penggandaan pecahan",
+    "examples": {
+      "fractional": {
+        "description": "Contoh menggandakan daftar dengan jumlah salinan pecahan.",
+        "title": "Penggandaan pecahan"
+      },
+      "interweave": {
+        "description": "Contoh menyelang-nyeling isi, bukan menyambungnya.",
+        "title": "Selang-seling"
+      },
+      "reverse": {
+        "description": "Contoh menggandakan daftar dengan urutan terbalik.",
+        "title": "Penggandaan terbalik"
+      },
+      "simple": {
+        "description": "Contoh menggandakan daftar kata.",
+        "title": "Penggandaan sederhana"
+      }
+    },
+    "inputTitle": "Daftar asal",
+    "joinSeparatorDescription": "Pemisah daftar hasil",
+    "resultTitle": "Daftar tergandakan",
+    "reverse": "Balik",
+    "reverseDescription": "Balik urutan salinan",
+    "shortDescription": "Gandakan isi daftar",
+    "splitByRegex": "Pisah dengan regex",
+    "splitBySymbol": "Pisah dengan tanda",
+    "splitOptions": "Pengaturan pemisahan",
+    "splitSeparatorDescription": "Pemisah daftar asal",
+    "title": "Gandakan",
+    "toolInfo": {
+      "description": "Menggandakan isi daftar. Jumlah salinan boleh pecahan, isinya bisa disambung atau diselang-seling, dan urutan salinannya bisa dibalik.",
+      "title": "Penggandaan daftar"
+    },
+    "unknownError": "Terjadi kesalahan yang tidak dikenal",
+    "validation": {
+      "copyMustBeNumber": "Jumlah salinan harus berupa angka",
+      "copyMustBePositive": "Jumlah salinan harus lebih dari nol",
+      "copyRequired": "Jumlah salinan wajib diisi",
+      "joinSeparatorRequired": "Pemisah hasil wajib diisi",
+      "separatorRequired": "Pemisah wajib diisi"
+    }
+  },
+  "findMostPopular": {
+    "description": "Mencari isi daftar yang paling sering muncul.",
+    "displayFormatDescription": "Tampilan hasil",
+    "displayOptions": {
+      "count": "Tampilkan jumlah",
+      "percentage": "Tampilkan persen",
+      "total": "Tampilkan total"
+    },
+    "extractListItems": "Cara memisah isi daftar",
+    "ignoreItemCase": "Abaikan huruf besar/kecil",
+    "ignoreItemCaseDescription": "Bandingkan semua isi dalam huruf kecil.",
+    "inputTitle": "Daftar asal",
+    "itemComparison": "Perbandingan isi",
+    "outputFormat": "Format hasil",
+    "removeEmptyItems": "Hapus isi kosong",
+    "removeEmptyItemsDescription": "Isi yang kosong tidak ikut dibandingkan.",
+    "resultTitle": "Isi paling sering",
+    "shortDescription": "Temukan isi yang paling sering muncul",
+    "sortOptions": {
+      "alphabetic": "Urut abjad",
+      "count": "Urut jumlah"
+    },
+    "sortingMethodDescription": "Pilih cara mengurutkan.",
+    "splitOperators": {
+      "regex": {
+        "description": "Pisah isi daftar dengan regex.",
+        "title": "Pakai regex"
+      },
+      "symbol": {
+        "description": "Pisah isi daftar dengan sebuah tanda.",
+        "title": "Pakai tanda"
+      }
+    },
+    "splitSeparatorDescription": "Tentukan tanda atau regex pemisah.",
+    "title": "Cari yang terbanyak",
+    "trimItems": "Rapikan spasi",
+    "trimItemsDescription": "Hapus spasi di awal dan akhir sebelum dibandingkan"
+  },
+  "findUnique": {
+    "caseSensitiveItems": "Bedakan huruf besar/kecil",
+    "caseSensitiveItemsDescription": "Isi dengan huruf besar/kecil berbeda dianggap berbeda.",
+    "delimiterDescription": "Tentukan tanda atau regex pemisah.",
+    "description": "Mencari isi yang unik dalam daftar. Isi yang ganda dihapus.",
+    "findAbsolutelyUniqueItems": "Hanya yang muncul sekali",
+    "findAbsolutelyUniqueItemsDescription": "Tampilkan hanya isi yang muncul satu kali.",
+    "inputListDelimiter": "Pemisah daftar asal",
+    "inputTitle": "Daftar asal",
+    "outputListDelimiter": "Pemisah daftar hasil",
+    "resultTitle": "Isi unik",
+    "shortDescription": "Temukan isi yang unik dalam daftar",
+    "skipEmptyItems": "Lewati isi kosong",
+    "skipEmptyItemsDescription": "Isi yang kosong tidak ditampilkan.",
+    "title": "Cari yang unik",
+    "trimItems": "Rapikan spasi",
+    "trimItemsDescription": "Hapus spasi di awal dan akhir sebelum dibandingkan.",
+    "uniqueItemOptions": "Pengaturan isi unik"
+  },
+  "reverse": {
+    "description": "Menampilkan isi daftar dari belakang ke depan. Isi daftar boleh dipisahkan tanda apa saja, dan pemisah hasilnya bisa diganti.",
+    "inputTitle": "Daftar asal",
+    "itemSeparator": "Pemisah isi",
+    "itemSeparatorDescription": "Tentukan tanda atau regex pemisah.",
+    "outputListOptions": "Pengaturan hasil",
+    "outputSeparatorDescription": "Pemisah daftar hasil.",
+    "resultTitle": "Daftar terbalik",
+    "shortDescription": "Balik urutan daftar",
+    "splitOperators": {
+      "regex": {
+        "description": "Pisah isi daftar dengan regex.",
+        "title": "Pakai regex"
+      },
+      "symbol": {
+        "description": "Pisah isi daftar dengan sebuah tanda.",
+        "title": "Pakai tanda"
+      }
+    },
+    "splitterMode": "Cara memisah",
+    "title": "Balik",
+    "toolInfo": {
+      "description": "Membalik urutan daftar, dari yang terakhir ke yang pertama. Isinya boleh angka, kata, atau kalimat. Pemisahnya bisa berupa tanda atau regex, misalnya /[;,]/ untuk koma atau titik koma.",
+      "title": "Apa itu pembalik daftar?"
+    }
+  },
+  "rotate": {
+    "description": "Menggeser isi daftar sejumlah posisi secara melingkar.",
+    "shortDescription": "Geser isi daftar sejumlah posisi",
+    "title": "Geser"
+  },
+  "shuffle": {
+    "delimiterDescription": "Tentukan tanda atau regex pemisah.",
+    "description": "Mengacak urutan isi daftar. Cocok untuk undian atau membagi giliran.",
+    "inputListSeparator": "Pemisah daftar asal",
+    "inputTitle": "Daftar asal",
+    "joinSeparatorDescription": "Pemisah untuk daftar hasil.",
+    "outputLengthDescription": "Jumlah isi yang ditampilkan",
+    "resultTitle": "Daftar teracak",
+    "shortDescription": "Acak urutan isi daftar",
+    "shuffledListLength": "Panjang daftar hasil",
+    "shuffledListSeparator": "Pemisah daftar hasil",
+    "title": "Acak"
+  },
+  "sort": {
+    "caseSensitive": "Bedakan huruf besar/kecil",
+    "caseSensitiveDescription": "Urutkan huruf besar dan kecil secara terpisah. Huruf besar lebih dulu pada urutan naik. (Hanya untuk urutan abjad.)",
+    "description": "Mengurutkan isi daftar, naik atau turun.",
+    "inputItemSeparator": "Pemisah daftar asal",
+    "inputTitle": "Daftar asal",
+    "joinSeparatorDescription": "Tanda pemisah pada daftar hasil.",
+    "orderDescription": "Pilih arah urutan.",
+    "orderOptions": {
+      "decreasing": "Turun",
+      "increasing": "Naik"
+    },
+    "removeDuplicates": "Hapus yang ganda",
+    "removeDuplicatesDescription": "Hapus isi yang ganda.",
+    "resultTitle": "Daftar terurut",
+    "shortDescription": "Urutkan isi daftar",
+    "sortMethod": "Cara mengurutkan",
+    "sortMethodDescription": "Pilih cara mengurutkan.",
+    "sortOptions": {
+      "alphabetic": "Urut abjad",
+      "length": "Menurut panjang",
+      "numeric": "Menurut angka"
+    },
+    "sortedItemProperties": "Pengaturan hasil",
+    "splitOperators": {
+      "regex": {
+        "description": "Pisah isi daftar dengan regex.",
+        "title": "Pakai regex"
+      },
+      "symbol": {
+        "description": "Pisah isi daftar dengan sebuah tanda.",
+        "title": "Pakai tanda"
+      }
+    },
+    "splitSeparatorDescription": "Tentukan tanda atau regex pemisah.",
+    "title": "Urutkan"
+  },
+  "truncate": {
+    "description": "Memotong daftar sehingga tersisa sejumlah isi tertentu.",
+    "shortDescription": "Potong daftar sampai jumlah tertentu",
+    "title": "Potong"
+  },
+  "unwrap": {
+    "description": "Menghapus pembungkus, seperti tanda kutip atau kurung, dari setiap isi daftar.",
+    "shortDescription": "Hapus pembungkus isi daftar",
+    "title": "Buka bungkus"
+  },
+  "wrap": {
+    "description": "Tambahkan teks sebelum dan sesudah tiap isi daftar.",
+    "inputTitle": "Daftar asal",
+    "joinSeparatorDescription": "Pemisah daftar hasil",
+    "leftTextDescription": "Teks sebelum tiap isi",
+    "removeEmptyItems": "Hapus isi kosong",
+    "resultTitle": "Daftar terbungkus",
+    "rightTextDescription": "Teks sesudah tiap isi",
+    "shortDescription": "Bungkus tiap isi daftar",
+    "splitByRegex": "Pisah dengan regex",
+    "splitBySymbol": "Pisah dengan tanda",
+    "splitOptions": "Pengaturan pemisahan",
+    "splitSeparatorDescription": "Pemisah daftar asal",
+    "title": "Bungkus",
+    "toolInfo": {
+      "description": "Menambahkan teks sebelum dan sesudah tiap isi daftar, misalnya tanda kutip atau kurung. Teks kiri dan kanannya boleh berbeda.",
+      "title": "Pembungkusan daftar"
+    },
+    "wrapOptions": "Pengaturan bungkus"
+  }
+}

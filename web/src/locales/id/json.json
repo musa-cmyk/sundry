@@ -1,0 +1,145 @@
+{
+  "comparison": {
+    "description": "Bandingkan dua JSON untuk melihat perbedaan susunan dan nilainya.",
+    "shortDescription": "Temukan perbedaan dua JSON",
+    "title": "Bandingkan JSON"
+  },
+  "escapeJson": {
+    "description": "Ubah karakter khusus dalam JSON supaya aman disimpan atau dikirim.",
+    "inputTitle": "JSON asal",
+    "longDescription": "Mengubah karakter khusus dalam JSON, seperti kutip ganda, garis miring terbalik, dan baris baru, menjadi bentuk yang aman ditulis di dalam teks JSON lain, kode program, atau berkas pengaturan.",
+    "resultTitle": "Teks JSON hasil",
+    "shortDescription": "Escape karakter khusus dalam JSON",
+    "title": "Escape JSON",
+    "wrapOutputDescription": "Tambahkan kutip ganda di sekeliling hasil supaya menjadi teks JSON.",
+    "wrapOutputTitle": "Bungkus dengan tanda kutip"
+  },
+  "jsonToCsv": {
+    "delimiterOption": "Pemisah",
+    "description": "Ubah JSON menjadi CSV untuk Excel, Google Sheets, atau aplikasi tabel lain. Objek bertingkat, nama kolom, dan pemisahnya bisa diproses.",
+    "headerOption": "Nama kolom",
+    "inputTitle": "JSON asal",
+    "options": {
+      "alwaysQuote": {
+        "description": "Beri kutip ganda pada semua sel, apa pun isinya.",
+        "label": "Selalu beri kutip"
+      },
+      "autoQuote": {
+        "description": "Beri kutip hanya pada sel yang berisi pemisah, kutip ganda, atau baris baru.",
+        "label": "Otomatis (disarankan)"
+      },
+      "delimiter": "Tanda pemisah antarnilai (koma, titik koma, atau tab)",
+      "header": {
+        "description": "Pakai kunci JSON sebagai nama kolom di baris pertama. Disarankan supaya mudah dibaca.",
+        "label": "Sertakan nama kolom"
+      }
+    },
+    "outputTitle": "CSV hasil",
+    "quotingOption": "Tanda kutip",
+    "shortDescription": "Ubah JSON ke CSV",
+    "title": "JSON ke CSV"
+  },
+  "jsonToXml": {
+    "description": "Ubah data JSON menjadi XML yang rapi.",
+    "inputTitle": "JSON asal",
+    "options": {
+      "addMetaTagDesc": "Tambahkan tag meta di awal XML",
+      "addMetaTagTitle": "Tambahkan tag meta XML",
+      "indentationTitle": "Pengaturan indentasi",
+      "metaInfoTitle": "Info meta XML",
+      "noIdentDesc": "XML tanpa indentasi.",
+      "noIdentTitle": "Tanpa indentasi",
+      "useSpaceDesc": "Pakai spasi untuk menunjukkan tingkatan XML.",
+      "useSpaceTitle": "Indentasi dengan spasi",
+      "useTabDesc": "Pakai tab untuk menunjukkan tingkatan XML.",
+      "useTabTitle": "Indentasi dengan tab"
+    },
+    "outputTitle": "XML hasil",
+    "shortDescription": "Ubah JSON ke XML",
+    "title": "JSON ke XML"
+  },
+  "minify": {
+    "description": "Hapus semua spasi yang tidak perlu dari JSON.",
+    "inputTitle": "JSON asal",
+    "resultTitle": "JSON padat",
+    "shortDescription": "Padatkan JSON dengan menghapus spasi",
+    "title": "Padatkan JSON",
+    "toolInfo": {
+      "description": "Memadatkan JSON berarti menghapus spasi, baris baru, dan indentasi yang tidak diperlukan. Ukurannya mengecil, tetapi data dan susunannya tetap sama.",
+      "title": "Apa itu memadatkan JSON?"
+    }
+  },
+  "prettify": {
+    "description": "Rapikan JSON dengan indentasi yang benar.",
+    "indentation": "Indentasi",
+    "inputTitle": "JSON asal",
+    "resultTitle": "JSON rapi",
+    "shortDescription": "Rapikan kode JSON",
+    "title": "Rapikan JSON",
+    "toolInfo": {
+      "description": "Merapikan JSON dengan indentasi dan spasi yang benar supaya mudah dibaca.",
+      "title": "Rapikan JSON"
+    },
+    "useSpaces": "Pakai spasi",
+    "useSpacesDescription": "Indentasi hasil memakai spasi",
+    "useTabs": "Pakai tab",
+    "useTabsDescription": "Indentasi hasil memakai tab."
+  },
+  "sortJson": {
+    "description": "Urutkan JSON menurut nilai kunci tertentu, atau urutkan kuncinya menurut abjad.",
+    "inputTitle": "JSON asal",
+    "longDescription": "Mengurutkan data JSON. Kumpulan objek bisa diurutkan menurut kunci tertentu, naik atau turun. Kunci pada sebuah objek juga bisa diurutkan menurut abjad.",
+    "options": {
+      "ascending": "Naik (A → Z)",
+      "descending": "Turun (Z → A)",
+      "keyDescription": "Pilih kunci untuk mengurutkan",
+      "modeDescription": "Urutkan isi larik menurut nilai kunci, atau urutkan kunci objek menurut abjad",
+      "orderDescription": "Pilih arah urutan",
+      "sortByKey": "Urutkan kunci objek menurut abjad",
+      "sortByValue": "Urutkan larik menurut nilai kunci",
+      "title": "Pengaturan urutan"
+    },
+    "resultTitle": "JSON terurut",
+    "shortDescription": "Urutkan larik JSON atau kunci objek",
+    "title": "Urutkan JSON"
+  },
+  "stringify": {
+    "description": "Ubah objek JavaScript menjadi teks JSON untuk disimpan atau dikirim.",
+    "inputTitle": "Objek/larik JavaScript",
+    "options": {
+      "escapeHtmlDesc": "Ubah karakter khusus HTML menjadi entitasnya",
+      "escapeHtmlTitle": "Escape karakter HTML",
+      "indentationTitle": "Pengaturan indentasi",
+      "optionsTitle": "Pengaturan",
+      "useSpaceDesc": "Indentasi hasil memakai spasi",
+      "useSpaceTitle": "Pakai spasi",
+      "useTabDesc": "Indentasi hasil memakai tab",
+      "useTabTitle": "Indentasi dengan tab"
+    },
+    "resultTitle": "Teks JSON",
+    "shortDescription": "Ubah objek menjadi teks JSON",
+    "title": "Stringify JSON",
+    "toolInfo": {
+      "description": "Mengubah objek dan larik JavaScript menjadi teks JSON. Indentasinya bisa diatur, dan karakter khusus HTML bisa diamankan supaya aman dipasang di halaman web.",
+      "title": "Apa itu Stringify JSON?"
+    }
+  },
+  "tsvToJson": {
+    "description": "Ubah TSV (data yang dipisahkan tab) menjadi JSON.",
+    "shortDescription": "Ubah TSV ke JSON",
+    "title": "TSV ke JSON"
+  },
+  "validateJson": {
+    "description": "Periksa apakah JSON sudah benar.",
+    "inputTitle": "JSON asal",
+    "invalidJson": "❌ {{error}}",
+    "resultTitle": "Hasil pemeriksaan",
+    "shortDescription": "Periksa kesalahan pada JSON",
+    "title": "Periksa JSON",
+    "toolInfo": {
+      "description": "JSON adalah format ringan untuk bertukar data. JSON yang benar: nama kunci diapit kutip ganda, kurung kurawal berpasangan, tidak ada koma setelah isi terakhir, dan susunan bertingkatnya tepat. Alat ini memeriksa semua itu dan menunjukkan kesalahannya.",
+      "title": "Apa itu pemeriksaan JSON?"
+    },
+    "validJson": "✅ JSON benar"
+  }
+}

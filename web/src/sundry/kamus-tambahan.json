@@ -1,0 +1,20 @@
+{
+ "This PDF is locked. Remove its password first.": "PDF ini terkunci. Hapus kata sandinya dulu.",
+ "This page is rotated. Use Rotate PDF first.": "Halaman ini dalam keadaan diputar. Tegakkan dulu dengan alat Putar PDF.",
+ "No password given": "PDF ini terkunci dengan kata sandi.",
+ "Invalid PDF structure.": "Berkas PDF ini rusak atau tidak lengkap.",
+ "FFmpeg failed": "Berkas ini tidak bisa diproses. Formatnya mungkin tidak didukung atau berkasnya rusak.",
+ "year": "tahun",
+ "month": "bulan",
+ "day": "hari",
+ "hour": "jam",
+ "minute": "menit",
+ "second": "detik",
+ "millisecond": "milidetik",
+ "Valid XML": "XML benar",
+ "Invalid XML: Unknown error": "XML salah",
+ "No differences found": "Tidak ada perbedaan",
+ "Invalid JSON format": "Format JSON salah",
+ "The Csv input is complete.": "CSV sudah lengkap.",
+ "Invalid input": "Isian tidak valid"
+}

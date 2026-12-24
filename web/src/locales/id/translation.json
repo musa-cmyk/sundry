@@ -1,0 +1,270 @@
+{
+  "audio": {
+    "changeSpeed": {
+      "description": "Ubah kecepatan putar berkas audio. Percepat atau perlambat tanpa mengubah tinggi nada.",
+      "name": "Ubah kecepatan audio",
+      "shortDescription": "Ubah kecepatan berkas audio"
+    },
+    "extractAudio": {
+      "description": "Ambil suara dari berkas video dan simpan sebagai audio dalam format pilihan Anda (AAC, MP3, WAV).",
+      "name": "Ambil audio",
+      "shortDescription": "Ambil suara dari video (MP4, MOV, dan lainnya) menjadi AAC, MP3, atau WAV."
+    }
+  },
+  "baseFileInput": {
+    "copyFailed": "Gagal menyalin: {{error}}",
+    "dropFileHere": "Lepaskan {{type}} di sini",
+    "fileCopied": "Berkas disalin",
+    "selectFileDescription": "Ketuk untuk memilih {{type}} dari HP"
+  },
+  "categories": {
+    "audio": {
+      "description": "Alat untuk audio: ambil suara dari video, atur kecepatan, gabungkan beberapa audio, dan lainnya.",
+      "title": "Audio"
+    },
+    "converters": {
+      "description": "Alat untuk mengubah format: gambar, audio, video, teks, dan lainnya.",
+      "title": "Pengubah Format"
+    },
+    "csv": {
+      "description": "Alat untuk berkas CSV: ubah ke format lain, atur kolom, periksa isi, dan rapikan data.",
+      "title": "CSV"
+    },
+    "gif": {
+      "description": "Alat untuk animasi GIF: ubah kecepatan, buat dari gambar, dan lainnya.",
+      "title": "GIF"
+    },
+    "image-generic": {
+      "description": "Alat untuk gambar: kompres, ubah ukuran, potong, ubah ke JPG, putar, hapus latar, dan lainnya.",
+      "title": "Gambar"
+    },
+    "json": {
+      "description": "Alat untuk data JSON: rapikan, padatkan, periksa, urutkan, bandingkan, dan lainnya.",
+      "title": "JSON"
+    },
+    "list": {
+      "description": "Alat untuk daftar: urutkan, balik, acak, cari yang unik atau ganda, ganti pemisah, dan lainnya.",
+      "title": "Daftar"
+    },
+    "number": {
+      "description": "Alat untuk angka: buat deret, ubah angka menjadi kata, jumlahkan, angka acak, dan lainnya.",
+      "title": "Angka"
+    },
+    "pdf": {
+      "description": "Alat untuk PDF: gabung, pisah, kompres, ubah format, beri sandi, dan lainnya.",
+      "title": "PDF"
+    },
+    "png": {
+      "description": "Alat untuk gambar PNG: kompres, buat transparan, ubah dari JPG, dan lainnya.",
+      "title": "PNG"
+    },
+    "seeAll": "Lihat semua {{title}}",
+    "string": {
+      "description": "Alat untuk teks: cari dan ganti, pisah, gabung, ulangi, hitung kata, dan lainnya.",
+      "title": "Teks"
+    },
+    "time": {
+      "description": "Alat untuk tanggal dan waktu: hitung selisih, ubah satuan, cari hari, dan lainnya.",
+      "title": "Waktu"
+    },
+    "try": "Coba {{title}}",
+    "video": {
+      "description": "Alat untuk video: kompres, potong, gabung, putar, ubah ke GIF, dan lainnya.",
+      "title": "Video"
+    },
+    "xml": {
+      "description": "Alat untuk data XML: lihat, rapikan, dan periksa.",
+      "title": "XML"
+    }
+  },
+  "converters": {
+    "audioconverter": {
+      "description": "Ubah berkas audio dari satu format ke format lain.",
+      "longDescription": "Alat ini mengubah berkas audio dari satu format ke format lain dan mendukung banyak format audio.",
+      "shortDescription": "Ubah berkas audio ke berbagai format.",
+      "title": "Pengubah Audio"
+    }
+  },
+  "csv": {
+    "findIncompleteCsvRecords": {
+      "description": "Pilih berkas CSV dan alat ini akan memeriksa apakah ada baris atau kolom yang isinya kurang. Di pengaturan, Anda bisa menentukan pemisah kolom, tanda kutip, dan tanda komentar. Anda juga bisa memeriksa isian kosong, melewati baris kosong, dan membatasi jumlah pesan.",
+      "name": "Cari data CSV yang kurang",
+      "shortDescription": "Temukan baris dan kolom CSV yang isinya kurang."
+    }
+  },
+  "hero": {
+    "brand": "Sundry",
+    "description": "Kumpulan alat harian untuk gambar, PDF, teks, dan data. Semuanya diproses di HP Anda.",
+    "examples": {
+      "calculateNumberSum": "Jumlahkan angka",
+      "changeGifSpeed": "Ubah kecepatan GIF",
+      "compressPng": "Kompres PNG",
+      "createTransparentImage": "Buat gambar transparan",
+      "prettifyJson": "Rapikan JSON",
+      "sortList": "Urutkan daftar",
+      "splitPdf": "Pisah PDF",
+      "splitText": "Pisah teks",
+      "trimVideo": "Potong video"
+    },
+    "search": {
+      "noResult": "Tidak ada yang cocok. Coba kata lain.",
+      "placeholder": "Cari semua alat"
+    },
+    "title": "Selesaikan pekerjaan dengan cepat memakai"
+  },
+  "inputFooter": {
+    "clear": "Kosongkan",
+    "copyToClipboard": "Salin",
+    "importFromFile": "Pilih berkas"
+  },
+  "list": {
+    "group": {
+      "description": "Mengelompokkan isi daftar. Masukkan daftar, lalu tentukan jumlah isi per kelompok dan pemisahnya. Cocok untuk menata data atau membuat daftar yang teratur.",
+      "name": "Kelompokkan",
+      "shortDescription": "Kelompokkan isi daftar"
+    },
+    "reverse": {
+      "description": "Menampilkan isi daftar dari belakang ke depan. Isi daftar boleh dipisahkan tanda apa saja, dan pemisah hasilnya bisa diganti.",
+      "name": "Balik",
+      "shortDescription": "Balik urutan daftar"
+    },
+    "sort": {
+      "description": "Mengurutkan isi daftar dari kecil ke besar atau sebaliknya: menurut abjad, angka, atau panjangnya. Isi yang ganda atau kosong bisa dihapus, dan spasi di pinggirnya bisa dirapikan. Pemisah daftar bisa berupa tanda apa saja atau regex.",
+      "name": "Urutkan",
+      "shortDescription": "Urutkan daftar dengan cepat"
+    }
+  },
+  "navbar": {
+    "buyMeACoffee": "Dukung pengembang",
+    "helpTranslate": "Bantu terjemahkan",
+    "home": "Beranda",
+    "tools": "Alat"
+  },
+  "number": {
+    "generate": {
+      "description": "Membuat deret bilangan. Tentukan angka pertama, selisih, dan jumlah angkanya di pengaturan.",
+      "name": "Buat deret angka",
+      "shortDescription": "Buat deret bilangan dengan cepat"
+    },
+    "sum": {
+      "description": "Menjumlahkan angka. Angka boleh dipisahkan tanda apa saja, dan pemisah hasilnya bisa diganti.",
+      "name": "Jumlahkan angka",
+      "shortDescription": "Jumlahkan daftar angka"
+    }
+  },
+  "numericInputWithUnit": {
+    "unit": "Satuan"
+  },
+  "pdf": {
+    "compressPdf": {
+      "description": "Perkecil ukuran berkas PDF dengan mengompres gambar di dalamnya",
+      "name": "Kompres PDF",
+      "shortDescription": "Perkecil berkas PDF langsung di HP"
+    },
+    "mergePdf": {
+      "description": "Gabungkan beberapa berkas PDF menjadi satu dokumen.",
+      "name": "Gabung PDF",
+      "shortDescription": "Gabungkan beberapa PDF menjadi satu"
+    },
+    "pdfToEpub": {
+      "description": "Ubah dokumen PDF menjadi EPUB supaya nyaman dibaca di aplikasi buku.",
+      "name": "PDF ke EPUB",
+      "shortDescription": "Ubah berkas PDF ke format EPUB"
+    },
+    "protectPdf": {
+      "description": "Beri kata sandi pada berkas PDF langsung di HP Anda",
+      "name": "Kunci PDF",
+      "shortDescription": "Beri kata sandi pada berkas PDF"
+    },
+    "splitPdf": {
+      "description": "Ambil halaman tertentu dari PDF memakai nomor atau rentang halaman (misalnya 1,5-8)",
+      "name": "Pisah PDF",
+      "shortDescription": "Ambil halaman tertentu dari PDF"
+    }
+  },
+  "resultFooter": {
+    "copy": "Salin",
+    "download": "Simpan"
+  },
+  "string": {
+    "createPalindrome": {
+      "description": "Membuat palindrom dari teks apa pun, yaitu teks yang sama jika dibaca dari depan maupun belakang.",
+      "name": "Buat palindrom",
+      "shortDescription": "Buat teks yang sama dibaca dari depan dan belakang"
+    },
+    "palindrome": {
+      "description": "Memeriksa apakah sebuah teks adalah palindrom, yaitu sama jika dibaca dari depan maupun belakang. Bisa memeriksa banyak kata sekaligus.",
+      "name": "Cek palindrom",
+      "shortDescription": "Periksa apakah teks sama dibaca dari depan dan belakang"
+    },
+    "repeat": {
+      "description": "Mengulang teks beberapa kali, bisa ditambah pemisah.",
+      "name": "Ulangi teks",
+      "shortDescription": "Ulangi teks beberapa kali"
+    },
+    "reverse": {
+      "description": "Membalik teks huruf demi huruf. Spasi dan karakter khusus tetap dipertahankan.",
+      "name": "Balik",
+      "shortDescription": "Balik teks huruf demi huruf"
+    },
+    "toMorse": {
+      "description": "Mengubah teks menjadi kode Morse. Tulis teksnya dan hasilnya langsung muncul.",
+      "name": "Teks ke Morse",
+      "shortDescription": "Ubah teks menjadi kode Morse"
+    },
+    "uppercase": {
+      "description": "Mengubah seluruh teks menjadi huruf besar. Cocok untuk judul atau menyeragamkan tulisan. Karakter khusus tidak berubah.",
+      "name": "Huruf besar",
+      "shortDescription": "Ubah teks menjadi huruf besar"
+    }
+  },
+  "toolExamples": {
+    "subtitle": "Ketuk untuk mencoba",
+    "title": "Contoh {{title}}"
+  },
+  "toolFileResult": {
+    "copied": "Berkas disalin",
+    "copyFailed": "Gagal menyalin: {{error}}",
+    "loading": "Memuat… Mohon tunggu sebentar.",
+    "result": "Hasil"
+  },
+  "toolHeader": {
+    "seeExamples": "Lihat contoh"
+  },
+  "toolLayout": {
+    "allToolsTitle": "Semua {{type}}"
+  },
+  "toolMultiFileResult": {
+    "copied": "Berkas disalin",
+    "copyFailed": "Gagal menyalin: {{error}}",
+    "loading": "Memuat… Mohon tunggu sebentar.",
+    "result": "Hasil"
+  },
+  "toolMultipleInput": {
+    "deleteFile": "Hapus berkas",
+    "dropFilesHere": "Lepaskan berkas di sini",
+    "inputTitle": "Masukkan {{type}}",
+    "invalidFileType": "Jenis berkas tidak cocok. Pilih berkas yang didukung.",
+    "noFilesSelected": "Belum ada berkas dipilih",
+    "selectFilesDescription": "Ketuk untuk memilih berkas dari HP"
+  },
+  "toolOptions": {
+    "title": "Pengaturan"
+  },
+  "toolTextInput": {
+    "copied": "Teks disalin",
+    "copyFailed": "Gagal menyalin: {{error}}",
+    "input": "Masukkan teks",
+    "placeholder": "Tulis atau tempel teks di sini…"
+  },
+  "toolTextResult": {
+    "copied": "Teks disalin",
+    "copyFailed": "Gagal menyalin: {{error}}",
+    "loading": "Memuat… Mohon tunggu sebentar.",
+    "result": "Hasil"
+  },
+  "userTypes": {
+    "developers": "Pengembang",
+    "generalUsers": "Pengguna umum"
+  }
+}

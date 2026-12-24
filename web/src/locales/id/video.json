@@ -1,0 +1,181 @@
+{
+  "addAudio": {
+    "audioFile": "Berkas audio",
+    "audioInputTitle": "Audio asal",
+    "description": "Tambahkan audio ke video. Suara asli bisa diganti atau dicampur dengan audio baru. Volume, pengulangan, serta waktu mulai dan selesainya bisa diatur.",
+    "durationMode": "Rentang waktu",
+    "endTime": "Waktu selesai",
+    "endTimeDesc": "Saat audio baru berhenti (JJ:MM:DD.mm).",
+    "loadingText": "Menambahkan audio…",
+    "loop": "Ulangi (sampai video atau waktu selesai)",
+    "loopOption": "Pengulangan",
+    "mode": "Mode audio",
+    "modeMix": "Campur (suara asli + audio baru)",
+    "modeReplace": "Ganti suara asli",
+    "noLoop": "Tidak diulang (putar sekali)",
+    "resultTitle": "Video hasil",
+    "shortDescription": "Tambah atau ganti audio pada video",
+    "startTime": "Waktu mulai",
+    "startTimeDesc": "Saat audio baru mulai (JJ:MM:DD.mm).",
+    "timing": "Waktu audio",
+    "timingDefault": "Bawaan (sepanjang video)",
+    "timingEnd": "Atur waktu selesai",
+    "timingModeDesc": "Tentukan kapan audio baru diputar.",
+    "timingStart": "Atur waktu mulai",
+    "timingStartEnd": "Atur waktu mulai dan selesai",
+    "title": "Tambah audio ke video",
+    "videoInputTitle": "Video asal",
+    "volume": "Volume audio baru",
+    "volumeDesc": "Tingkat volume audio baru."
+  },
+  "changeSpeed": {
+    "description": "Ubah kecepatan putar video. Suara tetap selaras dengan gambarnya.",
+    "inputTitle": "Video asal",
+    "options": "Pengaturan",
+    "resultTitle": "Video hasil",
+    "shortDescription": "Percepat atau perlambat video",
+    "speedLabel": "Kecepatan: x",
+    "title": "Ubah kecepatan video",
+    "toolInfo": {
+      "longDescription": "{{title}} mempercepat atau memperlambat video langsung di HP, dengan suara yang tetap selaras. Pilih kecepatan antara 0,25x dan 4x.",
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "compress": {
+    "default": "Bawaan",
+    "description": "Perkecil video dengan menurunkan resolusinya (240p, 480p, 720p, dan lainnya). Mendukung MP4, WebM, OGG, dan format umum lainnya.",
+    "inputTitle": "Video asal",
+    "loadingText": "Mengompres video…",
+    "lossless": "Tanpa penurunan",
+    "quality": "Mutu (CRF)",
+    "resolution": "Resolusi",
+    "resultTitle": "Video terkompres",
+    "shortDescription": "Perkecil ukuran berkas video",
+    "title": "Kompres video",
+    "worst": "Terendah"
+  },
+  "cropVideo": {
+    "cropCoordinates": "Bagian yang diambil",
+    "croppingVideo": "Memotong video",
+    "description": "Potong bidang video untuk membuang bagian yang tidak perlu.",
+    "errorBeyondHeight": "Bagian yang dipotong melebihi tinggi video ({{height}}px)",
+    "errorBeyondWidth": "Bagian yang dipotong melebihi lebar video ({{width}}px)",
+    "errorCroppingVideo": "Video gagal dipotong. Periksa angka dan berkas videonya.",
+    "errorLoadingDimensions": "Ukuran video tidak bisa dibaca",
+    "errorNonNegativeCoordinates": "Nilai X dan Y tidak boleh negatif",
+    "errorPositiveDimensions": "Lebar dan tinggi harus lebih dari nol",
+    "height": "Tinggi",
+    "inputTitle": "Video asal",
+    "loadVideoForDimensions": "Pilih video untuk melihat ukurannya",
+    "longDescription": "Memotong bidang gambar video untuk membuang bagian pinggir, garis hitam, atau memusatkan perhatian pada bagian tertentu.",
+    "resultTitle": "Video terpotong",
+    "shortDescription": "Potong pinggiran gambar video",
+    "title": "Potong bidang video",
+    "toolInfo": {
+      "description": "Memotong bidang gambar video. Tentukan posisi X dan Y serta lebar dan tingginya.",
+      "title": "Potong bidang video"
+    },
+    "videoDimensions": "Ukuran video: {{width}} × {{height}} piksel",
+    "videoInformation": "Info video",
+    "width": "Lebar",
+    "xCoordinate": "X (kiri)",
+    "yCoordinate": "Y (atas)"
+  },
+  "flip": {
+    "description": "Balik video secara mendatar atau tegak. Cocok untuk efek cermin atau memperbaiki arah video.",
+    "horizontalLabel": "Mendatar (cermin)",
+    "inputTitle": "Video asal",
+    "orientation": "Arah halaman",
+    "resultTitle": "Video terbalik",
+    "shortDescription": "Balik video mendatar atau tegak",
+    "title": "Balik video",
+    "verticalLabel": "Tegak (terbalik)"
+  },
+  "gif": {
+    "changeSpeed": {
+      "description": "Ubah kecepatan animasi GIF. Percepat atau perlambat dengan gerakan tetap halus.",
+      "inputTitle": "GIF asal",
+      "options": {
+        "speedLabel": "Kecepatan: x",
+        "title": "Pengaturan"
+      },
+      "resultTitle": "GIF hasil",
+      "shortDescription": "Ubah kecepatan animasi GIF",
+      "title": "Ubah kecepatan GIF"
+    },
+    "imagesToGif": {
+      "title": "Gambar ke GIF",
+      "description": "Buat animasi GIF dari beberapa gambar. Atur urutan dan kecepatannya, lalu animasinya langsung jadi.",
+      "shortDescription": "Ubah beberapa gambar menjadi animasi GIF",
+      "inputTitle": "Gambar asal",
+      "resultTitle": "Animasi GIF",
+      "loadingText": "Membuat GIF…",
+      "frameOptions": "Pengaturan bingkai",
+      "frameDelayDescription": "Lama tiap gambar tampil, dalam milidetik (500 = 0,5 detik)",
+      "frameRateDescription": "Kecepatan animasi dalam bingkai per detik (FPS)",
+      "frameRateValueDescription": "Tentukan nilainya",
+      "frameDelay": "Jeda antargambar",
+      "frameRate": "Bingkai per detik (FPS)"
+    }
+  },
+  "loop": {
+    "description": "Buat video berulang dari satu video.",
+    "inputTitle": "Video asal",
+    "loops": "Pengulangan",
+    "numberOfLoops": "Jumlah pengulangan",
+    "resultTitle": "Video berulang",
+    "shortDescription": "Buat video yang berulang",
+    "title": "Ulangi video",
+    "toolInfo": {
+      "description": "Mengulang video beberapa kali menjadi satu video panjang. Jumlah pengulangannya bisa ditentukan.",
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "mergeVideo": {
+    "description": "Gabungkan beberapa video menjadi satu.",
+    "inputTitle": "Video asal",
+    "longDescription": "Menggabungkan beberapa video menjadi satu. Pilih videonya, atur urutannya, lalu gabungkan.",
+    "resultTitle": "Video gabungan",
+    "shortDescription": "Gabungkan beberapa video dengan mudah.",
+    "title": "Gabung video"
+  },
+  "resize": {
+    "customDimensions": "Ukuran sendiri",
+    "customMode": "Ukuran sendiri",
+    "customModeDesc": "Tentukan lebar dan tinggi sendiri",
+    "description": "Ubah ukuran video ke 240p, 360p, 480p, 720p, 1080p, atau ukuran sendiri. Perbandingan sisinya dijaga supaya gambar tidak gepeng.",
+    "height": "Tinggi (piksel)",
+    "inputTitle": "Video asal",
+    "loadingText": "Mengubah ukuran video…",
+    "maintainAspectRatio": "Jaga perbandingan sisi",
+    "mode": "Cara mengubah ukuran",
+    "presetMode": "Resolusi siap pakai",
+    "presetModeDesc": "Pilih dari resolusi video umum",
+    "resolution": "Resolusi",
+    "resultTitle": "Video hasil",
+    "shortDescription": "Ubah resolusi video",
+    "title": "Ubah ukuran video",
+    "width": "Lebar (piksel)"
+  },
+  "rotate": {
+    "180Degrees": "180° (terbalik)",
+    "270Degrees": "270° (90° berlawanan jarum jam)",
+    "90Degrees": "90° searah jarum jam",
+    "description": "Putar video 90, 180, atau 270 derajat untuk memperbaiki arahnya.",
+    "inputTitle": "Video asal",
+    "resultTitle": "Video terputar",
+    "rotation": "Putaran",
+    "shortDescription": "Putar video dengan sudut tertentu",
+    "title": "Putar video"
+  },
+  "trim": {
+    "description": "Potong video dengan menentukan waktu mulai dan selesai.",
+    "endTime": "Waktu selesai",
+    "inputTitle": "Video asal",
+    "resultTitle": "Video terpotong",
+    "shortDescription": "Ambil bagian tertentu dari video",
+    "startTime": "Waktu mulai",
+    "timestamps": "Waktu",
+    "title": "Potong video"
+  }
+}

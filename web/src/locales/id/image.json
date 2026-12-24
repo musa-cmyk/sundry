@@ -1,0 +1,400 @@
+{
+  "changeColors": {
+    "description": "Ganti warna tertentu pada gambar dengan warna lain.",
+    "fromColor": {
+      "colorOption": "Ganti warna tertentu",
+      "selectorDescription": "Ganti warna ini (warna asal)",
+      "similarityDescription": "Ikutkan warna yang mirip sekian persen dengan warna asal. Contohnya, putih 10% juga mencakup sedikit abu-abu.",
+      "title": "Warna asal",
+      "transparentOption": "Ganti piksel transparan"
+    },
+    "inputTitle": "Gambar asal",
+    "resultTitle": "Gambar hasil",
+    "shortDescription": "Tukar warna pada gambar",
+    "title": "Ganti warna gambar",
+    "toColor": {
+      "colorOption": "Ganti dengan warna tertentu",
+      "selectorDescription": "Dengan warna ini (warna tujuan)",
+      "title": "Warna tujuan",
+      "transparentOption": "Ganti menjadi transparan"
+    }
+  },
+  "changeOpacity": {
+    "description": "Mengatur tembus pandang gambar. Pilih gambar, geser nilainya antara 0 (tembus pandang penuh) dan 1 (tidak tembus pandang), lalu simpan hasilnya.",
+    "shortDescription": "Atur tembus pandang gambar",
+    "title": "Atur transparansi gambar",
+    "inputTitle": "Gambar asal",
+    "resultTitle": "Gambar hasil",
+    "options": {
+      "opacitySettings": "Pengaturan transparansi",
+      "opacityDescription": "Nilai 0 berarti tembus pandang, 1 berarti tidak tembus pandang",
+      "solidOpacityTitle": "Merata",
+      "solidOpacityDescription": "Semua bagian gambar memakai nilai yang sama",
+      "gradientOpacityTitle": "Gradasi",
+      "gradientOpacityDescription": "Transparansi berubah bertahap",
+      "gradientType": "Jenis gradasi",
+      "linearOpacity": "Gradasi lurus",
+      "radialOpacity": "Gradasi melingkar",
+      "opacityArea": "Bagian yang diatur",
+      "leftPosition": "Posisi dari kiri",
+      "topPosition": "Posisi dari atas",
+      "width": "Lebar",
+      "height": "Tinggi",
+      "backgroundOptions": "Latar",
+      "transparentAlpha": "Transparan (alpha)",
+      "transparentAlphaDescription": "Pertahankan transparansi gambar (bawaan)",
+      "solidColor": "Warna polos",
+      "solidColorDescription": "Letakkan gambar di atas warna polos",
+      "chooseBackgroundColor": "Pilih warna latar",
+      "insideOut": "Dalam → luar",
+      "outsideIn": "Luar → dalam",
+      "gradientDirection": "Arah gradasi"
+    }
+  },
+  "compress": {
+    "compressedSize": "Total ukuran setelah dikompres",
+    "compressing": "Mengompres gambar…",
+    "compressionOptions": "Pengaturan kompresi",
+    "description": "Perkecil ukuran satu atau banyak gambar dengan mutu tetap terjaga. Hasil banyak gambar bisa disimpan sekaligus sebagai ZIP.",
+    "failedToCompress": "Gambar gagal dikompres. Silakan coba lagi.",
+    "fileSizes": "Ukuran berkas",
+    "inputTitle": "Gambar asal",
+    "maxFileSizeDescription": "Ukuran maksimal tiap gambar dalam megabita",
+    "originalSize": "Total ukuran asli",
+    "qualityDescription": "Mutu gambar dalam persen. Makin kecil nilainya, makin kecil berkasnya",
+    "resultTitle": "Gambar terkompres",
+    "shortDescription": "Kompres satu atau banyak gambar sekaligus.",
+    "someFailedToCompress": "Beberapa gambar tidak bisa dikompres dan dilewati.",
+    "title": "Kompres gambar"
+  },
+  "compressPng": {
+    "alreadyOptimized": "PNG ini sudah lebih kecil daripada hasil yang bisa kami buat, jadi dibiarkan apa adanya.",
+    "alreadyOptimizedFiles": "Sudah kecil dan dibiarkan apa adanya: {{files}}",
+    "colors": "Jumlah warna",
+    "compressedSize": "Ukuran setelah dikompres",
+    "compressing": "Mengompres PNG…",
+    "compressionOptions": "Pengaturan kompresi",
+    "description": "Mengompres satu atau banyak gambar PNG tanpa mengubah lebar dan tingginya. Caranya dengan mengurangi jumlah warna lalu menyimpan ulang. Tingkat kompresi dan ukuran maksimal bisa diatur.",
+    "dimensions": "Dimensi",
+    "dimensionsUnchanged": "(tidak berubah)",
+    "dithering": "Dithering",
+    "ditheringDescription": "Menyamarkan garis pada gradasi warna, tetapi berkasnya sedikit lebih besar",
+    "failed": "PNG tidak bisa dikompres. Silakan coba lagi.",
+    "fileSizes": "Ukuran berkas",
+    "inputTitle": "PNG asal",
+    "maxOutputSizeDescription": "Ukuran maksimal hasil dalam kilobita. Jumlah warna dikurangi sampai ukurannya cukup. Isi 0 jika tanpa batas",
+    "noStatsYet": "Pilih PNG untuk melihat penghematannya",
+    "originalSize": "Ukuran asli",
+    "qualityDescription": "Mutu dalam persen (1–100). Nilai kecil berarti warna lebih sedikit dan berkas lebih kecil",
+    "resultTitle": "PNG terkompres",
+    "shortDescription": "Kompres PNG dengan cepat",
+    "someFailed": "Berkas ini tidak bisa dikompres: {{files}}",
+    "targetNotReached": "Ukuran maksimal tidak tercapai walau warnanya sudah paling sedikit. Gambar dikompres semaksimal mungkin.",
+    "targetNotReachedFiles": "Ukuran maksimal tidak tercapai untuk: {{files}}. Berkas itu dikompres semaksimal mungkin.",
+    "title": "Kompres PNG"
+  },
+  "convertJgpToPng": {
+    "description": "Ubah gambar JPG menjadi PNG. Cukup pilih gambarnya.",
+    "shortDescription": "Ubah gambar JPG menjadi PNG",
+    "title": "JPG ke PNG"
+  },
+  "createTransparent": {
+    "description": "Buat gambar transparan dengan menghapus warna latar yang dipilih.",
+    "shortDescription": "Buat gambar menjadi transparan",
+    "title": "Buat PNG transparan"
+  },
+  "crop": {
+    "description": "Potong gambar untuk membuang bagian yang tidak perlu.",
+    "inputTitle": "Gambar asal",
+    "resultTitle": "Gambar terpotong",
+    "shortDescription": "Potong gambar dengan cepat.",
+    "title": "Potong gambar"
+  },
+  "editor": {
+    "description": "Editor gambar untuk memotong, memutar, memberi tulisan, mengatur warna, dan menambahkan tanda air langsung di HP.",
+    "shortDescription": "Sunting gambar dengan alat yang lengkap",
+    "title": "Editor gambar"
+  },
+  "imageToText": {
+    "description": "Ambil tulisan dari gambar (JPG, PNG) dengan OCR.",
+    "shortDescription": "Ambil tulisan dari gambar.",
+    "title": "Gambar ke teks (OCR)",
+    "inputTitle": "Gambar asal",
+    "resultTitle": "Teks hasil",
+    "options": {
+      "title": "Pengaturan OCR",
+      "langDesc": "Pilih bahasa utama pada gambar supaya hasilnya lebih tepat",
+      "paragraphTitle": "Kenali paragraf",
+      "paragraphDesc": "Berusaha mempertahankan susunan paragraf"
+    }
+  },
+  "qrCode": {
+    "description": "Buat kode QR untuk alamat web, teks, email, telepon, SMS, Wi-Fi, kontak, dan lainnya.",
+    "groups": {
+      "details": {
+        "email": {
+          "address": {
+            "description": "Alamat email",
+            "placeholder": "example@example.com"
+          },
+          "body": {
+            "description": "Isi email (opsional)",
+            "placeholder": "Isi email"
+          },
+          "subject": {
+            "description": "Subjek email (opsional)",
+            "placeholder": "Subjek"
+          }
+        },
+        "phone": {
+          "description": "Nomor telepon",
+          "placeholder": "+1234567890"
+        },
+        "sms": {
+          "message": {
+            "description": "Pesan (opsional)",
+            "placeholder": "Tulis pesan di sini"
+          },
+          "number": {
+            "description": "Nomor telepon",
+            "placeholder": "+1234567890"
+          }
+        },
+        "text": {
+          "description": "Masukkan teks",
+          "placeholder": "Tulis teks di sini"
+        },
+        "title": "Rincian {{type}}",
+        "url": {
+          "description": "Masukkan alamat web",
+          "placeholder": "https://example.com"
+        },
+        "vcard": {
+          "address": {
+            "description": "Alamat",
+            "placeholder": "Jl. Merdeka 123, Kota, Indonesia"
+          },
+          "company": {
+            "description": "Perusahaan (opsional)",
+            "placeholder": "Nama perusahaan"
+          },
+          "email": {
+            "description": "Email",
+            "placeholder": "john@example.com"
+          },
+          "name": {
+            "description": "Nama lengkap",
+            "placeholder": "Budi Santoso"
+          },
+          "phone": {
+            "description": "Telepon",
+            "placeholder": "+1234567890"
+          },
+          "title": {
+            "description": "Jabatan (opsional)",
+            "placeholder": "Guru"
+          },
+          "website": {
+            "description": "Situs web (opsional)",
+            "placeholder": "https://example.com"
+          }
+        },
+        "wifi": {
+          "encryption": {
+            "label": "Jenis keamanan",
+            "options": {
+              "none": "Tidak ada",
+              "wep": "WEP",
+              "wpa": "WPA"
+            }
+          },
+          "password": {
+            "description": "Kata sandi",
+            "placeholder": "Kata sandi"
+          },
+          "ssid": {
+            "description": "Nama Wi-Fi (SSID)",
+            "placeholder": "Nama jaringan"
+          }
+        }
+      },
+      "settings": {
+        "bgColor": "Warna latar",
+        "correctionLevel": {
+          "helperText": "Tingkat tinggi lebih tahan rusak, tetapi memuat lebih sedikit data",
+          "label": "Ketahanan kode",
+          "options": {
+            "h": "H (~30%)",
+            "l": "L (~7%)",
+            "m": "M (~15%)",
+            "q": "Q (~25%)"
+          }
+        },
+        "fgColor": "Warna kode",
+        "size": {
+          "description": "Ukuran dalam piksel (100–1000)"
+        },
+        "title": "Pengaturan kode QR"
+      },
+      "type": {
+        "label": "Pilih jenis kode QR",
+        "options": {
+          "email": "Email",
+          "phone": "Telepon",
+          "sms": "SMS",
+          "text": "Teks",
+          "url": "Alamat web",
+          "vcard": "vCard (kontak)",
+          "wifi": "Wi-Fi"
+        },
+        "title": "Jenis kode QR"
+      }
+    },
+    "longDescription": "Buat kode QR untuk alamat web, teks, email, telepon, SMS, Wi-Fi, kontak, dan lainnya. Ukuran dan warnanya bisa diatur.",
+    "options": {
+      "address": "Alamat",
+      "company": "Perusahaan (opsional)",
+      "email": "Email",
+      "emailBody": "Isi email (opsional)",
+      "emailSubject": "Subjek email (opsional)",
+      "encryptionType": "Jenis keamanan",
+      "fullName": "Nama lengkap",
+      "job": "Jabatan (opsional)",
+      "message": "Pesan (opsional)",
+      "name": "Nama",
+      "password": "Kata sandi",
+      "phone": "Nomor telepon",
+      "qrType": "Pilih jenis kode QR",
+      "size": "Ukuran dalam piksel (100–1000)",
+      "ssid": "Nama Wi-Fi (SSID)",
+      "text": "Masukkan teks",
+      "url": "Masukkan alamat web",
+      "website": "Situs web (opsional)"
+    },
+    "result": {
+      "title": "Kode QR"
+    },
+    "resultOutput": "Kode QR",
+    "shortDescription": "Buat kode QR untuk berbagai keperluan.",
+    "title": "Pembuat kode QR"
+  },
+  "removeBackground": {
+    "description": "Hapus latar foto orang sehingga yang tersisa hanya orangnya, dengan latar transparan.",
+    "shortDescription": "Hapus latar foto orang secara otomatis",
+    "title": "Hapus latar foto"
+  },
+  "resize": {
+    "description": "Ubah ukuran gambar memakai piksel atau persen. Perbandingan sisi bisa dijaga. Hasilnya bisa disimpan satu per satu atau sekaligus sebagai ZIP.",
+    "dimensionType": "Ukuran yang diatur",
+    "heightDescription": "Tinggi (piksel)",
+    "inputTitle": "Gambar asal",
+    "maintainAspectRatio": "Jaga perbandingan sisi",
+    "maintainAspectRatioDescription": "Pertahankan perbandingan lebar dan tinggi aslinya.",
+    "percentage": "Persentase",
+    "percentageDescription": "Persen dari ukuran asli (50 berarti setengahnya, 200 berarti dua kali lipat)",
+    "resizeByPercentage": "Menurut persen",
+    "resizeByPercentageDescription": "Ubah ukuran memakai persen dari ukuran asli.",
+    "resizeByPixels": "Menurut piksel",
+    "resizeByPixelsDescription": "Ubah ukuran dengan menentukan piksel.",
+    "resizeMethod": "Cara mengubah ukuran",
+    "resultTitle": "Gambar hasil",
+    "setHeight": "Atur tinggi",
+    "setHeightDescription": "Tentukan tinggi, lebarnya menyesuaikan.",
+    "setWidth": "Atur lebar",
+    "setWidthDescription": "Tentukan lebar, tingginya menyesuaikan.",
+    "shortDescription": "Ubah ukuran satu atau banyak gambar sekaligus.",
+    "title": "Ubah ukuran gambar",
+    "toolInfo": {
+      "description": "Mengubah ukuran satu atau banyak gambar JPG, PNG, SVG, atau GIF sekaligus. Ukurannya bisa ditentukan dalam piksel atau persen, dan perbandingan sisi bisa dijaga. Hasil banyak gambar digabung dalam satu ZIP.",
+      "title": "Ubah ukuran gambar"
+    },
+    "widthDescription": "Lebar (piksel)"
+  },
+  "rotate": {
+    "description": "Putar gambar dengan sudut tertentu.",
+    "inputTitle": "Gambar asal",
+    "options": {
+      "angle": "Sudut",
+      "customDesc": "Putar dengan sudut bebas (derajat).",
+      "customTitle": "Sudut bebas",
+      "method": "Cara memutar",
+      "presetDesc": "Putar dengan sudut yang sudah tersedia.",
+      "presetTitle": "Sudut siap pakai"
+    },
+    "resultTitle": "Gambar terputar",
+    "shortDescription": "Putar gambar dengan mudah.",
+    "title": "Putar gambar"
+  },
+  "split": {
+    "description": "Bagi peta atau gambar besar menjadi beberapa halaman sesuai ukuran kertas dan jarak tepi. Tentukan jumlah piksel per kotak supaya skalanya tepat.",
+    "inputTitle": "Gambar asal",
+    "loadingText": "Memuat… Mohon tunggu sebentar.",
+    "pageParameters": {
+      "padding": {
+        "description": "Jarak tepi gambar di setiap halaman (dalam satuan yang dipilih)",
+        "label": "Jarak tepi"
+      },
+      "selectPageFormat": "Pilih ukuran kertas",
+      "title": "Pengaturan halaman"
+    },
+    "resultTitle": "Pisah PDF",
+    "scaleParameters": {
+      "pxPerSquareQuantity": {
+        "description": "Jumlah piksel untuk sekian kotak pada gambar asli (mendatar atau tegak)",
+        "label": "Piksel untuk sejumlah kotak"
+      },
+      "squareQuantity": {
+        "description": "Jumlah kotak (mendatar atau tegak) yang dipakai sebagai patokan skala",
+        "label": "Jumlah kotak"
+      },
+      "title": "Pengaturan skala",
+      "unitsPerOneSquare": {
+        "description": "Ukuran cetak satu kotak dalam satuan yang dipilih",
+        "label": "Ukuran satu kotak"
+      }
+    },
+    "shortDescription": "Bagi gambar besar menjadi beberapa halaman (PDF).",
+    "title": "Bagi gambar ke beberapa halaman",
+    "units": {
+      "options": {
+        "in": "Inci (in)",
+        "mm": "Milimeter (mm)",
+        "pt": "Poin (pt)"
+      },
+      "select": "Pilih satuan ukuran",
+      "title": "Satuan"
+    }
+  },
+  "watermark": {
+    "description": "Tambahkan tulisan tanda air pada satu atau banyak gambar, memakai nama berkas atau teks sendiri.",
+    "failedToProcess": "Tanda air gagal ditambahkan pada satu atau beberapa gambar. Silakan coba lagi.",
+    "inputTitle": "Gambar asal",
+    "options": {
+      "color": "Warna tanda air.",
+      "customStringWatermarkDesc": "Teks yang sama untuk semua gambar.",
+      "customStringWatermarkTitle": "Teks sendiri",
+      "filenameWatermarkDesc": "Nama berkas tiap gambar menjadi tanda airnya.",
+      "filenameWatermarkTitle": "Nama berkas",
+      "fontSize": "Ukuran huruf.",
+      "opacity": "Transparansi tanda air.",
+      "position": {
+        "bottomLeft": "Kiri bawah",
+        "bottomRight": "Kanan bawah",
+        "center": "Tengah",
+        "topLeft": "Kiri atas",
+        "topRight": "Kanan atas"
+      },
+      "positionTitle": "Posisi",
+      "styleTitle": "Gaya",
+      "watermark": "Teks tanda air.",
+      "watermarkTitle": "Sumber teks"
+    },
+    "outputTitle": "Gambar bertanda air",
+    "shortDescription": "Tambahkan tulisan tanda air pada gambar",
+    "title": "Tanda air gambar",
+    "toolInfo": {
+      "longDescription": "Tanda air membantu melindungi karya, menunjukkan pemilik, dan menata kumpulan gambar. Anda bisa memakai nama berkas tiap gambar atau satu teks yang sama untuk semuanya. Ukuran huruf, transparansi, warna, dan posisinya bisa diatur.",
+      "title": "Apa itu tanda air gambar?"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+Sundry
+Copyright (C) 2026 musa-cmyk · Ruang Digital
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Program ini adalah perangkat lunak bebas: Anda boleh membagikan dan/atau mengubahnya
+di bawah ketentuan GNU General Public License sebagaimana diterbitkan oleh Free Software
+Foundation, baik versi 3 dari Lisensi, atau (sesuai pilihan Anda) versi yang lebih baru,
+dengan ketentuan tambahan di bawah ini. Lihat berkas LICENSE.
+
+This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version, with the additional
+terms below. See the LICENSE file.
+
+------------------------------------------------------------------------------------------
+KETENTUAN TAMBAHAN (GPL-3.0 PASAL 7b)
+------------------------------------------------------------------------------------------
+Setiap salinan atau karya turunan dari perangkat lunak ini wajib tetap menampilkan
+atribusi "Dibuat oleh musa-cmyk · Ruang Digital" beserta tautan ke repositori asli
+https://github.com/musa-cmyk/sundry pada layar Tentang (Appropriate Legal Notices)
+aplikasi.
+
+------------------------------------------------------------------------------------------
+ADDITIONAL TERMS (GPL-3.0 SECTION 7b)
+------------------------------------------------------------------------------------------
+Every copy or derivative work of this software must keep displaying the attribution
+"Dibuat oleh musa-cmyk · Ruang Digital" ("Made by musa-cmyk · Ruang Digital") together
+with a link to the original repository https://github.com/musa-cmyk/sundry on the
+application's About screen (its Appropriate Legal Notices).
+
+------------------------------------------------------------------------------------------
+Catatan / Note
+------------------------------------------------------------------------------------------
+- Ketentuan tambahan ini HANYA berlaku untuk bagian yang dibuat musa-cmyk. Ketentuan ini tidak
+  berlaku untuk OmniTools dan komponen pihak ketiga lain, yang tetap memakai lisensinya sendiri.
+  These additional terms apply ONLY to the parts written by musa-cmyk. They do not apply to
+  OmniTools or any other third-party component, which keep their own licences.
+
+------------------------------------------------------------------------------------------
+Asal kode / Origin
+------------------------------------------------------------------------------------------
+Sundry berbasis OmniTools (https://github.com/iib0011/omni-tools),
+Copyright (c) 2024 Ibrahima Gaye Coulibaly, lisensi MIT. Teks lisensi aslinya ada di web/LICENSE.
+Sundry adalah proyek terpisah dan tidak berafiliasi dengan atau didukung oleh OmniTools.
+
+Sundry is based on OmniTools (https://github.com/iib0011/omni-tools),
+Copyright (c) 2024 Ibrahima Gaye Coulibaly, MIT licence. Its original licence text is in web/LICENSE.
+Sundry is a separate project, not affiliated with or endorsed by OmniTools.
+
+Komponen lain / Other components: THIRD_PARTY_LICENSES.txt (dibuat saat build, tampil di
+Tentang > Lisensi komponen). Kode sumber komponen GPL dan LGPL: SUMBER.md.

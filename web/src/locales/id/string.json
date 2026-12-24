@@ -1,0 +1,423 @@
+{
+  "base64": {
+    "decode": "Decode Base64",
+    "description": "Encode atau decode teks dengan Base64.",
+    "encode": "Encode Base64",
+    "inputTitle": "Data asal",
+    "optionsTitle": "Pengaturan Base64",
+    "resultTitle": "Hasil",
+    "shortDescription": "Encode atau decode data dengan Base64.",
+    "title": "Encoder/decoder Base64",
+    "toolInfo": {
+      "description": "Base64 adalah cara menuliskan data dalam bentuk teks ASCII. Biasanya dipakai untuk mengirim data biner lewat media yang hanya mendukung teks. Base64 bukan enkripsi, jadi jangan dipakai untuk menyembunyikan rahasia.",
+      "title": "Apa itu Base64?"
+    }
+  },
+  "censor": {
+    "description": "Menyensor kata tertentu dalam teks. Tulis daftar kata yang ingin disembunyikan, satu kata per baris, lalu kata itu akan ditutup simbol atau diganti kata lain.",
+    "shortDescription": "Tutup kata kasar atau ganti dengan kata lain.",
+    "title": "Sensor teks"
+  },
+  "createPalindrome": {
+    "description": "Membuat palindrom dari teks apa pun, yaitu teks yang sama jika dibaca dari depan maupun belakang.",
+    "shortDescription": "Buat teks yang sama dibaca dari depan dan belakang",
+    "title": "Buat palindrom"
+  },
+  "emailExtractor": {
+    "description": "Mengambil semua alamat email dari teks apa pun. Tempel teksnya dan daftar emailnya langsung muncul.",
+    "options": {
+      "title": "Pengaturan",
+      "uniqueDesc": "Tampilkan setiap alamat email satu kali saja",
+      "uniqueTitle": "Hapus yang ganda"
+    },
+    "shortDescription": "Ambil alamat email dari teks",
+    "title": "Pengambil email"
+  },
+  "extractSubstring": {
+    "description": "Mengambil sebagian teks. Masukkan teks, lalu tentukan posisi awal dan panjang bagian yang diambil.",
+    "shortDescription": "Ambil sebagian teks menurut posisinya",
+    "title": "Ambil potongan teks"
+  },
+  "hiddenCharacterDetector": {
+    "analysisOptions": "Pengaturan pemeriksaan",
+    "category": "Kategori",
+    "description": "Temukan karakter Unicode tersembunyi, terutama RTL Override yang bisa dipakai untuk menipu.",
+    "foundChars": "Ditemukan {{count}} karakter tersembunyi:",
+    "inputPlaceholder": "Tempel teks yang ingin diperiksa…",
+    "inputTitle": "Teks yang diperiksa",
+    "invisibleChar": "Karakter tak terlihat",
+    "invisibleFound": "Ada karakter tak terlihat",
+    "longDescription": "Membantu menemukan karakter Unicode tersembunyi dalam teks, terutama RTL Override yang bisa dipakai untuk menipu. Karakter tak terlihat dan karakter tanpa lebar juga dikenali.",
+    "noHiddenChars": "Tidak ada karakter tersembunyi.",
+    "optionsDescription": "Pilih jenis karakter tersembunyi yang dicari dan cara menampilkannya.",
+    "position": "Posisi",
+    "rtlAlert": "⚠️ Ada karakter RTL Override! Teks ini mungkin menyembunyikan sesuatu yang berbahaya.",
+    "rtlFound": "Ada RTL Override",
+    "rtlOverride": "Karakter RTL Override",
+    "rtlWarning": "PERINGATAN: ada karakter RTL Override! Karakter ini bisa dipakai untuk menipu.",
+    "shortDescription": "Temukan karakter Unicode tersembunyi dalam teks",
+    "summary": "Ringkasan pemeriksaan",
+    "title": "Pendeteksi karakter tersembunyi",
+    "totalChars": "Jumlah karakter tersembunyi: {{count}}",
+    "unicode": "Unicode",
+    "zeroWidthChar": "Karakter tanpa lebar",
+    "zeroWidthFound": "Ada karakter tanpa lebar"
+  },
+  "join": {
+    "blankLinesAndTrailingSpaces": "Baris kosong dan spasi di akhir",
+    "deleteBlankDescription": "Hapus baris yang tidak berisi tulisan.",
+    "deleteBlankTitle": "Hapus baris kosong",
+    "deleteTrailingDescription": "Hapus spasi dan tab di akhir setiap baris.",
+    "deleteTrailingTitle": "Hapus spasi di akhir",
+    "description": "Gabungkan potongan teks dengan pemisah pilihan Anda.",
+    "inputTitle": "Potongan teks",
+    "joinCharacterDescription": "Tanda yang menghubungkan potongan teks. (Bawaannya spasi.)",
+    "joinCharacterPlaceholder": "Penghubung",
+    "resultTitle": "Teks gabungan",
+    "shortDescription": "Gabungkan bagian teks dengan pemisah",
+    "textMergedOptions": "Pengaturan penggabungan",
+    "title": "Gabung teks",
+    "toolInfo": {
+      "description": "Menggabungkan bagian teks yang dipisahkan baris baru. Anda bisa memilih tanda penghubung, melewati baris kosong, dan menghapus spasi di akhir baris.",
+      "title": "Apa itu Gabung teks?"
+    }
+  },
+  "palindrome": {
+    "description": "Memeriksa apakah sebuah teks adalah palindrom, yaitu sama jika dibaca dari depan maupun belakang. Bisa memeriksa banyak kata sekaligus.",
+    "shortDescription": "Periksa apakah teks sama dibaca dari depan dan belakang",
+    "title": "Cek palindrom"
+  },
+  "passwordGenerator": {
+    "avoidAmbiguous": "Hindari karakter yang mirip (i, I, l, 0, O)",
+    "description": "Buat kata sandi acak yang kuat. Panjang dan jenis karakternya bisa diatur, dan karakter yang mirip bisa dihindari.",
+    "includeLowercase": "Pakai huruf kecil (a-z)",
+    "includeNumbers": "Pakai angka (0-9)",
+    "includeSymbols": "Pakai simbol",
+    "includeUppercase": "Pakai huruf besar (A-Z)",
+    "lengthDesc": "Panjang kata sandi (4 sampai 256)",
+    "lengthPlaceholder": "misalnya 12",
+    "optionsTitle": "Pengaturan kata sandi",
+    "resultTitle": "Kata sandi",
+    "shortDescription": "Buat kata sandi acak yang kuat",
+    "title": "Pembuat kata sandi",
+    "toolInfo": {
+      "description": "Membuat kata sandi acak sesuai pilihan Anda. Panjang dan jenis karakternya bisa diatur. Kata sandi dibuat di HP dan tidak dikirim ke mana pun.",
+      "title": "Tentang Pembuat kata sandi"
+    }
+  },
+  "quote": {
+    "allowDoubleQuotation": "Boleh kutip ganda",
+    "description": "Tambahkan tanda kutip pada teks.",
+    "inputTitle": "Teks asal",
+    "leftQuoteDescription": "Tanda kutip kiri",
+    "processAsMultiLine": "Proses per baris",
+    "quoteEmptyLines": "Beri kutip pada baris kosong",
+    "quoteOptions": "Pengaturan kutip",
+    "resultTitle": "Teks berkutip",
+    "rightQuoteDescription": "Tanda kutip kanan",
+    "shortDescription": "Tambahkan tanda kutip dengan berbagai gaya",
+    "title": "Pemberi tanda kutip",
+    "toolInfo": {
+      "description": "Menambahkan tanda kutip pada teks. Tanda kutipnya bisa dipilih, teks banyak baris bisa diproses per baris, dan baris kosong bisa dilewati.",
+      "title": "Pemberi tanda kutip"
+    }
+  },
+  "randomizeCase": {
+    "description": "Mengubah huruf besar dan kecil secara acak. Cocok untuk membuat tulisan unik atau contoh data uji.",
+    "shortDescription": "Acak huruf besar dan kecil",
+    "title": "Acak besar-kecil huruf"
+  },
+  "removeDuplicateLines": {
+    "description": "Hapus baris yang ganda. Masukkan teks dan hasil tanpa baris ganda langsung muncul.",
+    "shortDescription": "Hapus baris yang berulang dari teks",
+    "title": "Hapus baris ganda"
+  },
+  "repeat": {
+    "delimiterDescription": "Pemisah antarhasil.",
+    "delimiterPlaceholder": "Pemisah",
+    "description": "Ulangi teks beberapa kali dengan pemisah pilihan Anda.",
+    "inputTitle": "Masukkan teks",
+    "numberPlaceholder": "Jumlah",
+    "repeatAmountDescription": "Jumlah pengulangan.",
+    "repetitionsDelimiter": "Pemisah pengulangan",
+    "resultTitle": "Teks berulang",
+    "shortDescription": "Ulangi teks beberapa kali",
+    "textRepetitions": "Pengulangan",
+    "title": "Ulangi teks",
+    "toolInfo": {
+      "description": "Mengulang teks beberapa kali, bisa ditambah pemisah.",
+      "title": "Ulangi teks"
+    }
+  },
+  "reverse": {
+    "description": "Membalik teks huruf demi huruf. Spasi dan karakter khusus tetap dipertahankan.",
+    "inputTitle": "Teks yang dibalik",
+    "processMultiLine": "Proses per baris",
+    "processMultiLineDescription": "Setiap baris dibalik sendiri-sendiri",
+    "resultTitle": "Teks terbalik",
+    "reversalOptions": "Pengaturan",
+    "shortDescription": "Balik teks huruf demi huruf",
+    "skipEmptyLines": "Lewati baris kosong",
+    "skipEmptyLinesDescription": "Baris kosong dihapus dari hasil",
+    "title": "Balik",
+    "trimWhitespace": "Rapikan spasi",
+    "trimWhitespaceDescription": "Hapus spasi di awal dan akhir setiap baris"
+  },
+  "rot13": {
+    "description": "Encode atau decode teks dengan sandi ROT13.",
+    "inputTitle": "Teks asal",
+    "resultTitle": "Hasil ROT13",
+    "shortDescription": "Encode atau decode teks dengan sandi ROT13.",
+    "title": "Encoder/decoder ROT13",
+    "toolInfo": {
+      "description": "ROT13 adalah sandi sederhana yang mengganti setiap huruf dengan huruf ke-13 setelahnya. Karena alfabet berisi 26 huruf, cara yang sama dipakai untuk menyandikan dan mengembalikannya. ROT13 tidak aman untuk rahasia.",
+      "title": "Apa itu ROT13?"
+    }
+  },
+  "rotate": {
+    "description": "Geser karakter dalam teks sejumlah posisi.",
+    "inputTitle": "Teks asal",
+    "processAsMultiLine": "Proses per baris (setiap baris digeser sendiri-sendiri)",
+    "resultTitle": "Teks tergeser",
+    "rotateLeft": "Geser ke kiri",
+    "rotateRight": "Geser ke kanan",
+    "rotationOptions": "Pengaturan geser",
+    "shortDescription": "Geser posisi karakter dalam teks.",
+    "stepDescription": "Jumlah posisi",
+    "title": "Geser teks",
+    "toolInfo": {
+      "description": "Menggeser karakter dalam teks ke kiri atau ke kanan sejumlah posisi. Teks banyak baris bisa digeser per baris.",
+      "title": "Penggeseran teks"
+    }
+  },
+  "slugGenerator": {
+    "description": "Ubah teks menjadi slug untuk alamat web.",
+    "inputTitle": "Teks asal",
+    "longDescription": "Mengubah teks menjadi slug yang rapi untuk alamat web. Spasi, karakter khusus, huruf beraksen, dan banyak baris sekaligus bisa diproses.",
+    "options": {
+      "caseDescription": "Pertahankan huruf besar dan kecil sesuai aslinya",
+      "caseLabel": "Bedakan huruf besar/kecil",
+      "title": "Pengaturan slug"
+    },
+    "resultTitle": "Slug",
+    "shortDescription": "Buat slug untuk alamat web dari teks.",
+    "title": "Pembuat slug"
+  },
+  "split": {
+    "charAfterChunkDescription": "Tanda setelah tiap bagian",
+    "charBeforeChunkDescription": "Tanda sebelum tiap bagian",
+    "chunksDescription": "Jumlah bagian yang sama panjang.",
+    "chunksTitle": "Menurut jumlah bagian",
+    "description": "Memisah teks menjadi beberapa bagian memakai pemisah, panjang, jumlah bagian, atau regex.",
+    "lengthDescription": "Jumlah karakter tiap bagian.",
+    "lengthTitle": "Menurut panjang",
+    "outputSeparatorDescription": "Tanda di antara bagian hasil. (Bawaannya baris baru \"\\n\".)",
+    "outputSeparatorOptions": "Pemisah hasil",
+    "regexDescription": "Regex untuk memecah teks. (Bawaannya beberapa spasi.)",
+    "regexTitle": "Pakai regex",
+    "resultTitle": "Hasil",
+    "shortDescription": "Pisah teks menjadi beberapa bagian",
+    "splitSeparatorOptions": "Cara memisah",
+    "symbolDescription": "Tanda untuk memecah teks. (Bawaannya spasi.)",
+    "symbolTitle": "Pakai tanda",
+    "title": "Pisah"
+  },
+  "statistic": {
+    "characterFrequencyAnalysis": "Frekuensi karakter",
+    "characterFrequencyAnalysisDescription": "Hitung kemunculan setiap karakter",
+    "delimitersOptions": "Pengaturan pemisah",
+    "description": "Hitung statistik lengkap dari teks.",
+    "includeEmptyLines": "Hitung baris kosong",
+    "includeEmptyLinesDescription": "Ikutkan baris kosong saat menghitung baris",
+    "inputTitle": "Masukkan teks",
+    "resultTitle": "Statistik teks",
+    "sentenceDelimitersDescription": "Tulis tanda akhir kalimat (pisahkan dengan koma), atau kosongkan untuk memakai bawaan.",
+    "sentenceDelimitersPlaceholder": "misalnya ., !, ?, …",
+    "shortDescription": "Hitung kata, huruf, kalimat, dan lainnya",
+    "statisticsOptions": "Pengaturan statistik",
+    "title": "Statistik teks",
+    "toolInfo": {
+      "description": "Menghitung jumlah karakter, kata, baris, kalimat, dan seberapa sering tiap karakter atau kata muncul.",
+      "title": "Apa itu {{title}}?"
+    },
+    "wordDelimitersDescription": "Tulis regex untuk menghitung kata, atau kosongkan untuk memakai bawaan.",
+    "wordDelimitersPlaceholder": "misalnya \\s.,;:!?\"«»()…",
+    "wordFrequencyAnalysis": "Frekuensi kata",
+    "wordFrequencyAnalysisDescription": "Hitung kemunculan setiap kata"
+  },
+  "tableTextConverter": {
+    "title": "Pengubah tabel teks",
+    "description": "Ubah tabel antara format Markdown, CSV, TSV, HTML, hasil MySQL, dan JSON.",
+    "shortDescription": "Ubah tabel Markdown, CSV, HTML, MySQL, dan JSON",
+    "longDescription": "Mengubah tabel antara format Markdown, CSV, TSV, HTML, hasil kueri MySQL, dan JSON. Tempel tabelnya, pilih format hasil, dan tabelnya langsung diubah. Format asalnya bisa dikenali otomatis.",
+    "inputTitle": "Tabel asal",
+    "resultTitle": "Tabel hasil",
+    "options": "Pengaturan",
+    "inputFormat": "Format asal",
+    "outputFormat": "Format hasil",
+    "autoDetect": "Kenali format asal otomatis (disarankan)",
+    "error": "Kesalahan"
+  },
+  "textCompare": {
+    "description": "Bandingkan dua teks dan soroti bagian yang ditambah, dihapus, dan diubah.",
+    "inputTitle": "Teks asal",
+    "longDescription": "Menunjukkan perbedaan antara dua versi teks: bagian yang ditambah, dihapus, dan diubah. Cocok untuk memeriksa suntingan atau membandingkan dokumen. Perbandingan bisa per kata atau per karakter.",
+    "options": {
+      "charLevel": "Per karakter",
+      "levelDesc": "Pilih seberapa rinci perbandingannya. Per kata menyorot perubahan kata, per karakter lebih rinci.",
+      "title": "Pengaturan perbandingan",
+      "wordLevel": "Per kata"
+    },
+    "resultTitle": "Perbedaan",
+    "shortDescription": "Temukan perbedaan dua teks",
+    "title": "Bandingkan teks"
+  },
+  "textReplacer": {
+    "description": "Ganti kata atau pola dalam teks.",
+    "findPatternInText": "Cari teks ini",
+    "findPatternUsingRegexp": "Cari dengan regex",
+    "inputTitle": "Teks yang diganti",
+    "newTextPlaceholder": "Teks baru",
+    "regexpDescription": "Tulis regex yang ingin diganti.",
+    "replacePatternDescription": "Tulis teks penggantinya.",
+    "replaceText": "Ganti teks",
+    "resultTitle": "Teks hasil",
+    "searchPatternDescription": "Tulis teks yang ingin diganti.",
+    "searchText": "Cari teks",
+    "shortDescription": "Cari dan ganti kata dalam teks",
+    "title": "Cari dan ganti teks",
+    "toolInfo": {
+      "description": "Mengganti kata tertentu dalam teks. Masukkan teks, tulis kata yang dicari dan penggantinya, dan hasilnya langsung muncul.",
+      "title": "Cari dan ganti teks"
+    }
+  },
+  "toMorse": {
+    "dashSymbolDescription": "Tanda untuk garis pada kode Morse.",
+    "description": "Ubah teks menjadi kode Morse.",
+    "dotSymbolDescription": "Tanda untuk titik pada kode Morse.",
+    "longSignal": "Sinyal panjang",
+    "resultTitle": "Kode Morse",
+    "shortDescription": "Ubah teks menjadi kode Morse",
+    "shortSignal": "Sinyal pendek",
+    "title": "Teks ke Morse"
+  },
+  "truncate": {
+    "addTruncationIndicator": "Tambahkan tanda pemotongan",
+    "charactersPlaceholder": "Karakter",
+    "description": "Persingkat teks sampai panjang tertentu.",
+    "indicatorDescription": "Karakter yang ditambahkan di akhir (atau awal) teks. Ikut dihitung dalam panjangnya.",
+    "inputTitle": "Masukkan teks",
+    "leftSideDescription": "Hapus karakter dari awal teks.",
+    "leftSideTruncation": "Potong dari kiri",
+    "lengthAndLines": "Panjang dan baris",
+    "lineByLineDescription": "Potong setiap baris sendiri-sendiri.",
+    "lineByLineTruncating": "Potong per baris",
+    "maxLengthDescription": "Jumlah karakter yang disisakan.",
+    "numberPlaceholder": "Jumlah",
+    "resultTitle": "Teks terpotong",
+    "rightSideDescription": "Hapus karakter dari akhir teks.",
+    "rightSideTruncation": "Potong dari kanan",
+    "shortDescription": "Potong teks sampai panjang tertentu",
+    "suffixAndAffix": "Tanda pemotongan",
+    "title": "Potong teks",
+    "toolInfo": {
+      "description": "Masukkan teks dan versi pendeknya langsung muncul.",
+      "title": "Potong teks"
+    },
+    "truncationSide": "Sisi yang dipotong"
+  },
+  "unicode": {
+    "caseOptionsTitle": "Huruf besar/kecil",
+    "decode": "Decode",
+    "description": "Ubah teks menjadi kode Unicode escape atau kembalikan menjadi teks biasa.",
+    "encode": "Encode",
+    "inputTitle": "Teks asal",
+    "optionsTitle": "Mode",
+    "resultTitle": "Hasil",
+    "shortDescription": "Encode atau decode teks dengan kode Unicode escape.",
+    "title": "Encoder/decoder Unicode",
+    "toolInfo": {
+      "description": "Mengubah teks menjadi kode Unicode escape (misalnya \\uXXXX) dan sebaliknya. Kode heksadesimalnya bisa memakai huruf besar atau kecil.",
+      "title": "Encoder/decoder Unicode"
+    },
+    "uppercase": "Heksadesimal huruf besar"
+  },
+  "uppercase": {
+    "description": "Ubah teks menjadi huruf besar.",
+    "inputTitle": "Masukkan teks",
+    "resultTitle": "Teks huruf besar",
+    "shortDescription": "Ubah teks menjadi huruf besar",
+    "title": "Ubah ke huruf besar"
+  },
+  "urlDecode": {
+    "inputTitle": "Teks asal (URL-encoded)",
+    "resultTitle": "Teks hasil",
+    "toolInfo": {
+      "description": "Masukkan teks dan kode URL-nya langsung dikembalikan menjadi teks biasa.",
+      "longDescription": "Mengembalikan teks URL-encoded menjadi teks biasa. Kode persen diubah menjadi karakter aslinya, misalnya %20 menjadi spasi, %3a menjadi titik dua, dan %2f menjadi garis miring.",
+      "shortDescription": "Kembalikan teks URL-encoded.",
+      "title": "Decoder URL"
+    }
+  },
+  "urlEditor": {
+    "addParameter": "Tambah parameter",
+    "credentialsNotSupported": "Alamat web dengan nama pengguna atau sandi tidak didukung.",
+    "delete": "Hapus",
+    "deleteParamAriaLabel": "Hapus parameter baris {{row}}",
+    "generatedUrl": "Alamat hasil",
+    "hash": "Fragmen",
+    "hashPlaceholder": "bagian",
+    "host": "Host",
+    "hostPlaceholder": "example.com",
+    "inputTitle": "Masukkan alamat web",
+    "invalidUrl": "Alamat web tidak valid",
+    "key": "Kunci",
+    "noParameters": "Tidak ada parameter",
+    "paramKeyAriaLabel": "Kunci parameter, baris {{row}}",
+    "paramValueAriaLabel": "Nilai parameter, baris {{row}}",
+    "parseButton": "Uraikan alamat",
+    "path": "Path",
+    "pathPlaceholder": "cari",
+    "protocol": "Protokol",
+    "queryParameters": "Parameter",
+    "toolInfo": {
+      "description": "Tempel alamat web lalu ketuk \"Uraikan alamat\" untuk melihat dan mengubah bagiannya.",
+      "longDescription": "Menguraikan alamat web menjadi protokol, host, path, fragmen, dan parameter supaya mudah diubah. Setelah mengganti alamat, ketuk \"Uraikan alamat\" lagi. Semua diproses di HP.",
+      "shortDescription": "Lihat dan ubah bagian alamat web.",
+      "title": "Editor alamat web"
+    },
+    "urlDetails": "Rincian alamat",
+    "value": "Nilai"
+  },
+  "urlEncode": {
+    "encodingOption": {
+      "nonSpecialCharDescription": "Kalau dipilih, semua karakter diubah ke kode URL, bukan hanya karakter khusus.",
+      "nonSpecialCharPlaceholder": "Encode semua karakter",
+      "title": "Pengaturan encode"
+    },
+    "inputTitle": "Teks asal (URL-encoded)",
+    "resultTitle": "Teks hasil",
+    "toolInfo": {
+      "description": "Masukkan teks dan kode URL-nya langsung muncul.",
+      "longDescription": "Mengubah teks menjadi kode URL. Karakter khusus diganti tanda persen dan dua angka heksadesimal, misalnya spasi menjadi %20, titik dua menjadi %3a, dan garis miring menjadi %2f. Karakter biasa tidak berubah, kecuali pilihan encode semua karakter diaktifkan.",
+      "shortDescription": "Ubah teks menjadi kode URL.",
+      "title": "Encoder URL"
+    }
+  },
+  "bcrypt": {
+    "title": "Bcrypt",
+    "inputTitle": "Teks asal",
+    "resultTitle": "Hash",
+    "shortDescription": "Buat hash Bcrypt",
+    "description": "Buat hash teks dengan algoritma Bcrypt.",
+    "options": {
+      "title": "Pengaturan",
+      "saltTitle": "Salt rounds",
+      "saltDesc": "Jumlah salt rounds untuk membuat hash."
+    },
+    "toolInfo": {
+      "title": "Apa itu Bcrypt?",
+      "longDescription": "Bcrypt adalah algoritma untuk menyimpan kata sandi dengan aman. Makin besar salt rounds, makin lama hash dibuat dan makin sulit ditebak."
+    }
+  }
+}

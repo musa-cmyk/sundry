@@ -1,0 +1,383 @@
+{
+ "search": {
+  "placeholder": "Cari",
+  "caseSensitive": "Bedakan huruf besar/kecil",
+  "wholeWord": "Kata utuh",
+  "resultsFound": "{count} ditemukan",
+  "page": "Halaman {page}"
+ },
+ "zoom": {
+  "in": "Perbesar",
+  "out": "Perkecil",
+  "fitWidth": "Selebar layar",
+  "fitPage": "Satu halaman",
+  "marquee": "Perbesar bagian",
+  "menu": "Menu perbesaran",
+  "level": "Perbesaran ({level}%)",
+  "dragTip": "Geser untuk memilih bagian yang diperbesar"
+ },
+ "pan": {
+  "toggle": "Mode geser"
+ },
+ "pointer": {
+  "toggle": "Mode pilih"
+ },
+ "capture": {
+  "screenshot": "Tangkapan",
+  "dragTip": "Geser untuk memilih bagian yang diambil",
+  "title": "Pratinjau tangkapan",
+  "download": "Simpan",
+  "cancel": "Batal"
+ },
+ "document": {
+  "menu": "Menu dokumen",
+  "open": "Buka",
+  "close": "Tutup",
+  "print": "Cetak",
+  "protect": "Keamanan",
+  "export": "Simpan PDF",
+  "fullscreen": "Layar penuh",
+  "loading": "Membuka dokumen…"
+ },
+ "emptyState": {
+  "title": "Belum ada dokumen",
+  "description": "Buka PDF untuk memulai.",
+  "descriptionMulti": "Beberapa dokumen bisa dibuka dalam tab.",
+  "openButton": "Buka dokumen",
+  "supportedFormats": "Format yang didukung: PDF"
+ },
+ "passwordPrompt": {
+  "title": "Perlu kata sandi",
+  "required": "Dokumen ini terkunci. Masukkan kata sandinya.",
+  "incorrect": "Kata sandi salah. Coba lagi.",
+  "incorrectWarning": "Kata sandi salah. Periksa lalu coba lagi.",
+  "label": "Kata sandi",
+  "placeholder": "Masukkan kata sandi dokumen",
+  "open": "Buka",
+  "opening": "Membuka…",
+  "cancel": "Batal",
+  "close": "Tutup"
+ },
+ "documentError": {
+  "title": "Dokumen gagal dibuka",
+  "unknown": "Terjadi kesalahan yang tidak dikenal",
+  "errorCode": "Kode kesalahan: {code}",
+  "close": "Tutup dokumen"
+ },
+ "panel": {
+  "sidebar": "Panel samping",
+  "search": "Cari",
+  "comment": "Komentar",
+  "thumbnails": "Halaman kecil",
+  "outline": "Daftar isi",
+  "annotationStyle": "Gaya catatan",
+  "redaction": "Panel penutupan teks"
+ },
+ "menu": {
+  "viewControls": "Pengaturan tampilan",
+  "zoomControls": "Pengaturan perbesaran",
+  "moreOptions": "Pilihan lain"
+ },
+ "outline": {
+  "title": "Daftar isi",
+  "loading": "Memuat daftar isi…",
+  "noOutline": "Tidak ada daftar isi",
+  "noBookmarks": "Dokumen ini tidak punya penanda halaman"
+ },
+ "page": {
+  "settings": "Pengaturan halaman",
+  "single": "Satu halaman",
+  "twoOdd": "Dua halaman (ganjil)",
+  "twoEven": "Dua halaman (genap)",
+  "vertical": "Tegak",
+  "horizontal": "Mendatar",
+  "spreadMode": "Susunan halaman",
+  "scrollLayout": "Arah gulir",
+  "rotation": "Putar halaman",
+  "next": "Halaman berikutnya",
+  "previous": "Halaman sebelumnya"
+ },
+ "rotate": {
+  "clockwise": "Putar searah jarum jam",
+  "counterClockwise": "Putar berlawanan jarum jam"
+ },
+ "selection": {
+  "copy": "Salin pilihan"
+ },
+ "mode": {
+  "view": "Lihat",
+  "annotate": "Catatan",
+  "shapes": "Bentuk",
+  "form": "Formulir",
+  "redact": "Tutup teks",
+  "insert": "Sisipkan"
+ },
+ "form": {
+  "textfield": "Isian teks",
+  "checkbox": "Kotak centang",
+  "radio": "Pilihan",
+  "select": "Daftar pilihan",
+  "listbox": "Kotak daftar"
+ },
+ "annotation": {
+  "text": "Teks",
+  "highlight": "Sorot",
+  "strikeout": "Coret",
+  "underline": "Garis bawah",
+  "squiggly": "Garis bergelombang",
+  "rectangle": "Persegi panjang",
+  "circle": "Lingkaran",
+  "line": "Garis",
+  "arrow": "Panah",
+  "polygon": "Segi banyak",
+  "polyline": "Garis bersambung",
+  "ink": "Pena",
+  "inkHighlighter": "Pena penyorot",
+  "stamp": "Stempel",
+  "caret": "Tanda sisip",
+  "insertText": "Sisipkan teks",
+  "replaceText": "Ganti teks",
+  "freeText": "Teks bebas",
+  "square": "Persegi",
+  "style": "Gaya catatan",
+  "styles": "Gaya {type}",
+  "defaults": "Bawaan {type}",
+  "color": "Warna",
+  "opacity": "Kepekatan",
+  "blendMode": "Mode campuran",
+  "strokeWidth": "Tebal garis",
+  "strokeColor": "Warna garis",
+  "borderStyle": "Gaya garis tepi",
+  "fillColor": "Warna isi",
+  "fontSize": "Ukuran huruf",
+  "fontFamily": "Huruf",
+  "textAlign": "Perataan teks",
+  "verticalAlign": "Perataan tegak",
+  "lineEnding": "Ujung garis",
+  "lineStart": "Awal garis",
+  "lineEnd": "Akhir garis",
+  "font": "Huruf",
+  "fontColor": "Warna huruf",
+  "backgroundColor": "Warna latar",
+  "noStyles": "Catatan ini tidak punya pengaturan gaya.",
+  "noStylesStamp": "Stempel tidak punya pengaturan gaya.",
+  "selectAnnotation": "Pilih catatan untuk melihat gayanya",
+  "deleteSelected": "Hapus catatan terpilih",
+  "deleteAllSelected": "Hapus yang dipilih",
+  "multiSelect": "{count} catatan dipilih",
+  "group": "Kelompokkan",
+  "ungroup": "Lepas kelompok",
+  "moreTools": "Alat lain",
+  "addLink": "Tambah tautan",
+  "removeLink": "Hapus tautan",
+  "gotoLink": "Buka tautan",
+  "comment": "Komentar",
+  "callout": "Teks berpanah",
+  "redact": "Tutup teks",
+  "overlayText": "Teks penutup",
+  "overlayTextPlaceholder": "misalnya DITUTUP",
+  "rotation": "Putaran"
+ },
+ "insert": {
+  "image": "Gambar",
+  "rubberStamp": "Stempel"
+ },
+ "redaction": {
+  "redact": "Tutup teks",
+  "area": "Tutup bagian",
+  "text": "Tutup teks",
+  "apply": "Terapkan penutupan",
+  "applyAll": "Terapkan semua",
+  "clearAll": "Hapus semua",
+  "deleteSelected": "Hapus penutup terpilih",
+  "commitSelected": "Terapkan penutup terpilih",
+  "emptyState": "Belum ada bagian yang ditutup",
+  "panel": {
+   "title": "Penutupan teks",
+   "itemCount": "{count} bagian menunggu",
+   "itemCountPlural": "{count} bagian menunggu",
+   "clearAll": "Hapus semua",
+   "redactAll": "Tutup semua"
+  }
+ },
+ "history": {
+  "undo": "Urungkan",
+  "redo": "Ulangi"
+ },
+ "comments": {
+  "page": "Halaman {page}",
+  "commentCount": "{count} komentar",
+  "commentCountPlural": "{count} komentar",
+  "addComment": "Tulis komentar…",
+  "addReply": "Tulis balasan…",
+  "showAllAnnotations": "Tampilkan semua catatan",
+  "closeAllAnnotations": "Tutup semua catatan",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "edit": "Ubah",
+  "delete": "Hapus",
+  "showMore": "selengkapnya",
+  "showLess": "ringkas",
+  "emptyState": "Tambahkan catatan dulu untuk bisa memberi komentar."
+ },
+ "blendMode": {
+  "normal": "Normal",
+  "multiply": "Kalikan",
+  "screen": "Layar",
+  "overlay": "Tumpang",
+  "darken": "Gelapkan",
+  "lighten": "Terangkan",
+  "colorDodge": "Cerahkan warna",
+  "colorBurn": "Pekatkan warna",
+  "hardLight": "Cahaya keras",
+  "softLight": "Cahaya lembut",
+  "difference": "Selisih",
+  "exclusion": "Pengecualian",
+  "hue": "Rona",
+  "saturation": "Kejenuhan",
+  "color": "Warna",
+  "luminosity": "Kecerahan"
+ },
+ "print": {
+  "title": "Pengaturan cetak",
+  "loading": "Menyiapkan dokumen…",
+  "pages": "Halaman yang dicetak",
+  "all": "Semua halaman",
+  "current": "Halaman ini ({currentPage})",
+  "specify": "Pilih halaman",
+  "specifyEG": "misalnya 1-3, 5, 8-10",
+  "total": "Jumlah halaman: {totalPages}",
+  "annotation": "Sertakan catatan",
+  "printing": "Mencetak…",
+  "print": "Cetak",
+  "cancel": "Batal"
+ },
+ "protect": {
+  "title": "Kunci dokumen",
+  "cancel": "Batal",
+  "apply": "Terapkan",
+  "applying": "Menerapkan…",
+  "applyFailed": "Penguncian gagal. Coba lagi.",
+  "removeFailed": "Kunci gagal dihapus. Coba lagi.",
+  "passwordMismatch": "Kata sandi tidak sama",
+  "noProtectionSelected": "Pilih minimal satu jenis penguncian.",
+  "bothPasswordsNote": "Orang yang membuka dengan kata sandi dokumen hanya mendapat izin terbatas. Pakai kata sandi pemilik untuk akses penuh.",
+  "openPassword": {
+   "title": "Perlu kata sandi untuk membuka",
+   "description": "Dokumen hanya bisa dilihat setelah memasukkan kata sandi.",
+   "label": "Kata sandi dokumen",
+   "placeholder": "Masukkan kata sandi",
+   "confirm": "Ulangi kata sandi",
+   "confirmPlaceholder": "Ulangi kata sandi"
+  },
+  "ownerPassword": {
+   "label": "Kata sandi pemilik",
+   "placeholder": "Masukkan kata sandi pemilik",
+   "confirm": "Ulangi kata sandi pemilik",
+   "confirmPlaceholder": "Ulangi kata sandi pemilik"
+  },
+  "permissions": {
+   "title": "Batasi izin",
+   "description": "Batasi yang boleh dilakukan orang lain.",
+   "allowedActions": "Yang diizinkan",
+   "print": "Mencetak",
+   "printHighQuality": "Mencetak mutu tinggi",
+   "copy": "Menyalin isi",
+   "accessibility": "Membaca untuk alat bantu",
+   "modify": "Mengubah isi",
+   "annotations": "Menambah catatan dan komentar",
+   "fillForms": "Mengisi formulir dan tanda tangan",
+   "assemble": "Menyusun dan mengambil halaman"
+  },
+  "encrypted": {
+   "title": "Dokumen terkunci",
+   "description": "Dokumen ini dikunci pemiliknya. Masukkan kata sandi pemilik untuk mengubah keamanannya.",
+   "enterOwnerPassword": "Masukkan kata sandi pemilik",
+   "unlockAndEdit": "Buka kunci dan ubah"
+  },
+  "modifyProtection": {
+   "title": "Ubah penguncian",
+   "description": "Pilih cara mengubah penguncian dokumen.",
+   "changeOption": "Ganti kata sandi atau izin",
+   "changeDescription": "Perbarui kata sandi atau izin dokumen.",
+   "removeOption": "Hapus semua penguncian",
+   "removeDescription": "Hapus kata sandi dari dokumen ini."
+  },
+  "removeProtection": {
+   "title": "Hapus penguncian",
+   "warning": "Yakin ingin menghapus penguncian?",
+   "description": "Semua kata sandi dihapus. Siapa pun bisa membuka dan mengubah dokumen ini.",
+   "confirm": "Hapus penguncian"
+  }
+ },
+ "security": {
+  "protected": {
+   "title": "Dokumen ini terkunci",
+   "description": "Berkas ini dikunci dan beberapa fitur mungkin tidak aktif. Buka Keamanan di menu dokumen untuk melihat izinnya.",
+   "viewPermissions": "Lihat izin"
+  },
+  "viewPermissions": {
+   "title": "Izin dokumen",
+   "description": "Berkas ini dibatasi pemiliknya dan perlu kata sandi untuk tindakan tertentu.",
+   "restrictedActions": "Yang dibatasi"
+  },
+  "unlock": {
+   "label": "Masukkan kata sandi pemilik untuk membuka kunci",
+   "placeholder": "Masukkan kata sandi pemilik",
+   "button": "Buka kunci",
+   "invalidPassword": "Kata sandi salah. Coba lagi.",
+   "failed": "Kunci gagal dibuka. Coba lagi.",
+   "success": "Kunci terbuka. Anda punya akses penuh."
+  }
+ },
+ "common": {
+  "close": "Tutup",
+  "back": "Kembali",
+  "cancel": "Batal"
+ },
+ "link": {
+  "title": "Sisipkan tautan",
+  "url": "Alamat web",
+  "page": "Halaman",
+  "enterUrl": "Masukkan alamat web",
+  "enterPage": "Masukkan nomor halaman",
+  "pageRange": "Halaman 1 sampai {totalPages}",
+  "link": "Tautkan"
+ },
+ "stamp": {
+  "title": "Stempel",
+  "allStamps": "Semua stempel",
+  "export": "Simpan stempel",
+  "emptyState": "Belum ada stempel di koleksi ini.",
+  "createFromSelected": "Buat stempel",
+  "createFromGroup": "Buat stempel dari kelompok",
+  "library": {
+   "custom": "Stempel sendiri"
+  }
+ },
+ "signature": {
+  "title": "Tanda tangan",
+  "createNew": "Buat tanda tangan baru",
+  "createNewWithInitials": "Buat tanda tangan dan paraf",
+  "placeSignature": "Tanda tangan",
+  "placeInitials": "Paraf",
+  "remove": "Hapus tanda tangan",
+  "emptyState": "Belum ada tanda tangan. Buat dulu satu.",
+  "create": {
+   "title": "Buat tanda tangan",
+   "draw": "Gambar",
+   "type": "Ketik",
+   "upload": "Pilih gambar",
+   "signatureLabel": "Tanda tangan",
+   "initialsLabel": "Paraf",
+   "clear": "Kosongkan",
+   "typePlaceholder": "misalnya Budi Santoso",
+   "initialsPlaceholder": "misalnya BS",
+   "uploadPlaceholder": "Ketuk untuk memilih gambar",
+   "font": "Huruf",
+   "color": "Warna",
+   "cancel": "Batal",
+   "save": "Simpan"
+  }
+ }
+}

@@ -1,0 +1,221 @@
+{
+  "checkLeapYears": {
+    "description": "Periksa apakah suatu tahun adalah tahun kabisat.",
+    "exampleDescription": "Seorang teman lahir pada 29 Februari, jadi ulang tahunnya hanya empat tahun sekali. Contoh ini memeriksa tahun 2025 sampai 2040 untuk mencari tahun kabisat berikutnya.",
+    "exampleTitle": "Mencari ulang tahun 29 Februari",
+    "inputTitle": "Masukkan tahun",
+    "resultTitle": "Hasil tahun kabisat",
+    "shortDescription": "Periksa tahun kabisat",
+    "title": "Cek tahun kabisat",
+    "toolInfo": {
+      "description": "Tahun kabisat memiliki satu hari tambahan, yaitu 29 Februari, supaya kalender tetap selaras dengan peredaran bumi. Tahun kabisat terjadi setiap 4 tahun, kecuali tahun yang habis dibagi 100 tetapi tidak habis dibagi 400.",
+      "title": "Apa itu tahun kabisat?"
+    }
+  },
+  "convertDateToUnix": {
+    "description": "Ubah tanggal biasa menjadi Unix timestamp.",
+    "options": "Pengaturan",
+    "outputOptions": "Pengaturan hasil",
+    "shortDescription": "Ubah tanggal ke Unix timestamp.",
+    "title": "Tanggal ke Unix",
+    "toolInfo": {
+      "description": "Mengubah tanggal (misalnya YYYY-MM-DD HH:MM:SS) menjadi Unix timestamp. Anda bisa menuliskan selisih UTC (misalnya +07:00) atau memakai zona waktu HP. Kalau keduanya tidak dipakai, waktunya dianggap UTC.",
+      "title": "Tanggal ke Unix"
+    },
+    "useLocalTime": "Pakai waktu setempat",
+    "useLocalTimeDescription": "Waktu dianggap sesuai zona waktu HP Anda. Keterangan zona lain diabaikan."
+  },
+  "convertDaysToHours": {
+    "addHoursName": "Tambahkan kata \"jam\"",
+    "addHoursNameDescription": "Tambahkan kata hours di belakang hasil",
+    "description": "Ubah hari menjadi jam.",
+    "hoursName": "Satuan jam",
+    "shortDescription": "Ubah hari menjadi jam",
+    "title": "Hari ke jam",
+    "toolInfo": {
+      "description": "Mengubah hari menjadi jam. Hari boleh ditulis sebagai angka saja atau dengan satuannya. Kata \"hours\" bisa ditambahkan di belakang hasil.",
+      "title": "Hari ke jam"
+    }
+  },
+  "convertHoursToDays": {
+    "addDaysName": "Tambahkan kata \"hari\"",
+    "addDaysNameDescription": "Tambahkan kata days di belakang hasil",
+    "daysName": "Satuan hari",
+    "description": "Ubah jam menjadi hari.",
+    "shortDescription": "Ubah jam menjadi hari",
+    "title": "Jam ke hari",
+    "toolInfo": {
+      "description": "Mengubah jam menjadi hari. Jam boleh ditulis sebagai angka saja atau dengan satuannya. Kata \"days\" bisa ditambahkan di belakang hasil.",
+      "title": "Jam ke hari"
+    }
+  },
+  "convertSecondsToTime": {
+    "addPadding": "Tambahkan nol",
+    "addPaddingDescription": "Tambahkan nol di depan jam, menit, dan detik.",
+    "description": "Ubah detik menjadi jam:menit:detik. Masukkan jumlah detiknya dan hasilnya langsung muncul.",
+    "shortDescription": "Ubah detik menjadi format waktu",
+    "timePadding": "Nol di depan",
+    "title": "Detik ke waktu",
+    "toolInfo": {
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "convertTimeToDecimal": {
+    "description": "Ubah durasi (JJ:MM:DD) menjadi jam desimal.",
+    "longDescription": "Mengubah waktu (JJ:MM:DD atau JJ:MM) menjadi jam desimal. Contohnya, 03:26:00 menjadi 3,43 jam. Berguna untuk menghitung jam kerja, gaji, atau tagihan menurut waktu.",
+    "shortDescription": "Ubah waktu menjadi jam desimal",
+    "title": "Waktu ke desimal"
+  },
+  "convertTimeToSeconds": {
+    "description": "Ubah waktu (JJ:MM:DD) menjadi detik.",
+    "inputTitle": "Waktu asal",
+    "resultTitle": "Detik",
+    "shortDescription": "Ubah format waktu menjadi detik",
+    "title": "Waktu ke detik",
+    "toolInfo": {
+      "description": "Mengubah waktu (JJ:MM:DD) menjadi detik. Berguna untuk menghitung durasi.",
+      "title": "Waktu ke detik"
+    }
+  },
+  "convertUnixToDate": {
+    "addUtcLabel": "Tambahkan \"UTC\"",
+    "addUtcLabelDescription": "Tambahkan \"UTC\" di belakang tanggal (hanya pada mode UTC)",
+    "date-to-unix": "Tanggal → Unix",
+    "description": "Ubah Unix timestamp menjadi tanggal dan sebaliknya.",
+    "optionsTitle": "Arah",
+    "shortDescription": "Ubah Unix timestamp dan tanggal, dua arah.",
+    "title": "Unix ↔ tanggal",
+    "toolInfo": {
+      "description": "Mengubah Unix timestamp (dalam detik) menjadi tanggal seperti YYYY-MM-DD HH:MM:SS dan sebaliknya. Anda bisa memakai UTC, zona waktu HP, atau selisih UTC sendiri. Kalau tidak ditentukan, yang dipakai UTC.",
+      "title": "Unix ↔ tanggal"
+    },
+    "tzOptions": "Pengaturan zona waktu",
+    "unix-to-date": "Unix → tanggal",
+    "useLocalTime": "Pakai waktu setempat",
+    "useLocalTimeDescription": "Tampilkan tanggal dalam zona waktu HP Anda, bukan UTC",
+    "useUTC": "Pakai UTC"
+  },
+  "crontabGuru": {
+    "description": "Jelaskan ekspresi cron dengan kalimat biasa. Beberapa ekspresi bisa diperiksa sekaligus.",
+    "longDescription": "Menerjemahkan jadwal cron menjadi kalimat yang mudah dipahami, sehingga Anda tahu kapan tugas akan berjalan. Mendukung cron 5 kolom. Tulis satu ekspresi per baris.",
+    "shortDescription": "Jelaskan jadwal cron dengan kalimat biasa",
+    "title": "Pembaca cron"
+  },
+  "dateWeekdayCalculator": {
+    "dateSelection": "Tanggal",
+    "dayDescription": "Tanggal",
+    "description": "Cari semua tahun ketika tanggal tertentu jatuh pada hari pilihan Anda.",
+    "endYearDescription": "Sampai tahun",
+    "errors": {
+      "emptyInput": "Semua isian wajib diisi",
+      "fallback": "Isian tidak valid",
+      "invalidDate": "Tanggal itu tidak ada pada bulan yang dipilih",
+      "invalidDay": "Tanggal harus antara 1 dan 31",
+      "invalidMonth": "Bulan harus antara 1 dan 12",
+      "invalidWeekday": "Hari tidak valid",
+      "invalidYear": "Tahun harus bilangan bulat antara 1 dan 9999",
+      "invalidYearRange": "Tahun awal tidak boleh melebihi tahun akhir"
+    },
+    "foundMatches_one": "Ditemukan {{count}} tahun",
+    "foundMatches_other": "Ditemukan {{count}} tahun",
+    "longDescription": "Pilih bulan, tanggal, dan hari, lalu tentukan tahun awal dan akhirnya. Semua tahun yang cocok akan ditampilkan. Tanggal 29 Februari juga bisa: tahun yang bukan kabisat dilewati.",
+    "monthDescription": "Bulan",
+    "months": {
+      "1": "Januari",
+      "2": "Februari",
+      "3": "Maret",
+      "4": "April",
+      "5": "Mei",
+      "6": "Juni",
+      "7": "Juli",
+      "8": "Agustus",
+      "9": "September",
+      "10": "Oktober",
+      "11": "November",
+      "12": "Desember"
+    },
+    "noMatches": "Tidak ada tahun yang cocok dalam rentang ini.",
+    "resultTitle": "Tahun yang cocok",
+    "shortDescription": "Cari tahun ketika suatu tanggal jatuh pada hari tertentu",
+    "startYearDescription": "Dari tahun",
+    "title": "Pencari hari dan tanggal",
+    "toolInfo": {
+      "title": "Apa itu {{title}}?"
+    },
+    "weekdayDescription": "Hari yang dicari",
+    "weekdaySelection": "Hari",
+    "weekdays": {
+      "friday": "Jumat",
+      "monday": "Senin",
+      "saturday": "Sabtu",
+      "sunday": "Minggu",
+      "thursday": "Kamis",
+      "tuesday": "Selasa",
+      "wednesday": "Rabu"
+    },
+    "yearRange": "Rentang tahun"
+  },
+  "discordTimestamp": {
+    "description": "Ubah tanggal menjadi format waktu Discord yang menyesuaikan zona waktu dan bahasa pembacanya",
+    "formats": {
+      "description": "Pilih tampilan waktunya di Discord",
+      "long_date": "Tanggal panjang (1 January 2025)",
+      "long_datetime": "Tanggal & waktu panjang (Monday, 1 January 2025 14:30)",
+      "long_time": "Waktu panjang (14:30:00)",
+      "relative": "Relatif (2 hours ago)",
+      "short_date": "Tanggal pendek (01/01/2025)",
+      "short_datetime": "Tanggal & waktu pendek (1 January 2025 14:30)",
+      "short_time": "Waktu pendek (14:30)",
+      "title": "Format waktu"
+    },
+    "inputTitle": "Tanggal dan waktu asal",
+    "name": "Pembuat waktu Discord",
+    "outputTitle": "Waktu Discord",
+    "shortDescription": "Buat format waktu Discord dari tanggal",
+    "toolInfo": {
+      "description": "Format waktu Discord menampilkan jam sesuai zona waktu dan bahasa setiap pembaca. Tulis satu tanggal dan waktu per baris, pilih formatnya, lalu tempel hasilnya di Discord. Baris yang salah ditandai ❌.",
+      "title": "Apa itu waktu Discord?"
+    },
+    "utc": {
+      "description": "Anggap waktu asal sebagai UTC. Matikan untuk memakai zona waktu HP",
+      "label": "Pakai UTC",
+      "title": "Pengaturan masukan"
+    }
+  },
+  "timeBetweenDates": {
+    "description": "Hitung selisih dua tanggal dalam hari, jam, menit, dan detik.",
+    "endDate": "Tanggal akhir",
+    "endDateTime": "Tanggal & waktu akhir",
+    "endTime": "Waktu selesai",
+    "endTimezone": "Zona waktu akhir",
+    "shortDescription": "Hitung jarak antara dua tanggal",
+    "startDate": "Tanggal awal",
+    "startDateTime": "Tanggal & waktu awal",
+    "startTime": "Waktu mulai",
+    "startTimezone": "Zona waktu awal",
+    "title": "Selisih dua tanggal",
+    "toolInfo": {
+      "description": "Menghitung selisih dua tanggal dan waktu, termasuk yang zona waktunya berbeda. Hasilnya dirinci dalam tahun, bulan, hari, jam, menit, dan detik.",
+      "title": "Kalkulator selisih tanggal"
+    }
+  },
+  "truncateClockTime": {
+    "description": "Hilangkan detik atau menit dari waktu.",
+    "printDroppedComponents": "Tampilkan bagian yang dihilangkan",
+    "shortDescription": "Hilangkan detik atau menit dari waktu",
+    "timePadding": "Nol di depan",
+    "title": "Pangkas waktu",
+    "toolInfo": {
+      "title": "Apa itu {{title}}?"
+    },
+    "truncateMinutesAndSeconds": "Hilangkan menit dan detik",
+    "truncateMinutesAndSecondsDescription": "Bagian menit dan detik dihilangkan.",
+    "truncateOnlySeconds": "Hilangkan detik saja",
+    "truncateOnlySecondsDescription": "Bagian detik dihilangkan.",
+    "truncationSide": "Sisi yang dipotong",
+    "useZeroPadding": "Pakai nol di depan",
+    "zeroPaddingDescription": "Jam, menit, dan detik selalu ditulis dua angka.",
+    "zeroPrintDescription": "Tampilkan bagian yang dihilangkan sebagai \"00\".",
+    "zeroPrintTruncatedParts": "Isi dengan nol"
+  }
+}

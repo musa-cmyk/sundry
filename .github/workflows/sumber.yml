@@ -1,0 +1,62 @@
+name: Arsip kode sumber GPL dan LGPL
+
+# Menyimpan kode sumber persis dari komponen biner yang dipakai (lihat SUMBER.md).
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ .github/workflows/sumber.yml ]
+
+permissions:
+  contents: write
+
+jobs:
+  arsip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil dan arsipkan
+        run: |
+          mkdir -p out && cd "$RUNNER_TEMP"
+          ambil() { # nama url ref
+            git clone -q --depth 1 --recurse-submodules --shallow-submodules -b "$3" "$2" "$1"
+            catat "$1" "$2" "$3"
+          }
+          catat() {
+            echo "$1  $2  $3  $(git -C "$1" rev-parse HEAD)" | tee -a "$GITHUB_WORKSPACE/out/DAFTAR.txt"
+            tar --exclude=.git -cJf "$GITHUB_WORKSPACE/out/$1.tar.xz" "$1"
+          }
+          git clone -q https://github.com/ffmpegwasm/ffmpeg.wasm ffmpeg.wasm
+          git -C ffmpeg.wasm checkout -q 71aa99d37c02a7b4c435275ca9ef50e612f6efa1
+          grep -q 'FFMPEG_VERSION=n5.1.4' ffmpeg.wasm/Dockerfile
+          catat ffmpeg.wasm https://github.com/ffmpegwasm/ffmpeg.wasm 71aa99d
+          G=https://github.com/ffmpegwasm
+          ambil FFmpeg    https://github.com/FFmpeg/FFmpeg n5.1.4
+          ambil x264      $G/x264      4-cores
+          ambil x265      $G/x265      3.4
+          ambil libvpx    $G/libvpx    v1.13.1
+          ambil lame      $G/lame      master
+          ambil Ogg       $G/Ogg       v1.3.4
+          ambil theora    $G/theora    v1.1.1
+          ambil opus      $G/opus      v1.3.1
+          ambil vorbis    $G/vorbis    v1.3.3
+          ambil zlib      $G/zlib      v1.2.11
+          ambil libwebp   $G/libwebp   v1.3.2
+          ambil freetype2 $G/freetype2 VER-2-10-4
+          ambil fribidi   https://github.com/fribidi/fribidi v1.0.9
+          ambil harfbuzz  https://github.com/harfbuzz/harfbuzz 5.2.0
+          ambil libass    https://github.com/libass/libass 0.15.0
+          ambil zimg      https://github.com/sekrit-twc/zimg release-3.0.5
+          ambil heic-to   https://github.com/hoppergee/heic-to v1.6.6
+          ambil libheif   https://github.com/strukturag/libheif v1.23.6
+          ambil libde265  https://github.com/strukturag/libde265 v1.0.16
+          ls -la "$GITHUB_WORKSPACE/out"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: sumber-1
+          name: Kode sumber komponen GPL dan LGPL (sumber-1)
+          body: |
+            Bukan aplikasi. Ini kode sumber persis dari komponen GPL dan LGPL di dalam APK Sundry: `@ffmpeg/core` 0.12.10 dan `heic-to` 1.6.6.
+            Penjelasannya di [SUMBER.md](https://github.com/musa-cmyk/sundry/blob/main/SUMBER.md). Aplikasinya ada di [rilis terbaru](https://github.com/musa-cmyk/sundry/releases/latest).
+          prerelease: true
+          make_latest: false
+          files: out/*

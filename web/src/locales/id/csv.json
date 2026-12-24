@@ -1,0 +1,125 @@
+{
+  "changeCsvSeparator": {
+    "description": "Ganti pemisah kolom pada berkas CSV: koma, titik koma, tab, atau tanda lain.",
+    "shortDescription": "Ganti pemisah kolom CSV",
+    "title": "Ganti pemisah CSV"
+  },
+  "csvRowsToColumns": {
+    "description": "Mengubah baris CSV menjadi kolom. Baris yang isinya kurang bisa dilengkapi, dan baris kosong serta komentar dihapus.",
+    "longDescription": "Mengubah baris CSV menjadi kolom. Contohnya, CSV dengan 6 baris menjadi 6 kolom. Baris yang isinya kurang bisa dilengkapi dengan isian kosong atau teks tertentu. Baris kosong dan komentar juga dihapus.",
+    "shortDescription": "Ubah baris CSV menjadi kolom.",
+    "title": "Baris CSV ke kolom"
+  },
+  "csvToJson": {
+    "columnSeparator": "Pemisah kolom (misalnya , ; \\t)",
+    "commentSymbol": "Tanda komentar (misalnya #)",
+    "conversionOptions": "Pengaturan",
+    "description": "Ubah CSV menjadi JSON. Pemisah, tanda kutip, dan format hasilnya bisa diatur.",
+    "dynamicTypes": "Kenali jenis data",
+    "dynamicTypesDescription": "Ubah angka dan benar/salah secara otomatis",
+    "error": "Kesalahan",
+    "errorParsing": "CSV tidak bisa dibaca: {{error}}",
+    "fieldQuote": "Tanda kutip (misalnya \")",
+    "inputCsvFormat": "Format CSV asal",
+    "inputTitle": "CSV asal",
+    "invalidCsvFormat": "Format CSV tidak valid",
+    "resultTitle": "JSON hasil",
+    "shortDescription": "Ubah data CSV ke JSON.",
+    "skipEmptyLines": "Lewati baris kosong",
+    "skipEmptyLinesDescription": "Abaikan baris kosong pada CSV",
+    "title": "CSV ke JSON",
+    "toolInfo": {
+      "description": "Mengubah CSV menjadi JSON. Pemisah, tanda kutip, dan tanda komentarnya bisa diatur. Baris pertama bisa dijadikan nama kolom, baris kosong bisa dilewati, serta angka dan benar/salah bisa dikenali otomatis.",
+      "title": "Apa itu CSV ke JSON?"
+    },
+    "useHeaders": "Pakai nama kolom",
+    "useHeadersDescription": "Baris pertama berisi nama kolom"
+  },
+  "csvToTsv": {
+    "description": "Ubah CSV menjadi TSV. Pemisah, tanda kutip, dan tanda komentarnya bisa diatur. Baris kosong bisa dilewati dan nama kolom bisa dipertahankan.",
+    "longDescription": "Mengubah CSV menjadi TSV. Keduanya menyimpan data tabel, tetapi CSV memakai koma sebagai pemisah dan TSV memakai tab.",
+    "shortDescription": "Ubah data CSV ke TSV.",
+    "title": "CSV ke TSV"
+  },
+  "csvToXml": {
+    "description": "Ubah berkas CSV menjadi XML.",
+    "shortDescription": "Ubah data CSV ke XML.",
+    "title": "CSV ke XML"
+  },
+  "csvToYaml": {
+    "description": "Ubah CSV menjadi YAML. Pemisah, tanda kutip, dan tanda komentarnya bisa diatur. Nama kolom bisa diikutkan atau tidak.",
+    "longDescription": "Mengubah CSV menjadi YAML. Ada dua cara: setiap baris CSV menjadi daftar YAML, atau baris pertama dijadikan kunci sehingga setiap baris menjadi objek YAML. Pemisah, tanda kutip, tanda komentar, dan jumlah spasi indentasinya bisa diatur.",
+    "shortDescription": "Ubah berkas CSV menjadi YAML.",
+    "title": "CSV ke YAML"
+  },
+  "findIncompleteCsvRecords": {
+    "checkingOptions": "Pengaturan pemeriksaan",
+    "commentCharacterDescription": "Tanda di awal baris komentar. Baris yang diawali tanda ini dilewati.",
+    "csvInputOptions": "Pengaturan CSV asal",
+    "csvSeparatorDescription": "Tanda pemisah kolom pada CSV asal.",
+    "deleteLinesWithNoData": "Hapus baris tanpa data",
+    "deleteLinesWithNoDataDescription": "Hapus baris kosong dari CSV.",
+    "description": "Pilih berkas CSV dan alat ini akan memeriksa apakah ada baris atau kolom yang isinya kurang. Di pengaturan, Anda bisa menentukan pemisah kolom, tanda kutip, dan tanda komentar. Anda juga bisa memeriksa isian kosong, melewati baris kosong, dan membatasi jumlah pesan.",
+    "findEmptyValues": "Cari isian kosong",
+    "findEmptyValuesDescription": "Tampilkan pesan untuk isian yang kosong (kolomnya ada, tetapi tidak berisi).",
+    "inputTitle": "CSV asal",
+    "limitNumberOfMessages": "Batasi jumlah pesan",
+    "messageLimitDescription": "Jumlah pesan maksimal pada hasil.",
+    "quoteCharacterDescription": "Tanda kutip yang dipakai pada CSV asal.",
+    "resultTitle": "Hasil pemeriksaan",
+    "shortDescription": "Temukan baris dan kolom CSV yang isinya kurang.",
+    "title": "Cari data CSV yang kurang",
+    "toolInfo": {
+      "title": "Apa itu {{title}}?"
+    }
+  },
+  "insertCsvColumns": {
+    "appendColumns": "Tambahkan di akhir",
+    "commentCharacterDescription": "Tanda di awal baris komentar. Baris yang diawali tanda ini dilewati.",
+    "csvOptions": "Pengaturan CSV",
+    "csvSeparator": "Pemisah CSV",
+    "csvToInsert": "CSV yang disisipkan",
+    "csvToInsertDescription": "Tulis satu atau beberapa kolom yang ingin disisipkan. Pemisahnya harus sama dengan CSV asal. Baris kosong diabaikan.",
+    "customFillDescription": "Kalau isi CSV kurang, lengkapi dengan isian kosong atau teks tertentu?",
+    "customFillValueDescription": "Teks untuk melengkapi isian yang kurang. (Hanya untuk mode \"Isi teks tertentu\" di atas.)",
+    "customPosition": "Posisi sendiri",
+    "customPositionOptionsDescription": "Pilih cara menyisipkan kolom.",
+    "description": "Tambahkan kolom baru ke CSV pada posisi tertentu.",
+    "fillWithCustomValues": "Isi teks tertentu",
+    "fillWithEmptyValues": "Isi kosong",
+    "headerName": "Nama kolom",
+    "headerNameDescription": "Nama kolom yang berada tepat sebelum kolom baru.",
+    "inputTitle": "CSV asal",
+    "insertingPositionDescription": "Tentukan tempat kolom baru.",
+    "position": "Posisi",
+    "positionOptions": "Pengaturan posisi",
+    "prependColumns": "Tambahkan di awal",
+    "quoteCharDescription": "Tanda kutip yang dipakai pada CSV asal.",
+    "resultTitle": "CSV hasil",
+    "rowNumberDescription": "Nomor kolom yang berada tepat sebelum kolom baru.",
+    "separatorDescription": "Tanda pemisah kolom pada CSV asal.",
+    "shortDescription": "Sisipkan kolom baru di CSV.",
+    "title": "Sisipkan kolom CSV",
+    "toolInfo": {
+      "description": "Menyisipkan kolom baru ke CSV di awal, di akhir, atau di posisi tertentu menurut nama atau nomor kolom.",
+      "title": "Sisipkan kolom CSV"
+    }
+  },
+  "swapCsvColumns": {
+    "description": "Tukar posisi kolom pada CSV menurut nomor atau nama kolom. Data yang kurang bisa dilengkapi, dan baris kosong serta komentar bisa dihapus.",
+    "longDescription": "Menukar posisi kolom CSV supaya data yang penting berdekatan atau berada di depan. Kolomnya bisa dipilih menurut nomor atau namanya.",
+    "shortDescription": "Tukar urutan kolom CSV.",
+    "title": "Tukar kolom CSV"
+  },
+  "transposeCsv": {
+    "description": "Tukar baris dan kolom CSV. Komentar bisa dihapus dan data yang kurang bisa dilengkapi.",
+    "longDescription": "Menukar baris dan kolom CSV: semua baris menjadi kolom dan sebaliknya. Contohnya, 4 kolom dan 3 baris menjadi 3 kolom dan 4 baris. Baris kosong dan komentar dihapus, dan data yang kurang bisa dilengkapi.",
+    "shortDescription": "Tukar baris dan kolom CSV.",
+    "title": "Transpos CSV"
+  },
+  "tsvToJson": {
+    "description": "Ubah TSV (data yang dipisahkan tab) menjadi JSON.",
+    "shortDescription": "Ubah TSV ke JSON",
+    "title": "TSV ke JSON"
+  }
+}

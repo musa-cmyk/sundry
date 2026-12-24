@@ -1,0 +1,150 @@
+name: Bangun, uji, dan rilis Sundry
+
+on:
+  push:
+    branches: [ main, "uji/**" ]
+    paths-ignore: [ "**.md", "meta/**", .github/FUNDING.yml, .github/workflows/sumber.yml ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+
+jobs:
+  bangun:
+    name: Bangun dan uji semua alat
+    runs-on: ubuntu-latest
+    outputs:
+      bertanda: ${{ steps.kunci.outputs.ada }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Halaman alat (tipe, build, lisensi)
+        working-directory: web
+        run: npm ci && npm run build
+      - name: Uji satuan
+        working-directory: web
+        run: npx vitest run
+      - name: Coba semua alat dengan berkas nyata, tanpa internet
+        working-directory: web
+        env: { HASIL: /tmp/hasil, BATAS: "180000" }
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils > /dev/null
+          pip install -q pillow pikepdf
+          node uji/semua.mjs
+          python3 uji/periksa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: hasil-alat, path: /tmp/hasil, retention-days: 7 }
+
+      - name: Gabungkan lisensi pustaka Android, gagal kalau ada yang belum disetujui
+        run: |
+          chmod +x android/gradlew
+          (cd android && ./gradlew -q daftarPustaka)
+          (cd web && node scripts/sundry/lisensi.mjs --sebar ../android/app/build/pustaka.json)
+          mkdir -p android/app/src/main/assets
+          cp -r web/dist android/app/src/main/assets/web
+
+      - name: Siapkan kunci tanda tangan
+        id: kunci
+        env:
+          KS: ${{ secrets.SUNDRY_KEYSTORE_B64 }}
+          SUNDRY_KEY_PASS: ${{ secrets.SUNDRY_KEY_PASS }}
+        run: |
+          if [ -z "$KS" ] || [ -z "$SUNDRY_KEY_PASS" ]; then
+            echo "::warning::Secrets SUNDRY_KEYSTORE_B64 dan SUNDRY_KEY_PASS belum lengkap, jadi tidak ada rilis."
+            echo "ada=tidak" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          F="$RUNNER_TEMP/sundry.p12"
+          printf '%s' "$KS" | tr -d ' \r\n' | base64 -d > "$F"
+          ALIAS=$(keytool -list -v -storetype PKCS12 -keystore "$F" -storepass:env SUNDRY_KEY_PASS -J-Duser.language=en | sed -n 's/^Alias name: //p' | head -1)
+          [ -n "$ALIAS" ] || { echo "::error::Kunci tidak bisa dibuka. Periksa isi kedua Secrets."; exit 1; }
+          { echo "SUNDRY_KEYSTORE=$F"; echo "SUNDRY_KEY_ALIAS=$ALIAS"; } >> "$GITHUB_ENV"
+          echo "ada=ya" >> "$GITHUB_OUTPUT"
+
+      - name: Bangun APK
+        working-directory: android
+        env:
+          SUNDRY_KEY_PASS: ${{ secrets.SUNDRY_KEY_PASS }}
+        run: |
+          ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace -PbuildNumber=${{ github.run_number }}
+          mkdir -p ../out ../uji-apk
+          cp app/build/outputs/apk/debug/app-debug.apk ../uji-apk/
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk ../out/Sundry.apk
+            "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner" verify --print-certs ../out/Sundry.apk | tee /tmp/sertifikat.txt
+            if grep -q "Android Debug" /tmp/sertifikat.txt; then echo "::error::Bertanda tangan kunci debug"; exit 1; fi
+            cp ../web/dist/THIRD_PARTY_LICENSES.txt ../out/
+            cp ../out/Sundry.apk ../uji-apk/
+          fi
+          ls -la ../out ../uji-apk
+      - uses: actions/upload-artifact@v4
+        with: { name: uji-apk, path: uji-apk, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        if: steps.kunci.outputs.ada == 'ya'
+        with: { name: rilis, path: out, retention-days: 7 }
+
+  emulator:
+    name: Uji di emulator Android
+    needs: bangun
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: { name: uji-apk, path: apk }
+      - run: pip install -q websocket-client pillow
+      - name: Aktifkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          disable-animations: true
+          script: python3 android/uji/alur.py apk shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shots, retention-days: 7 }
+
+  rilis:
+    name: Terbitkan di Releases
+    needs: [ bangun, emulator ]
+    if: github.ref == 'refs/heads/main' && needs.bangun.outputs.bertanda == 'ya'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: rilis, path: out }
+      - run: cp out/Sundry.apk out/Sundry-1.0.${{ github.run_number }}.apk && ls -la out
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Sundry v1.0.${{ github.run_number }}
+          body: |
+            **Perubahan:**
+            ${{ github.event.head_commit.message }}
+
+            **Memasang:** unduh `Sundry.apk` di HP (Android 8 ke atas), buka, lalu izinkan "Instal dari sumber ini".
+
+            Berbasis [OmniTools](https://github.com/iib0011/omni-tools) (MIT). Lisensi komponen: `THIRD_PARTY_LICENSES.txt`. Kode sumber komponen GPL dan LGPL: [SUMBER.md](https://github.com/musa-cmyk/sundry/blob/main/SUMBER.md).
+          make_latest: true
+          files: out/*

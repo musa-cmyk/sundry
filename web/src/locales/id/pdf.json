@@ -1,0 +1,159 @@
+{
+  "compressPdf": {
+    "compressedFileSize": "Ukuran setelah dikompres",
+    "compressingPdf": "Mengompres PDF…",
+    "compressionLevel": "Tingkat kompresi",
+    "compressionSettings": "Pengaturan kompresi",
+    "description": "Perkecil ukuran berkas PDF dengan mengompres gambar di dalamnya",
+    "errorCompressingPdf": "PDF gagal dikompres: {{error}}",
+    "errorReadingPdf": "PDF tidak bisa dibaca. Pastikan berkasnya benar-benar PDF.",
+    "fileSize": "Ukuran asli",
+    "highCompression": "Kompresi tinggi",
+    "highCompressionDescription": "Berkas paling kecil, mutu gambar sedikit turun",
+    "inputTitle": "PDF asal",
+    "longDescription": "Memperkecil PDF langsung di HP dengan mengompres gambar di dalamnya. Tulisan tetap tajam dan bisa dipilih. Berkas tidak dikirim ke mana pun. PDF yang isinya hanya tulisan biasanya tidak banyak mengecil.",
+    "lowCompression": "Kompresi ringan",
+    "lowCompressionDescription": "Berkas sedikit lebih kecil, mutu hampir tidak berubah",
+    "mediumCompression": "Kompresi sedang",
+    "mediumCompressionDescription": "Seimbang antara ukuran dan mutu",
+    "pages": "Jumlah halaman",
+    "resultTitle": "PDF terkompres",
+    "shortDescription": "Perkecil berkas PDF langsung di HP",
+    "title": "Kompres PDF"
+  },
+  "convertToPdf": {
+    "description": "Ubah gambar (PNG, GIF, JPG, WEBP, HEIC, HEIF) menjadi PDF. Skala dan arah halamannya bisa diatur.",
+    "inputTitle": "Gambar asal",
+    "options": {
+      "a4": "Halaman A4",
+      "fullsize": "Seukuran gambar",
+      "image": "Gambar",
+      "landscape": "Mendatar",
+      "orientation": "Arah halaman",
+      "portrait": "Tegak",
+      "scale": "Skala",
+      "type": "Jenis PDF"
+    },
+    "resultTitle": "PDF hasil",
+    "shortDescription": "Ubah gambar menjadi PDF",
+    "title": "Gambar ke PDF"
+  },
+  "editor": {
+    "description": "Editor PDF untuk memberi catatan, menyorot, menggambar, menulis, menandatangani, dan mengisi formulir langsung di HP.",
+    "shortDescription": "Beri catatan, tanda tangan, dan sunting PDF",
+    "title": "Editor PDF",
+    "upload": "Pilih PDF",
+    "clear": "Kosongkan"
+  },
+  "formBuilder": {
+    "title": "Pembuat formulir PDF",
+    "description": "Tambahkan kolom isian, kotak centang, pilihan, dan label ke PDF. Ketuk jenis isian, lalu geser ke tempat yang diinginkan.",
+    "shortDescription": "Buat formulir PDF yang bisa diisi",
+    "toolbox": {
+      "title": "Jenis isian",
+      "checkbox": "Kotak centang",
+      "radio": "Pilihan",
+      "label": "Label / teks",
+      "text": "Teks",
+      "textarea": "Isian panjang"
+    },
+    "file": {
+      "upload": "Pilih PDF",
+      "export": "Simpan PDF",
+      "clear": "Kosongkan"
+    }
+  },
+  "extractImagesFromPdf": {
+    "description": "Ambil semua gambar di dalam PDF dengan mutu aslinya.",
+    "inputTitle": "PDF asal",
+    "longDescription": "Pilih PDF untuk mengambil semua gambar di dalamnya. Mutu aslinya dipertahankan. Cocok untuk mengambil foto, ilustrasi, atau hasil pindaian dari dokumen PDF.",
+    "resultTitle": "Gambar yang diambil",
+    "shortDescription": "Ambil gambar dari berkas PDF.",
+    "title": "Ambil gambar dari PDF"
+  },
+  "merge": {
+    "inputTitle": "PDF asal",
+    "loadingText": "Mengambil halaman",
+    "resultTitle": "PDF gabungan",
+    "toolInfo": {
+      "description": "Alat ini menggabungkan beberapa berkas PDF menjadi satu. Pilih berkasnya, lalu semua halaman akan disatukan dalam satu dokumen.",
+      "title": "Cara memakai Gabung PDF"
+    }
+  },
+  "mergePdf": {
+    "description": "Gabungkan beberapa berkas PDF menjadi satu dokumen.",
+    "inputTitle": "PDF asal",
+    "mergingPdfs": "Menggabungkan PDF",
+    "pdfOptions": "Pengaturan PDF",
+    "resultTitle": "PDF gabungan",
+    "shortDescription": "Gabungkan beberapa PDF menjadi satu",
+    "sortByFileName": "Urut nama berkas",
+    "sortByFileNameDescription": "Urutkan PDF menurut abjad nama berkas",
+    "sortByUploadOrder": "Urut pemilihan",
+    "sortByUploadOrderDescription": "Sesuai urutan saat dipilih",
+    "title": "Gabung PDF",
+    "toolInfo": {
+      "description": "Gabungkan beberapa PDF menjadi satu dokumen. Urutannya bisa dipilih.",
+      "title": "Gabung berkas PDF"
+    }
+  },
+  "pdfToEpub": {
+    "description": "Ubah dokumen PDF menjadi EPUB supaya nyaman dibaca di aplikasi buku.",
+    "shortDescription": "Ubah berkas PDF ke format EPUB",
+    "title": "PDF ke EPUB"
+  },
+  "pdfToPng": {
+    "description": "Ubah dokumen PDF menjadi gambar PNG.",
+    "longDescription": "Ubah setiap halaman PDF menjadi gambar PNG bermutu tinggi langsung di HP. Berkas tidak dikirim ke mana pun.",
+    "shortDescription": "Ubah PDF menjadi gambar PNG",
+    "title": "PDF ke PNG"
+  },
+  "protectPdf": {
+    "description": "Beri kata sandi pada berkas PDF langsung di HP Anda",
+    "shortDescription": "Beri kata sandi pada berkas PDF",
+    "title": "Kunci PDF"
+  },
+  "rotatePdf": {
+    "allPagesWillBeRotated": "Semua ({{count}}) halaman akan diputar",
+    "angleOptions": {
+      "clockwise90": "90° searah jarum jam",
+      "counterClockwise270": "270° (90° berlawanan jarum jam)",
+      "upsideDown180": "180° (terbalik)"
+    },
+    "applyToAllPages": "Semua halaman",
+    "description": "Putar halaman PDF.",
+    "inputTitle": "PDF asal",
+    "longDescription": "Putar halaman PDF 90, 180, atau 270 derajat. Berguna untuk memperbaiki hasil pindaian yang miring atau terbalik.",
+    "pageRangesDescription": "Tulis nomor atau rentang halaman, pisahkan dengan koma (misalnya 1,3,5-7)",
+    "pageRangesPlaceholder": "misalnya 1,5-8",
+    "pagesWillBeRotated": "{{count}} halaman akan diputar",
+    "pdfPageCount": "PDF berisi {{count}} halaman",
+    "resultTitle": "PDF terputar",
+    "rotatingPages": "Memutar halaman",
+    "rotationAngle": "Sudut putar",
+    "rotationSettings": "Pengaturan putar",
+    "shortDescription": "Putar halaman pada dokumen PDF",
+    "title": "Putar PDF",
+    "toolInfo": {
+      "description": "Pilih sudut putar: 90° searah jarum jam, 180° (terbalik), atau 270° (90° berlawanan jarum jam). Untuk memutar halaman tertentu saja, matikan \"Semua halaman\" lalu tulis nomor atau rentang halaman yang dipisahkan koma (misalnya 1,3,5-7).",
+      "title": "Cara memakai Putar PDF"
+    }
+  },
+  "splitPdf": {
+    "description": "Ambil halaman tertentu dari dokumen PDF.",
+    "extractingPages": "Mengambil halaman",
+    "inputTitle": "PDF asal",
+    "pageExtractionPreview": "{{count}} halaman akan diambil",
+    "pageRangesDescription": "Tulis nomor atau rentang halaman, pisahkan dengan koma (misalnya 1,3,5-7)",
+    "pageRangesPlaceholder": "misalnya 1,5-8",
+    "pageSelection": "Pilihan halaman",
+    "pdfPageCount": "PDF berisi {{count}} halaman",
+    "resultTitle": "PDF hasil",
+    "shortDescription": "Ambil halaman tertentu dari PDF",
+    "title": "Pisah PDF",
+    "toolInfo": {
+      "description": "Mengambil halaman tertentu dari dokumen PDF. Anda bisa menulis nomor halaman satu per satu atau berupa rentang.",
+      "title": "Pisah PDF"
+    }
+  }
+}
