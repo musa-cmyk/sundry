@@ -13,7 +13,7 @@ export const compressImages = async (
     const compressionOptions = {
       maxSizeMB: maxFileSizeInMB,
       maxWidthOrHeight: 1920, // Reasonable default for most use cases
-      useWebWorker: true,
+      useWebWorker: false,
       preserveExif: true,
       initialQuality: quality / 100 // Convert percentage to decimal
     };
