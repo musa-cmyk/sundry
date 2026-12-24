@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Uji Olahin di emulator, dalam mode pesawat: pembuka, pilih berkas, simpan, bagikan, terima kiriman,
-tema, bahasa, putar layar, tombol kembali, dan alat-alat berat. Pakai: alur.py <folder-apk> <folder-hasil>"""
+tema, bahasa, putar layar, tombol kembali, alat berat, alat baru, sidik berkas 500 MB, dan pembaruan dari versi lama. Pesan commit berisi [besar] hanya menjalankan uji 500 MB. Pakai: alur.py <folder-apk> <folder-hasil>"""
 import base64, json, os, re, subprocess, sys, time, urllib.request
 import websocket
 from PIL import Image
