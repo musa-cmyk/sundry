@@ -53,7 +53,7 @@ for (const [jalur, info] of Object.entries(kunci)) {
 // Komponen yang bukan paket npm biasa
 for (const t of JSON.parse(fs.readFileSync(path.join(akar, 'scripts/sundry/komponen.json'), 'utf8'))) {
   if (!urai(t.lisensi)) salah.push(`${t.nama}: ${t.lisensi}`);
-  daftar.set('!' + t.nama, { ...t, teks: t.berkas ? fs.readFileSync(path.join(repo, t.berkas), 'utf8').trim() : t.teks ?? '' });
+  daftar.set('!' + t.nama, { ...t, teks: [t.pengantar, t.berkas && fs.readFileSync(path.join(repo, t.berkas), 'utf8').trim(), t.teks].filter(Boolean).join('\n\n') });
 }
 const i = process.argv.indexOf('--sebar');
 if (i > 0) for (const t of JSON.parse(fs.readFileSync(process.argv[i + 1], 'utf8'))) {

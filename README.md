@@ -1,6 +1,6 @@
 # Sundry
 
-**Alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
+**134 alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
 
 Dibuat oleh **musa-cmyk · Ruang Digital** · [☕ Dukung pengembangan](https://saweria.co/pixeldev) · Lisensi [GPL-3.0-or-later + NOTICE](#lisensi)
 
@@ -20,7 +20,7 @@ Versi baru muncul di lonceng di dalam aplikasi. Sundry tidak dirilis di Play Sto
 - **Gambar:** kompres, ubah ukuran, potong, hapus latar foto orang, tanda air, kode QR, ambil tulisan dari gambar (Indonesia, Inggris, Arab), buka HEIC
 - **PDF:** gabung, pisah, putar, kompres, kunci, isi dan buat formulir, beri catatan, ubah ke PNG atau EPUB
 - **Video dan audio:** potong, kompres, gabung, putar, ubah kecepatan, ambil suara, buat GIF
-- **Teks, angka, waktu, daftar, CSV, JSON, XML:** ratusan pekerjaan kecil sehari-hari
+- **Teks, angka, waktu, daftar, CSV, JSON, XML:** puluhan pekerjaan kecil sehari-hari
 
 Cari dengan kalimat biasa ("kecilkan foto"), simpan favorit, atau kirim berkas langsung dari aplikasi lain lewat **Bagikan → Sundry**.
 Hasilnya tersimpan di **Download/Sundry**. Bahasa Indonesia dan Inggris, tema terang dan gelap.
