@@ -224,7 +224,7 @@ export function alatUntuk(mime: string, nama: string, banyak: boolean): Alat[] {
     return punya(
       banyak
         ? /^(image-generic\/(compress|resize|rotate|watermark)|converters\/convert-to|pdf\/convert-to-pdf|gif\/images)/
-        : /^(image-generic\/(?!qr-code)|png\/|converters\/convert-to|pdf\/convert-to-pdf)/
+        : /^(image-generic\/(?!qr-code|kode-warna)|png\/|converters\/convert-to|pdf\/convert-to-pdf)/
     ).filter((a) =>
       a.jalur === 'png/compress-png'
         ? mime === 'image/png'

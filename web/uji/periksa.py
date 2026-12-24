@@ -80,5 +80,21 @@ for alat, pola in H.items():
     benar = bool(re.search(pola, t) or re.search(pola, t2))
     print("ok   " if benar else "SALAH", alat, "" if benar else repr(t[:200]))
     if not benar: gagal.append(alat)
+# Kalkulator rumus: angka hasil di layar dihitung ulang di sini dari angka masukannya.
+pi = 3.141592653589793
+RUMUS = {
+    "number/generic-calc/ohms-law": lambda a: (a[2], a[0] / a[1]),
+    "number/generic-calc/area-sphere": lambda a: (a[0], 4 * pi * a[1] ** 2),
+    "number/generic-calc/volume-sphere": lambda a: (a[0], 4 / 3 * pi * a[1] ** 3),
+    "number/generic-calc/cable-voltage-drop": lambda a: (a[4], 2 * a[0] * a[3] * 1e-9 / (a[1] * 1e-6) * a[2]),
+    "number/generic-calc/slackline-tension": lambda a: (a[3], a[1] * (a[2] ** 2 + (a[0] / 2) ** 2) ** 0.5 / (2 * a[2])),
+}
+for alat, f in RUMUS.items():
+    if alat not in L: continue
+    a = L[alat].get("angka") or []
+    try: dapat, harus = f([float(x) for x in a]); benar = abs(dapat - harus) <= abs(harus) * 1e-6
+    except Exception as e: dapat, harus, benar = repr(e), a, False
+    print("ok   " if benar else "SALAH", alat, dapat, harus)
+    if not benar: gagal.append(alat)
 print(f"\n{len(gagal)} hasil bermasalah", gagal)
 sys.exit(bool(gagal))

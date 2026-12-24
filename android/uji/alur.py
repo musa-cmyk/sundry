@@ -126,6 +126,8 @@ rilis = f"{APKDIR}/Olahin.apk"
 # 0. APK rilis bertanda tangan tetap terpasang dan terbuka
 if os.path.exists(rilis):
     print(adb("install", rilis, timeout=400)); shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(12)
+    if PKG not in atas():  # layar awal emulator kadang merebut layar; kalau aplikasinya yang mati, pemeriksaan crash di akhir tetap gagal
+        print("catatan: dibuka ulang,", shell(f"pidof {PKG}").strip() or "proses tidak ada", shell("logcat -d -b events | grep -E 'am_(proc_died|kill|crash|anr)|wm_(pause|resume)' | tail -8")); shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(5)
     ada = tunggu("Olahin", 40); foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(ada), atas()[-80:]); adb("uninstall", PKG)
 # 0b. Versi baru dipasang di atas versi lama yang benar-benar sudah dirilis: favorit dan pengaturan harus tetap ada
 lama = f"{APKDIR}/lama.apk"
@@ -232,6 +234,7 @@ alat("audio/change-speed", "audio.mp3")
 alat("converters/video-to-gif", "video.mp4")
 
 # 7b. Alat baru, masih dalam mode pesawat
+time.sleep(2); cek('ajakan dukungan muncul setelah 10 pekerjaan dan bisa ditutup', ketuk('Nanti saja', 15) and not (time.sleep(2) or cari('Nanti saja')))
 def tulis(*isi): return h.js("(" + """(isi) => { const k = [...document.querySelectorAll('#tool [data-testid=text-input], #tool [data-kolom]')];
   isi.forEach((v, i) => { const e = k[i], s = Object.getOwnPropertyDescriptor(e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set; s.call(e, v); e.dispatchEvent(new Event('input', {bubbles: true})); }); return k.length }""" + f")({json.dumps(isi)})")
 def isi(): return h.js("[...document.querySelectorAll('[data-testid=text-result]')].map(e => e.value).join('\\n') || document.querySelector('#hasil')?.innerText || ''")
@@ -249,7 +252,7 @@ shell("dd if=/dev/urandom of=/sdcard/Download/besar-uji.bin bs=1048576 count=500
 h.buka("keamanan/sidik"); time.sleep(1); ketuk("Pilih berkas"); time.sleep(5)
 if not ketuk("besar-uji", 10): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("besar-uji", 10)
 t0 = time.time(); ok = h.tunggu(f"document.querySelector('#hasil')?.innerText.includes('{benar}')", 300)
-cek("sidik berkas 500 MB benar", bool(ok), f"{time.time() - t0:.0f} dtk, memori aplikasi {(re.search(r'TOTAL PSS:\\s+(\\d+)', shell('dumpsys meminfo ' + PKG)) or [0, '?'])[1]} KB"); foto("9d-sidik"); shell("rm /sdcard/Download/besar-uji.bin")
+cek("sidik berkas 500 MB benar", bool(ok), f"{time.time() - t0:.0f} dtk, memori aplikasi {(re.search(r'TOTAL PSS:\s+(\d+)', shell('dumpsys meminfo ' + PKG)) or [0, '?'])[1]} KB"); foto("9d-sidik"); shell("rm /sdcard/Download/besar-uji.bin")
 
 # 8. Menerima berkas dari menu Bagikan aplikasi lain
 tutup(); baris = shell("content query --uri content://media/external/images/media --projection _id:_display_name")

@@ -30,6 +30,9 @@ describe('katalog', () => {
   });
   it('berkas kiriman ditawari alat yang cocok', () => {
     expect(alatUntuk('application/pdf', 'a.pdf', false).map((a) => a.jalur)).toContain('pdf/compress-pdf');
+    const foto = alatUntuk('image/jpeg', 'a.jpg', false).map((a) => a.jalur);
+    expect(foto[0]).toBe('image-generic/compress');
+    expect(foto).not.toContain('image-generic/kode-warna');
     expect(alatUntuk('application/pdf', 'a.pdf', true).map((a) => a.jalur)).toEqual(['pdf/merge-pdf']);
     expect(alatUntuk('video/mp4', 'a.mp4', false).map((a) => a.jalur)).toContain('audio/extract-audio');
     for (const m of ['image/jpeg', 'audio/mpeg', 'text/plain', 'text/csv', 'application/json', 'text/xml']) expect(alatUntuk(m, 'x', false).length, m).toBeGreaterThan(0);

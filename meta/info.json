@@ -2,6 +2,17 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-25-olahin",
+      "type": "info",
+      "title": "Sundry sekarang bernama Olahin",
+      "body": "Aplikasinya tetap sama, dan favorit serta pengaturan Anda tidak hilang. Ada 23 alat baru: hitung diskon, kalkulator, cari emoji, rapikan nomor telepon, stopwatch, cek sidik berkas, kunci teks dengan sandi, dan lainnya. Hasil simpanan sekarang masuk ke Download/Olahin.",
+      "url": "https://github.com/musa-cmyk/sundry/releases",
+      "date": "2026-12-25",
+      "minVersion": "",
+      "maxVersion": "",
+      "pinned": false
+    },
+    {
       "id": "2026-12-24-selamat-datang",
       "type": "info",
       "title": "Selamat datang di Olahin 👋",
