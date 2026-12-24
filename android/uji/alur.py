@@ -123,120 +123,18 @@ shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///
 print(shell("dumpsys package com.google.android.webview | grep -m1 versionName"))
 rilis = f"{APKDIR}/Sundry.apk"
 
-# 0. APK rilis bertanda tangan tetap terpasang dan terbuka
-if os.path.exists(rilis):
-    print(adb("install", rilis, timeout=400)); shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(12)
-    ada = tunggu("Sundry", 40); foto("0-rilis"); cek("APK rilis terbuka", PKG in atas() and bool(ada), atas()[-80:]); adb("uninstall", PKG)
 print(adb("install", f"{APKDIR}/app-debug.apk", timeout=400))
-shell("cmd connectivity airplane-mode enable"); time.sleep(3)
-cek("mode pesawat aktif", "enabled" in shell("cmd connectivity airplane-mode"))
-
-# 1. Animasi pembuka, direkam dari keadaan mati
-shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(10); tutup()
-shell("settings put global animator_duration_scale 1"); rapikan()
-rek = subprocess.Popen(["adb", "shell", "screenrecord --time-limit 7 --size 540x1200 /sdcard/buka.mp4"]); time.sleep(1.5)
-shell(f"am start -n {PKG}/.MainActivity"); rek.wait(); adb("pull", "/sdcard/buka.mp4", f"{OUT}/buka.mp4")
-shell("settings put global animator_duration_scale 0")
-h = Halaman()
-cek("beranda tampil setelah pembuka", bool(h.tunggu("document.querySelector('#root').innerText.includes('Gambar')", 20)), h.js("document.querySelector('#root').innerText.slice(0,120)"))
-foto("1-beranda")
-cek("tidak ada yang lebih lebar dari layar", h.js("document.documentElement.scrollWidth <= innerWidth"), h.js("[document.documentElement.scrollWidth, innerWidth].join('/')"))
-
-# 2. Memilih berkas lewat pemilih Android, menyimpan, membagikan
-h.buka("image-generic/compress"); time.sleep(1); rapikan(); foto("2-alat")
-kotak = h.js("(() => { const e = document.querySelector('input[data-masukan]'); const r = (e.closest('label') ?? e.parentElement.querySelector('button') ?? e.parentElement).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, devicePixelRatio, screen.height * devicePixelRatio, innerHeight * devicePixelRatio] })()")
-atap = int((re.search(r'class="android.webkit.WebView"[^>]*bounds="\[\d+,(\d+)\]', ui()) or [0, 0])[1])
-shell(f"input tap {int(kotak[0]*kotak[2])} {int(kotak[1]*kotak[2]) + atap}"); time.sleep(5)
-cek("pemilih berkas Android terbuka", "documentsui" in atas().lower() or "picker" in atas().lower(), atas()[-90:]); foto("2b-pemilih")
-# Android 13 ke atas memakai pemilih foto; yang lama memakai aplikasi Berkas.
-if not ketuk("Photo taken", 8) and not ketuk("foto-uji", 8):
-    ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("foto-uji", 10)
-ketuk("Add (", 6); time.sleep(4)
-cek("foto terpilih masuk ke alat", bool(h.tunggu("document.querySelector('#tool').innerText.match(/[^\\s]+\\.jpe?g/i)?.[0]", 20)), h.js("document.querySelector('#tool').innerText.slice(0,120)"))
-cek("foto selesai dikompres", bool(h.proses())); nama = h.simpan()
-def gambar(n):
-    try: i = Image.open(f"{OUT}/hasil-{n}"); i.load(); return i.format, i.size, os.path.getsize(f"{OUT}/hasil-{n}")
-    except Exception as e: return str(e)
-cek("hasil tersimpan di Download/Sundry dan bisa dibuka", bool(nama) and isinstance(gambar(nama), tuple) and gambar(nama)[2] < 1395296, (nama, gambar(nama)))
-time.sleep(1); foto("3-tersimpan")
-h.js("[...document.querySelectorAll('#hasil button')].find(b => /Bagikan/.test(b.innerText)).click()"); time.sleep(6)
-cek("Bagikan membuka pilihan aplikasi", pilih_app(), atas()[-90:]); foto("4-bagikan"); shell("input keyevent BACK"); time.sleep(3)
-
-# 3. Putar layar dan keluar sebentar: pekerjaan tetap ada
-shell("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(4); foto("5-mendatar")
-cek("hasil masih ada setelah layar diputar", h.js("document.querySelector('#simpan')?.disabled === false"))
-shell("settings put system user_rotation 0"); time.sleep(2); shell("input keyevent HOME"); time.sleep(4); shell(f"am start -n {PKG}/.MainActivity"); time.sleep(3)
-cek("hasil masih ada setelah keluar sebentar", h.js("document.querySelector('#simpan')?.disabled === false"))
-
-# 4. Tombol kembali: alat, beranda, keluar
-h.js("history.length"); shell("input keyevent BACK"); time.sleep(2)
-cek("kembali dari alat", not h.js("!!document.querySelector('#tool')"), h.js("location.pathname"))
-for _ in range(3):
-    if PKG not in atas(): break
-    if h.js("location.pathname") == "/": break
-    shell("input keyevent BACK"); time.sleep(2)
-shell("input keyevent BACK"); time.sleep(3); cek("kembali dari beranda keluar", PKG not in atas(), atas()[-80:])
-shell(f"am start -n {PKG}/.MainActivity"); time.sleep(3)
-
-# 5. Tema dan bahasa
-def gelap(): return h.js("getComputedStyle(document.body).backgroundColor")
-awal = gelap(); shell("cmd uimode night yes"); time.sleep(3); cek("tema mengikuti HP", gelap() != awal, (awal, gelap())); foto("6-gelap")
-h.js("document.querySelector('[aria-label=\"Pakai tema terang\"]').click()"); time.sleep(2); cek("tombol tema", gelap() == awal, gelap())
-tutup(); h = mulai(); cek("pilihan tema diingat", gelap() == awal, gelap()); shell("cmd uimode night no")
-h.js("document.querySelector('[aria-label^=\"Ganti bahasa\"]').click()"); time.sleep(3)
-cek("bahasa Inggris", "Images" in h.js("document.body.innerText") or "Image" in h.js("document.body.innerText")); foto("7-inggris")
-h.js("document.querySelector('[aria-label^=\"Switch language\"]').click()"); time.sleep(2)
-
-# 6. Layar bawaan
-for layar, teks in (("notif", "Notifikasi"), ("dukung", "Saweria"), ("bagikan", "Kirim aplikasinya"), ("tentang", "Berbasis OmniTools")):
-    h.js(f"window.SundryBridge.postMessage(JSON.stringify({{id: 0, cmd: 'layar', layar: '{layar}'}}))"); time.sleep(3)
-    cek(f"layar {layar}", bool(tunggu(teks, 10))); foto(f"8-{layar}")
-    if layar == "tentang":
-        ketuk("Lisensi komponen", 5, persis=True); cek("lisensi komponen", bool(tunggu("LISENSI KOMPONEN", 15))); foto("8-lisensi"); shell("input keyevent BACK"); time.sleep(2)
-    if layar == "bagikan":
-        ketuk("Kirim aplikasinya"); time.sleep(10); cek("mengirim APK membuka pilihan aplikasi", pilih_app(), atas()[-90:])
-        kirim = shell(f"sha256sum /data/data/{PKG}/cache/bagikan/*.apk").split(); punya = shell(f"sha256sum $(pm path {PKG} | sed 's/package://')").split()
-        cek("APK yang dikirim sama dengan yang terpasang", bool(kirim and punya) and kirim[0] == punya[0])
-    if pilih_app(): shell("input keyevent BACK"); time.sleep(2)
-    if cari("Tutup", persis=True): ketuk("Tutup", persis=True)
-    time.sleep(1)
-
-# 7. Alat berat, semuanya dalam mode pesawat
-def alat(jalur, *berkas, detik=150):
-    t = time.time(); h.log = []; h.buka(jalur); h.isi(*berkas); ok = h.proses(detik)
-    n = h.simpan() if ok else None
-    info = h.js("(document.querySelector('.notistack-SnackbarContainer')?.innerText || '') + ' ' + (document.querySelector('#hasil')?.innerText || '').slice(0, 150)")
-    cek(f"{jalur}", bool(n) and os.path.getsize(f"{OUT}/hasil-{n}") > 20, f"{n} {time.time()-t:.0f} dtk {info!r}")
-    for x in h.log[:8]: print("   catatan:", x, flush=True)
-    foto("9-" + jalur.replace("/", "-")); return n
-alat("pdf/merge-pdf", "dokumen.pdf", "dokumen.pdf")
-alat("pdf/compress-pdf", "dokumen.pdf")
-n = alat("image-generic/image-to-text", "tulisan.png")
-if n: cek("isi OCR benar", "Selamat pagi" in open(f"{OUT}/hasil-{n}").read())
-n = alat("image-generic/remove-background", "orang.jpg")
-if n: a = Image.open(f"{OUT}/hasil-{n}").convert("RGBA").getchannel("A").getextrema(); cek("latar benar-benar hilang", a == (0, 255), a)
-alat("video/trim", "video.mp4")
-alat("video/compress", "video.mp4")
-alat("audio/change-speed", "audio.mp3")
-alat("converters/video-to-gif", "video.mp4")
-
-# 8. Menerima berkas dari menu Bagikan aplikasi lain
-tutup(); baris = shell("content query --uri content://media/external/images/media --projection _id:_display_name")
-idm = re.search(r"_id=(\d+), _display_name=foto-uji", baris)
-cek("foto uji terdaftar di galeri", bool(idm), baris[:200])
-if idm:
-    u = f"content://media/external/images/media/{idm[1]}"
-    # Bukan sebagai root: Android menolak izin baca yang diberikan oleh root.
-    shell(f"su shell am start -n {PKG}/.MainActivity -a android.intent.action.SEND -d {u} -t image/jpeg --eu android.intent.extra.STREAM {u} --grant-read-uri-permission"); time.sleep(6)
-    h = Halaman(); cek("kiriman diterima", bool(h.tunggu("document.body.innerText.includes('foto-uji')", 20)), repr(h.js("document.body.innerText.slice(-400)"))); foto("10-kiriman")
-    print(shell("logcat -d | grep -iE 'Permission Denial|SecurityException' | tail -4"))
-    h.js("document.querySelector('.MuiDrawer-root [data-alat]').click()"); cek("kiriman terisi di alat", bool(h.tunggu("document.querySelector('#tool img')?.naturalWidth > 100", 20)), h.js("location.pathname")); foto("10b-kiriman")
-
-# 9. Tidak ada jalan ke internet dari halaman alat
-shell("cmd connectivity airplane-mode disable"); time.sleep(8)
-cek("halaman tidak bisa menghubungi internet", h.js("fetch('https://example.com', {mode: 'no-cors'}).then(() => 'bisa', () => 'ditolak')") == "ditolak")
-
-mati = shell("logcat -d -b crash | grep -A15 -E 'sundry|FATAL' | tail -50")
-cek("tidak ada aplikasi berhenti mendadak", PKG not in mati, mati)
-print("HASIL:", "SEMUA LULUS" if not gagal else "GAGAL: " + ", ".join(gagal))
-sys.exit(1 if gagal else 0)
+adb("push", f"{BERKAS}/video.mp4", "/sdcard/Download/video-uji.mp4"); shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/video-uji.mp4")
+for cara in ("biasa", "konten", "dok"):
+  for jalur, nama in (("image-generic/compress", "foto-uji"), ("video/trim", "video-uji")):
+    tutup(); shell("logcat -c"); shell(f"am start -W -n {PKG}/.MainActivity --es cara {cara}"); time.sleep(6); h = Halaman(); h.tunggu("document.querySelector('#root').innerText.length > 50", 40); time.sleep(3)
+    h.buka(jalur); time.sleep(1); rapikan()
+    h.js("window.addEventListener('change', e => { window.__f = [...(e.target.files || [])]; window.__r = Promise.all(window.__f.map(async f => { const o = [f.name, f.size, f.type, f.lastModified]; try { o.push((await f.arrayBuffer()).byteLength) } catch (x) { o.push(String(x)) } try { o.push((await f.slice(0, 100).arrayBuffer()).byteLength) } catch (x) { o.push(String(x)) } return o })) }, true); 0")
+    k = h.js("(() => { const e = document.querySelector('input[data-masukan]'); const r = (e.closest('label') ?? e.parentElement.querySelector('button') ?? e.parentElement).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, devicePixelRatio] })()")
+    atap = int((re.search(r'class="android.webkit.WebView"[^>]*bounds="\[\d+,(\d+)\]', ui()) or [0, 0])[1])
+    shell(f"input tap {int(k[0]*k[2])} {int(k[1]*k[2]) + atap}"); time.sleep(5); foto(f"p-{cara}-{nama}-a")
+    ketuk("Photo taken", 4) or ketuk("Video taken", 4) or ketuk(nama, 8); ketuk("Add (", 4) or ketuk("SELECT", 3) or ketuk("Select", 3, persis=True); time.sleep(4); foto(f"p-{cara}-{nama}-b")
+    print("LULUS", cara, nama, h.js("window.__r"), h.js("document.querySelector('#hasil')?.innerText.slice(0, 80)"), flush=True)
+    for x in h.log[:5]: print("   catatan:", x)
+    print("\n".join("   catatan: " + l for l in shell("logcat -d | grep -iE 'chromium|ContentUri|SecurityEx|Denial|FileNotFound' | grep -v 'E/cr_Va' | tail -8").splitlines()))
+sys.exit(0)

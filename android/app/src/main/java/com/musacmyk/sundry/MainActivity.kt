@@ -173,7 +173,7 @@ class MainActivity : ComponentActivity() {
                 domStorageEnabled = true
                 mediaPlaybackRequiresUserGesture = false
                 allowFileAccess = false
-                allowContentAccess = false
+                allowContentAccess = intent.getStringExtra("cara") == "konten"
                 setGeolocationEnabled(false)
                 setSupportMultipleWindows(false)
                 @Suppress("DEPRECATION")
@@ -209,7 +209,7 @@ class MainActivity : ComponentActivity() {
                 override fun onShowFileChooser(v: WebView, cb: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
                     pilihan?.onReceiveValue(null)
                     pilihan = cb
-                    val i = Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    val i = Intent(if (intent.getStringExtra("cara") == "dok") Intent.ACTION_OPEN_DOCUMENT else Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE)
                         .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE)
                     val jenis = jenisBerkas(p.acceptTypes)
                     i.type = jenis.singleOrNull() ?: "*/*"
