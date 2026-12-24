@@ -116,6 +116,32 @@ def mulai(tunggu_siap=True):
     return h
 def tutup(): shell(f"am force-stop {PKG}"); time.sleep(2)
 
+def sidik_besar(h):
+    """Berkas 500 MB dipilih lewat pemilih Android. Aplikasi harus tetap menjawab, tidak ditutup, dan sidiknya benar."""
+    F = "/sdcard/Download/besar-uji.bin"
+    shell(f"dd if=/dev/urandom of={F} bs=1048576 count=500", timeout=400); benar = shell(f"sha256sum {F}", timeout=400).split()[0]
+    h.buka("keamanan/sidik"); time.sleep(1); pid = shell(f"pidof {PKG}").strip()
+    ketuk("Pilih berkas"); time.sleep(5)
+    if not cari("besar-uji"): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3)
+    foto("9d-pemilih"); ketemu = ketuk("besar-uji", 15); t0 = time.time(); time.sleep(3)
+    cek("berkas besar terpilih", ketemu and PKG in atas(), atas()[-90:])
+    foto("9d-sidik-mulai"); ok = False; diam = 0
+    h.ws.settimeout(15)
+    while time.time() - t0 < 420 and not ok:
+        a = time.time()
+        try: v = h.js("document.querySelector('#tool')?.innerText || ''")
+        except Exception as e:  # sambungan lama tidak dipakai lagi setelah lewat waktu
+            v = None; print("catatan: halaman tidak menjawab", type(e).__name__, f"{a - t0:.0f} dtk", atas()[-60:], shell("top -b -n1 -m 6 | tail -6"), shell("logcat -d | grep -iE 'chromium|cr_|lowmemory|Olahin' | tail -8"))
+            try: h = Halaman(); h.ws.settimeout(15)
+            except Exception: pass
+        diam = max(diam, time.time() - a); ok = bool(v and benar in v)
+        if not ok: time.sleep(3)
+        if v and not ok: print("catatan:", f"{time.time() - t0:.0f} dtk", repr(re.sub(r"\s+", " ", v)[60:200]))
+    pss = re.search(r"TOTAL PSS:\s+(\d+)", shell("dumpsys meminfo " + PKG))
+    cek("sidik berkas 500 MB benar", ok, f"{time.time() - t0:.0f} dtk, memori aplikasi {int(pss[1]) // 1024 if pss else '?'} MB, jeda jawab terlama {diam:.1f} dtk")
+    cek("aplikasi tidak ditutup Android", shell(f"pidof {PKG}").strip() == pid); foto("9d-sidik"); shell("rm " + F); h.ws.settimeout(400)
+    return h
+
 adb("root"); time.sleep(5); adb("wait-for-device")
 shell("settings put global hide_error_dialogs 1"); time.sleep(40); shell("am force-stop com.google.android.apps.nexuslauncher"); shell("am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS"); time.sleep(10); rapikan()
 shell("mkdir -p /sdcard/Download"); adb("push", f"{BERKAS}/foto.jpg", "/sdcard/Download/foto-uji.jpg")
@@ -143,6 +169,9 @@ if os.path.exists(rilis) and os.path.exists(lama):
 print(adb("install", f"{APKDIR}/app-debug.apk", timeout=400))
 shell("cmd connectivity airplane-mode enable"); time.sleep(3)
 cek("mode pesawat aktif", "enabled" in shell("cmd connectivity airplane-mode"))
+
+if "[besar]" in os.environ.get("PESAN", ""):  # menyelidiki satu bagian saja
+    h = mulai(); sidik_besar(h); print("HASIL:", gagal or "SEMUA LULUS"); sys.exit(bool(gagal))
 
 # 1. Animasi pembuka, direkam dari keadaan mati
 shell(f"am start -W -n {PKG}/.MainActivity"); time.sleep(10); tutup()
@@ -248,11 +277,7 @@ h.buka("keamanan/rsa"); cek("pasangan kunci RSA", bool(h.proses(90)) and "BEGIN 
 h.buka("time/stopwatch"); h.js("document.querySelector('[data-pilih=turun]').click()"); time.sleep(1); tulis("", "0", "3"); h.js("document.querySelector('#utama').click()"); time.sleep(5); cek("hitung mundur selesai", "Waktu habis" in h.js("document.querySelector('#tool').innerText"))
 
 # 7c. Sidik berkas 500 MB lewat pemilih berkas Android
-shell("dd if=/dev/urandom of=/sdcard/Download/besar-uji.bin bs=1048576 count=500", timeout=400); benar = shell("sha256sum /sdcard/Download/besar-uji.bin", timeout=400).split()[0]
-h.buka("keamanan/sidik"); time.sleep(1); ketuk("Pilih berkas"); time.sleep(5)
-if not ketuk("besar-uji", 10): ketuk("Show roots", 5); time.sleep(1); ketuk("Downloads", 8); time.sleep(3); ketuk("besar-uji", 10)
-t0 = time.time(); ok = h.tunggu(f"document.querySelector('#hasil')?.innerText.includes('{benar}')", 300)
-cek("sidik berkas 500 MB benar", bool(ok), f"{time.time() - t0:.0f} dtk, memori aplikasi {(re.search(r'TOTAL PSS:\s+(\d+)', shell('dumpsys meminfo ' + PKG)) or [0, '?'])[1]} KB"); foto("9d-sidik"); shell("rm /sdcard/Download/besar-uji.bin")
+h = sidik_besar(h)
 
 # 8. Menerima berkas dari menu Bagikan aplikasi lain
 tutup(); baris = shell("content query --uri content://media/external/images/media --projection _id:_display_name")
