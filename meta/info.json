@@ -2,6 +2,17 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-25-teknis",
+      "type": "info",
+      "title": "16 alat teknis baru",
+      "body": "Untuk Anda yang mengurus web, server, atau data: ubah JSON, YAML, TOML, dan XML, uji regex, rapikan SQL, kalkulator IP, arti kode HTTP, contekan Git, dan lainnya. Semuanya ada di kategori Teknis dan tetap jalan tanpa internet.",
+      "url": "https://github.com/musa-cmyk/sundry/releases",
+      "date": "2026-12-25",
+      "minVersion": "",
+      "maxVersion": "",
+      "pinned": false
+    },
+    {
       "id": "2026-12-25-olahin",
       "type": "info",
       "title": "Sundry sekarang bernama Olahin",

@@ -36,6 +36,7 @@ export type ToolCategory =
   | 'xml'
   | 'converters'
   | 'keamanan'
+  | 'teknis'
   | 'teknis';
 
 export interface DefinedTool {

@@ -41,6 +41,8 @@ describe('katalog', () => {
 
 describe('pencarian kalimat biasa', () => {
   it.each([
+    ['ubah yaml ke json', 'teknis/ubah-data'], ['rapikan sql', 'teknis/sql'], ['arti kode 404', 'teknis/kode-http'], ['batalkan commit', 'teknis/contekan-git'], ['docker run ke compose', 'teknis/docker-compose'], ['pembuat mac address', 'teknis/mac'],
+    ['versi android', 'teknis/info-perangkat'], ['izin berkas 755', 'teknis/chmod'], ['hitung subnet', 'teknis/ipv4'], ['baca token jwt', 'teknis/jwt'], ['uji regex', 'teknis/regex'], ['gambar jadi base64', 'teknis/berkas-base64'],
     ['diskon 20 persen', 'number/persen'], ['cek sidik berkas', 'keamanan/sidik'], ['nomor hp jadi +62', 'string/telepon'], ['kunci pesan pakai sandi', 'keamanan/kunci-teks'],
     ['cek kekuatan password', 'keamanan/kekuatan-sandi'], ['cari emoji ketawa', 'string/emoji'], ['celsius ke fahrenheit', 'number/suhu'], ['angka romawi 2026', 'number/romawi'], ['kapan selesai koreksi', 'time/perkiraan-selesai'],
     ['hitung mundur', 'time/stopwatch'], ['kalkulator', 'number/rumus'], ['huruf besar tiap kata', 'string/gaya-huruf'], ['kode warna hex', 'image-generic/kode-warna'], ['lorem ipsum', 'string/teks-contoh'], ['biner ke desimal', 'number/basis'], ['buat kode voucher', 'keamanan/kode-acak'],

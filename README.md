@@ -1,6 +1,6 @@
 # Olahin
 
-**157 alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
+**173 alat harian untuk gambar, PDF, video, audio, dan teks. Semuanya diproses di HP, tanpa internet.**
 
 Dibuat oleh **musa-cmyk · Ruang Digital** · [☕ Dukung pengembangan](https://saweria.co/pixeldev) · Lisensi [GPL-3.0-or-later + NOTICE](#lisensi)
 
@@ -25,7 +25,7 @@ Versi baru muncul di lonceng di dalam aplikasi. Olahin tidak dirilis di Play Sto
 - **Video dan audio:** potong, kompres, gabung, putar, ubah kecepatan, ambil suara, buat GIF
 - **Teks, angka, dan waktu:** hitung diskon, kalkulator, ubah suhu, cari emoji, rapikan nomor telepon, gaya huruf, stopwatch, dan lainnya
 - **Keamanan:** uji kekuatan sandi, sidik berkas (SHA dan MD5), kunci teks dengan sandi, kode OTP, kode acak, kunci RSA
-- **Teknis:** olah CSV, JSON, dan XML
+- **Teknis:** olah CSV, JSON, YAML, TOML, dan XML, uji regex, rapikan SQL, kalkulator IP, kode HTTP, contekan Git, dan lainnya
 
 Cari dengan kalimat biasa ("kecilkan foto"), simpan favorit, atau kirim berkas langsung dari aplikasi lain lewat **Bagikan → Olahin**.
 Hasilnya tersimpan di **Download/Olahin**. Bahasa Indonesia dan Inggris, tema terang dan gelap.
@@ -56,7 +56,7 @@ Asal: [iib0011/omni-tools](https://github.com/iib0011/omni-tools) commit
 
 **Ditambah**
 - Cangkang Android (`android/`): pemilih berkas, simpan ke Download, buka, bagikan, terima kiriman, pembaruan
-- 23 alat baru buatan sendiri: angka, waktu, teks, warna, dan keamanan
+- 39 alat baru buatan sendiri: angka, waktu, teks, warna, keamanan, dan teknis
 - Tampilan baru untuk HP, pencarian dengan kalimat, terjemahan Indonesia penuh
 - Semua mesin dan data (FFmpeg, OCR, PDF, model) disertakan, jadi tidak ada yang diambil dari internet
 - Tombol **Proses** dan batas ukuran untuk pekerjaan berat, dengan kemajuan dan tombol batal

@@ -27,6 +27,13 @@ for (const alat of daftar) {
     if (!r.ada || r.lebar > 360 || r.buruk || g.length || ms > 6000) { gagal++; console.log('GAGAL', alat, nama, r, ms + 'ms', g.slice(0, 2)); }
   }
 }
+// Pola yang sengaja dibuat macet: harus dihentikan sendiri, dan layarnya tetap menjawab.
+await p.goto(`${b.dasar}/teknis/regex`, { waitUntil: 'networkidle0' });
+await (await p.$('#tool [data-kolom]')).type('(a+)+$');
+await (await p.$('#tool [data-testid=text-input]')).type('a'.repeat(40) + '!');
+const mulai = Date.now();
+const berhenti = await p.waitForFunction(() => /dihentikan/.test(document.querySelector('#hasil')?.innerText), { timeout: 8000 }).then(() => true, () => false);
+if (!berhenti) { gagal++; console.log('GAGAL regex macet tidak dihentikan'); } else console.log(`ok   regex macet dihentikan setelah ${Date.now() - mulai} ms`);
 console.log(`${n} alat, ${Object.keys(ANEH).length} macam masukan, ${gagal} masalah`);
 await b.tutup();
 process.exit(gagal ? 1 : 0);

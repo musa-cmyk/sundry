@@ -244,9 +244,10 @@ export function alatUntuk(mime: string, nama: string, banyak: boolean): Alat[] {
     return banyak
       ? punya(/^audio\/merge-audio/)
       : punya(/^(audio\/(?!extract|merge)|converters\/audio-converter)/);
-  if (/json/.test(mime) || n.endsWith('.json')) return punya(/^json\//);
+  if (/json/.test(mime) || n.endsWith('.json')) return punya(/^(json\/|teknis\/ubah-data)/);
+  if (/ya?ml|toml/.test(mime) || /\.(ya?ml|toml)$/.test(n)) return punya(/^teknis\/ubah-data/);
   if (/csv/.test(mime) || n.endsWith('.csv')) return punya(/^csv\/(?!tsv)/);
-  if (/xml/.test(mime) || n.endsWith('.xml')) return punya(/^xml\//);
+  if (/xml/.test(mime) || n.endsWith('.xml')) return punya(/^(xml\/|teknis\/ubah-data)/);
   return punya(
     /^(string\/(?!password)|list\/|number\/(sum|number-to-words))/
   );
@@ -254,4 +255,9 @@ export function alatUntuk(mime: string, nama: string, banyak: boolean): Alat[] {
 
 /** Kategori yang panjang dibagi menurut jenis datanya. */
 const BAGIAN: Record<string, string> = { csv: 'CSV', json: 'JSON', xml: 'XML' };
-export const bagianAlat = (a: Alat): string => (a.kategori === 'teknis' ? BAGIAN[a.jalur.split('/')[0]] ?? dwi('Umum', 'General') : '');
+const BAGIAN_TEKNIS: [RegExp, [string, string]][] = [
+  [/ubah-data|base64|html|regex|sql/, ['Data dan kode', 'Data and code']],
+  [/jwt|basic|http|mime|ip|mac/, ['Web dan jaringan', 'Web and networks']],
+  [/./, ['Server dan perangkat', 'Servers and devices']]
+];
+export const bagianAlat = (a: Alat): string => (a.kategori === 'teknis' ? BAGIAN[a.jalur.split('/')[0]] ?? dwi(...BAGIAN_TEKNIS.find(([r]) => r.test(a.jalur))![1]) : '');

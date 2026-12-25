@@ -21,5 +21,21 @@
  "keamanan/otp": "\\d{3} \\d{3}",
  "keamanan/safelinks": "Situs: contoh\\.id\\nhttps://contoh\\.id/surat",
  "keamanan/kode-acak": "^[A-Za-z0-9]{32}$",
- "keamanan/rsa": "BEGIN PUBLIC KEY[\\s\\S]*BEGIN PRIVATE KEY"
+ "keamanan/rsa": "BEGIN PUBLIC KEY[\\s\\S]*BEGIN PRIVATE KEY",
+ "teknis/ubah-data": "^\\{\\n  \"nama\": \"Budi\",\\n  \"nip\": 198503152010011002,\\n  \"nilai\": \\[\\n    90,\\n    85\\n  \\]\\n\\}$",
+ "teknis/berkas-base64": "^Base64[\\s\\S]*JVBERi0",
+ "teknis/karakter-html": "^&lt;b&gt;Halo &amp; &quot;apa&quot;&lt;/b&gt;$",
+ "teknis/jwt": "habis[\\s\\S]*2011[\\s\\S]*\"iss\": \"joe\"[\\s\\S]*HS256",
+ "teknis/basic-auth": "Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==",
+ "teknis/regex": "^Lahir 03/2015-12 dan 07/2016-01$",
+ "teknis/sql": "^SELECT\\n  nama,\\n  nilai\\nFROM\\n  siswa\\nWHERE\\n  kelas = '4A'\\nORDER BY\\n  nama$",
+ "teknis/chmod": "640[\\s\\S]*rw-r-----[\\s\\S]*chmod 640",
+ "teknis/kode-http": "404 Not Found",
+ "teknis/mime": "application/vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document",
+ "teknis/ipv4": "10\\.0\\.0\\.1 – 10\\.0\\.15\\.254[\\s\\S]*4\\.094 alamat[\\s\\S]*10\\.0\\.0\\.0/20[\\s\\S]*10\\.0\\.15\\.255[\\s\\S]*255\\.255\\.240\\.0[\\s\\S]*0\\.0\\.15\\.255[\\s\\S]*Pribadi",
+ "teknis/ipv6-lokal": "fd[\\da-f]{2}:[\\da-f]{1,4}:[\\da-f]{1,4}::/48",
+ "teknis/mac": "Apple",
+ "teknis/docker-compose": "^services:\\n  web:\\n    image: nginx\\n    container_name: web\\n    ports:\\n      - \"?8080:80\"?$",
+ "teknis/contekan-git": "git revert KODE",
+ "teknis/info-perangkat": "Ruang tampilan[\\s\\S]*360 × "
 }
