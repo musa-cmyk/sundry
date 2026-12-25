@@ -1,5 +1,5 @@
 """Membuka kembali setiap berkas hasil semua.mjs untuk memastikan tidak rusak dan isinya sesuai."""
-import glob, io, json, os, subprocess, sys, zipfile
+import glob, io, json, os, re, subprocess, sys, zipfile
 from PIL import Image
 import pikepdf
 
@@ -71,5 +71,30 @@ for p in sorted(glob.glob(D + "/*__[0-9]*.*")):
         salah = repr(e)
     if salah: gagal.append(alat)
     if salah or x not in ("txt", "json", "csv", "xml", "yaml", "tsv"): print("SALAH" if salah else "ok   ", alat, {k: v for k, v in i.items() if k != "teks"}, salah)
+# Jawaban alat hitung dan teks dibandingkan dengan yang seharusnya.
+H = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "harapan.json"), encoding="utf8"))
+L = {r["alat"]: r for r in json.load(open(os.path.join(D, "laporan.json"), encoding="utf8"))["laporan"]}
+for alat, pola in H.items():
+    if alat not in L: continue
+    t = re.sub(r"[\u200b\ufeff]", "", L[alat].get("teks") or ""); t2 = re.sub(r"\n{2,}", "\n", t)
+    benar = bool(re.search(pola, t) or re.search(pola, t2))
+    print("ok   " if benar else "SALAH", alat, "" if benar else repr(t[:200]))
+    if not benar: gagal.append(alat)
+# Kalkulator rumus: angka hasil di layar dihitung ulang di sini dari angka masukannya.
+pi = 3.141592653589793
+RUMUS = {
+    "number/generic-calc/ohms-law": lambda a: (a[2], a[0] / a[1]),
+    "number/generic-calc/area-sphere": lambda a: (a[0], 4 * pi * a[1] ** 2),
+    "number/generic-calc/volume-sphere": lambda a: (a[0], 4 / 3 * pi * a[1] ** 3),
+    "number/generic-calc/cable-voltage-drop": lambda a: (a[4], 2 * a[0] * a[3] * 1e-9 / (a[1] * 1e-6) * a[2]),
+    "number/generic-calc/slackline-tension": lambda a: (a[3], a[1] * (a[2] ** 2 + (a[0] / 2) ** 2) ** 0.5 / (2 * a[2])),
+}
+for alat, f in RUMUS.items():
+    if alat not in L: continue
+    a = L[alat].get("angka") or []
+    try: dapat, harus = f([float(x) for x in a]); benar = abs(dapat - harus) <= abs(harus) * 1e-6
+    except Exception as e: dapat, harus, benar = repr(e), a, False
+    print("ok   " if benar else "SALAH", alat, dapat, harus)
+    if not benar: gagal.append(alat)
 print(f"\n{len(gagal)} hasil bermasalah", gagal)
 sys.exit(bool(gagal))

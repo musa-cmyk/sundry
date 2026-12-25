@@ -1,7 +1,7 @@
 <resources>
     <color name="kobalt">#FF2747C7</color>
-    <string name="app_name">Sundry</string>
-    <string name="kirim_label">Olah dengan Sundry</string>
+    <string name="app_name">Olahin</string>
+    <string name="kirim_label">Olah dengan Olahin</string>
     <!-- Kobalt sejak bingkai pertama, supaya menyatu dengan animasi pembuka (ui/Pembuka.kt). -->
     <style name="Theme.Sundry" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/kobalt</item>

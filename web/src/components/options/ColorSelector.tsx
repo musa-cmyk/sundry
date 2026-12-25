@@ -4,13 +4,15 @@ import { dwi } from 'sundry/tx';
 const CONTOH = ['#ffffff', '#000000', '#808080', '#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5', '#8e24aa'];
 
 /** Pemilih warna untuk jari: contoh warna, kode warna, dan pemilih bawaan HP. */
-export default function ColorSelector({ value = '#ffffff', onColorChange, description, inputProps }: {
+export default function ColorSelector({ value = '#ffffff', onColorChange, description, inputProps, hex: hexTampil }: {
   value: string;
   onColorChange: (val: string) => void;
   description: string;
   inputProps?: Record<string, string>;
+  /** Warna untuk kotak pemilih, kalau `value` bukan kode HEX (misalnya "merah"). */
+  hex?: string;
 }) {
-  const hex = /^#[0-9a-f]{6}$/i.test(value) ? value : '#ffffff';
+  const hex = /^#[0-9a-f]{6}$/i.test(value) ? value : hexTampil ?? '#ffffff';
   return (
     <Box sx={{ mb: 1.75, '&:last-child': { mb: 0.5 } }}>
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(9, 1fr)', gap: 0.5, mb: 1 }}>

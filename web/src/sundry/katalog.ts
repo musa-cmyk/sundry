@@ -1,8 +1,11 @@
 import { tools } from '@tools/index';
 import type { DefinedTool } from '@tools/defineTool';
+import { ALAT_BARU } from './daftarBaru';
+import { dwi } from './tx';
 
 /** [ikon Phosphor, kata pencarian sehari-hari] untuk setiap alat. */
 const ISI: Record<string, [string, string]> = {
+  ...Object.fromEntries(ALAT_BARU.map((a) => [a.jalur, [a.ikon, a.kata] as [string, string]])),
   'image-generic/compress': ['file-archive', 'kecil ringan perkecil kecilkan ukuran foto gambar kompres mb kb ringkas'],
   'image-generic/resize': ['resize', 'ukuran besar kecil perbesar piksel dimensi foto gambar lebar tinggi'],
   'image-generic/crop': ['crop', 'potong pangkas crop foto gambar lingkaran bulat'],
@@ -60,7 +63,7 @@ const ISI: Record<string, [string, string]> = {
   'string/url-encode-string': ['export', 'url encode persen alamat tautan link'],
   'string/url-decode-string': ['download-simple', 'url decode persen alamat tautan link'],
   'string/url-editor': ['globe', 'url alamat web parameter utm tautan link ubah'],
-  'string/bcrypt': ['fingerprint', 'hash bcrypt sandi password'],
+  'string/bcrypt': ['hash-straight', 'hash bcrypt sandi password'],
   'video/compress': ['file-archive', 'kecil perkecil kecilkan kompres video ringan ukuran wa whatsapp status mb'],
   'video/trim': ['scissors', 'potong ambil bagian durasi pendek video cuplik'],
   'video/merge-video': ['arrows-merge', 'gabung sambung satukan video'],
@@ -141,7 +144,7 @@ const ISI: Record<string, [string, string]> = {
 
 export type Kategori =
   | 'gambar' | 'pdf' | 'teks' | 'video' | 'audio' | 'waktu'
-  | 'angka' | 'daftar' | 'csv' | 'json' | 'xml';
+  | 'angka' | 'keamanan' | 'daftar' | 'teknis';
 
 export const KATEGORI: { id: Kategori; ikon: string; nama: [string, string] }[] = [
   { id: 'gambar', ikon: 'image', nama: ['Gambar', 'Images'] },
@@ -151,18 +154,19 @@ export const KATEGORI: { id: Kategori; ikon: string; nama: [string, string] }[] 
   { id: 'audio', ikon: 'music-notes', nama: ['Audio', 'Audio'] },
   { id: 'waktu', ikon: 'clock', nama: ['Waktu', 'Time'] },
   { id: 'angka', ikon: 'hash', nama: ['Angka', 'Numbers'] },
+  { id: 'keamanan', ikon: 'shield-check', nama: ['Keamanan', 'Security'] },
   { id: 'daftar', ikon: 'list-bullets', nama: ['Daftar', 'Lists'] },
-  { id: 'csv', ikon: 'file-csv', nama: ['CSV', 'CSV'] },
-  { id: 'json', ikon: 'brackets-curly', nama: ['JSON', 'JSON'] },
-  { id: 'xml', ikon: 'brackets-angle', nama: ['XML', 'XML'] }
+  { id: 'teknis', ikon: 'wrench', nama: ['Teknis', 'Technical'] }
 ];
 
 const ASAL: Record<string, Kategori> = {
   'image-generic': 'gambar', png: 'gambar', pdf: 'pdf', string: 'teks',
   video: 'video', gif: 'video', audio: 'audio', time: 'waktu',
-  number: 'angka', list: 'daftar', csv: 'csv', json: 'json', xml: 'xml'
+  number: 'angka', list: 'daftar', csv: 'teknis', json: 'teknis', xml: 'teknis', keamanan: 'keamanan', teknis: 'teknis'
 };
 const PENGECUALIAN: Record<string, Kategori> = {
+  'string/password-generator': 'keamanan',
+  'string/bcrypt': 'keamanan',
   'converters/convert-to-jpg': 'gambar',
   'converters/convert-to-webp': 'gambar',
   'converters/video-to-gif': 'video',
@@ -220,7 +224,7 @@ export function alatUntuk(mime: string, nama: string, banyak: boolean): Alat[] {
     return punya(
       banyak
         ? /^(image-generic\/(compress|resize|rotate|watermark)|converters\/convert-to|pdf\/convert-to-pdf|gif\/images)/
-        : /^(image-generic\/(?!qr-code)|png\/|converters\/convert-to|pdf\/convert-to-pdf)/
+        : /^(image-generic\/(?!qr-code|kode-warna)|png\/|converters\/convert-to|pdf\/convert-to-pdf)/
     ).filter((a) =>
       a.jalur === 'png/compress-png'
         ? mime === 'image/png'
@@ -247,3 +251,7 @@ export function alatUntuk(mime: string, nama: string, banyak: boolean): Alat[] {
     /^(string\/(?!password)|list\/|number\/(sum|number-to-words))/
   );
 }
+
+/** Kategori yang panjang dibagi menurut jenis datanya. */
+const BAGIAN: Record<string, string> = { csv: 'CSV', json: 'JSON', xml: 'XML' };
+export const bagianAlat = (a: Alat): string => (a.kategori === 'teknis' ? BAGIAN[a.jalur.split('/')[0]] ?? dwi('Umum', 'General') : '');

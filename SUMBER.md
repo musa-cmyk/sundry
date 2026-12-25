@@ -1,8 +1,8 @@
 # Kode sumber komponen GPL dan LGPL
 
-*Source code of the GPL and LGPL components shipped in Sundry.*
+*Source code of the GPL and LGPL components shipped in Olahin.*
 
-Beberapa mesin di dalam APK Sundry sudah berbentuk biner (WebAssembly atau JavaScript hasil kompilasi).
+Beberapa mesin di dalam APK Olahin sudah berbentuk biner (WebAssembly atau JavaScript hasil kompilasi).
 Kode sumber persis untuk versi yang dipakai tersedia di sini, gratis:
 
 **[Arsip kode sumber: rilis `sumber-1`](https://github.com/musa-cmyk/sundry/releases/tag/sumber-1)**
@@ -45,8 +45,8 @@ Dipakai untuk membuka foto HEIC dari iPhone. Diambil apa adanya dari paket npm `
 - [strukturag/libde265](https://github.com/strukturag/libde265) tag `v1.0.16`
 
 **Mengganti dengan versi Anda sendiri:** bangun libheif sesuai README `heic-to`, taruh hasilnya di `web/node_modules/heic-to`, lalu bangun APK.
-Semua kode Sundry terbuka, jadi APK dengan pustaka pengganti bisa dibangun siapa saja.
+Semua kode Olahin terbuka, jadi APK dengan pustaka pengganti bisa dibangun siapa saja.
 
-## Sundry sendiri
+## Olahin sendiri
 
 Kode sumber setiap versi APK adalah tag dengan nomor yang sama di repo ini, misalnya APK v1.0.5 dibangun dari tag `v1.0.5`.

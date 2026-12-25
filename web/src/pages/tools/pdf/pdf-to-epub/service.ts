@@ -76,7 +76,7 @@ export async function convertPdfToEpub(pdfFile: File): Promise<File> {
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="2.0">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:title>${bookTitle}</dc:title>
-    <dc:creator>Sundry</dc:creator>
+    <dc:creator>Olahin</dc:creator>
     <dc:identifier id="bookid">${Date.now()}</dc:identifier>
     <dc:language>${dwi('id', 'en')}</dc:language>
   </metadata>

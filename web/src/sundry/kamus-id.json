@@ -17,7 +17,7 @@
  "American Wire Gauge": "American Wire Gauge",
  "Diameter": "Diameter",
  "Area": "Luas",
- "OmniTools": "Sundry",
+ "OmniTools": "Olahin",
  "Change the CSV Delimiter to a Semicolon": "Ganti pemisah CSV menjadi titik koma",
  "In this example, we change the column separator to the semicolon separator in a CSV file containing data about countries, their populations, and population densities. As you can see, the input CSV file uses the standard commas as separators. After specifying this delimiter in the source CSV options, we set a new CSV delimiter for the output file to a semicolon, resulting in a new CSV file that now uses semicolons \";\" in the output. Such CSV files with semicolons are called SSV files (semicolon-separated values files)": "Contoh ini mengganti pemisah kolom dari koma menjadi titik koma pada data negara, jumlah penduduk, dan kepadatannya.",
  "Restore a CSV File to the Standard Format": "Kembalikan CSV ke format baku",

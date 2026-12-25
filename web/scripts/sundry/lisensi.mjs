@@ -9,7 +9,9 @@ const repo = path.resolve(akar, '..');
 /** Lisensi yang boleh digabung dengan GPL-3.0-or-later. Tambah hanya setelah diperiksa. */
 const DISETUJUI = new Set([
   'MIT', 'ISC', '0BSD', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'Unlicense', 'CC0-1.0', 'Zlib', 'BlueOak-1.0.0',
-  'MPL-2.0', 'OFL-1.1', 'LGPL-3.0', 'GPL-2.0-or-later', 'GPL-3.0-or-later', 'Python-2.0', 'WTFPL', 'MIT-0'
+  'MPL-2.0', 'OFL-1.1', 'LGPL-3.0', 'GPL-2.0-or-later', 'GPL-3.0-or-later', 'Python-2.0', 'WTFPL', 'MIT-0',
+  // Lisensi bebas dari Unicode, disetujui FSF untuk digabung dengan GPL. Dipakai untuk data emoji.
+  'Unicode-3.0'
 ]);
 /** Paket yang package.json-nya kosong atau tidak baku. Isinya sudah dibaca di berkas LICENSE paketnya. */
 const DIPERIKSA = {
@@ -18,8 +20,8 @@ const DIPERIKSA = {
   'dom-walk': 'MIT',
   rgbcolor: 'MIT'
 };
-/** Hanya dipakai saat membangun atau menguji, tidak ikut di dalam APK. */
-const TIDAK_IKUT = /^(@types\/|type-fest$|typescript$|vite$|vitest$)/;
+/** Hanya dipakai saat membangun atau menguji, atau oleh perintah terminal bawaan paketnya (argparse di markdown-it). Tidak ikut di dalam APK. */
+const TIDAK_IKUT = /^(@types\/|type-fest$|typescript$|vite$|vitest$|argparse$)/;
 
 const urai = (teks) => {
   const t = String(teks).replace(/[()]/g, '').trim();
@@ -61,6 +63,10 @@ if (i > 0) for (const t of JSON.parse(fs.readFileSync(process.argv[i + 1], 'utf8
   daftar.set('~' + t.nama, t);
 }
 
+const rakitan = path.join(akar, 'dist/assets');
+if (fs.existsSync(rakitan) && fs.readdirSync(rakitan).some((f) => f.endsWith('.js') && fs.readFileSync(path.join(rakitan, f), 'utf8').includes('ArgumentParser')))
+  salah.push('argparse ikut terbungkus di dalam APK: PSF-2.0');
+
 if (salah.length) {
   console.error('\nLISENSI BELUM DISETUJUI:\n  ' + salah.join('\n  ') + '\nPeriksa dulu, lalu ganti paketnya atau tambahkan di scripts/sundry/lisensi.mjs.\n');
   process.exit(1);
@@ -70,8 +76,8 @@ const urut = [...daftar.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([
 const garis = '='.repeat(88);
 const teks = [
   'LISENSI KOMPONEN PIHAK KETIGA / THIRD-PARTY LICENSES',
-  'Sundry: https://github.com/musa-cmyk/sundry',
-  'Kode sumber komponen GPL dan LGPL: lihat SUMBER.md di repo Sundry.',
+  'Olahin: https://github.com/musa-cmyk/sundry',
+  'Kode sumber komponen GPL dan LGPL: lihat SUMBER.md di repo Olahin.',
   '', ...urut.map((x) => `${garis}\n${x.nama}${x.versi ? ' ' + x.versi : ''}\nLisensi: ${x.lisensi}\n${x.situs ?? ''}\n${garis}\n\n${x.teks}\n`)
 ].join('\n');
 fs.writeFileSync(path.join(repo, 'THIRD_PARTY_LICENSES.txt'), teks);

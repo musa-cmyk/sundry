@@ -3,9 +3,9 @@
 
     <!-- Hanya untuk lonceng info dan pembaruan aplikasi. Alat-alatnya tidak memakai internet. -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <!-- "Perbarui sekarang": membuka pemasang Android untuk pembaruan Sundry sendiri -->
+    <!-- "Perbarui sekarang": membuka pemasang Android untuk pembaruan Olahin sendiri -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- Hanya Android 8 dan 9; versi yang lebih baru menyimpan ke Download/Sundry tanpa izin. -->
+    <!-- Hanya Android 8 dan 9; versi yang lebih baru menyimpan ke Download/Olahin tanpa izin. -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
 
     <application

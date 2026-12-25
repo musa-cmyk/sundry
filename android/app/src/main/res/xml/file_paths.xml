@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-path name="unduhan" path="Download/Sundry/" />
+    <external-path name="unduhan" path="Download/Olahin/" />
+    <external-path name="unduhan_lama" path="Download/Sundry/" />
     <cache-path name="update" path="update/" />
     <cache-path name="bagikan" path="bagikan/" />
     <cache-path name="hasil" path="hasil/" />

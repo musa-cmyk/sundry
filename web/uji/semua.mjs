@@ -1,6 +1,7 @@
 // Mencoba setiap alat dengan berkas nyata di Chrome tanpa internet, lalu menyimpan hasilnya untuk diperiksa periksa.py.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { buka } from './alat.mjs';
 
 const B = (n) => path.join(import.meta.dirname, 'berkas', n);
@@ -14,15 +15,29 @@ const BERKAS = {
   'pdf/merge-pdf': ['dokumen.pdf', 'dokumen.pdf'], 'video/merge-video': ['video.mp4', 'video.mp4'], 'audio/merge-audio': ['audio.mp3', 'audio.mp3'],
   'video/add-audio': ['video.mp4', 'audio.mp3'], 'pdf/convert-to-pdf': ['foto.jpg', 'logo.png']
 };
-const BAWAAN = { image: 'foto.jpg', pdf: 'dokumen.pdf', video: 'video.mp4', audio: 'audio.mp3' };
+const BAWAAN = { sidik: 'dokumen.pdf', image: 'foto.jpg', pdf: 'dokumen.pdf', video: 'video.mp4', audio: 'audio.mp3' };
 const TEKS = {
   'list/sort': 'jeruk,apel,mangga,apel', 'list/shuffle': 'a,b,c,d', 'list/find-unique': 'apel,jeruk,apel', 'list/find-most-popular': 'apel,jeruk,apel', 'list/rotate': 'a,b,c',
   'json/json-comparison': '{"a":1}',
   'string/bcrypt': 'rahasia', 'string/to-morse': 'SOS', 'string/uppercase': 'halo dunia', 'string/censor': 'kata jelek', 'string/hidden-character-detector': 'a\u202eb',
   'number/number-to-words': '1250000', 'number/sum': '10\n20\n12.5', 'xml/xml-validator': '<a><b/></a>', 'xml/xml-beautifier': '<a><b>1</b></a>', 'string/url-editor': 'https://contoh.id/a?x=1&y=2',
+  'string/gaya-huruf': 'Nama lengkap siswa', 'string/teks-biner': 'Hai 😀', 'string/telepon': '0812-3456-7890\n6281234567891\n123',
+  'string/markdown': '# Judul\n\nTulisan **tebal**.\n\n<script>alert(1)</script>', 'keamanan/kunci-teks': 'rahasia سلام 🌙',
+  'keamanan/safelinks': 'https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcontoh.id%2Fsurat&data=x',
   'number/byte-converter': '5\n10', 'string/text-compare': 'satu dua'
 };
+const ketik = (...isi) => async (p) => {
+  const k = await p.$$('#tool [data-kolom]');
+  for (const [i, v] of isi.entries()) if (v !== null) { await k[i].focus(); await k[i].evaluate((e) => e.select()); await p.keyboard.press('Backspace'); await k[i].type(v); }
+};
+const tekan = async (p, teks) => { for (const e of await p.$$('#tool button, #tool [role=radio]')) if ((await e.evaluate((x) => x.innerText.trim())) === teks) return e.click(); throw new Error('tombol tidak ada: ' + teks); };
 const LANGKAH = {
+  'number/persen': ketik('150.000', '20'), 'number/rumus': ketik('(25.000 × 3) + 10%'), 'number/suhu': ketik('100'), 'number/romawi': ketik('2026'), 'number/basis': ketik('255'),
+  'time/stopwatch': async (p) => { await p.click('#utama'); await new Promise((s) => setTimeout(s, 1200)); await p.click('#utama'); },
+  'time/perkiraan-selesai': ketik('25', '3', '10', '19.30'), 'time/format-tanggal': ketik('25 Desember 2026 14.30'),
+  'string/ejaan-radio': ketik('AD 43'), 'string/emoji': async (p) => { await ketik('ketawa')(p); }, 'image-generic/kode-warna': ketik('biru tua'),
+  'keamanan/kekuatan-sandi': ketik('kuda-baterai-jendela-awan'), 'keamanan/kunci-teks': ketik('sandi uji'),
+  'keamanan/otp': ketik('JBSW Y3DP EHPK 3PXP'), 'keamanan/sidik': async (p) => { await p.waitForSelector('#hasil', { timeout: 30000 }); await p.type('[data-cocok]', createHash('sha256').update(fs.readFileSync(B('dokumen.pdf'))).digest('hex').toUpperCase()); },
   'pdf/protect-pdf': async (p) => { for (const e of await p.$$('input[type=password]')) await e.type('Rahasia123'); },
   'pdf/split-pdf': async (p) => { await (await p.$('#tool .MuiTextField-root input')).type('1,3-4'); },
   'string/url-editor': async (p) => { for (const e of await p.$$('#tool button')) if (/Uraikan/.test(await e.evaluate((x) => x.innerText))) await e.click(); },
@@ -42,7 +57,7 @@ async function isiAngka(p) {
 const b = await buka();
 let p = await b.halaman();
 const daftar = [];
-for (const k of ['gambar', 'pdf', 'teks', 'video', 'audio', 'waktu', 'angka', 'daftar', 'csv', 'json', 'xml']) {
+for (const k of ['gambar', 'pdf', 'teks', 'video', 'audio', 'waktu', 'angka', 'keamanan', 'daftar', 'teknis']) {
   await p.goto(`${b.dasar}/kategori/${k}`, { waitUntil: 'networkidle0' });
   daftar.push(...(await p.$$eval('[data-alat]', (e) => e.map((x) => x.dataset.alat))));
 }
@@ -65,8 +80,8 @@ for (const alat of daftar.filter((a) => !saring || saring.test(a))) {
       const kotak = await p.$$('[data-testid=text-input]');
       for (const [i, k] of kotak.entries()) { await k.click(); await k.evaluate((e, v) => { const s = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; s.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); }, TEKS[alat] + (i && alat !== 'json/json-comparison' ? ' tiga' : i ? ' ' : '')); }
     } else {
-      const lipat = await p.$$('.MuiAccordionSummary-root');
-      if (lipat[0]) { await lipat[0].evaluate((e) => e.click()); await new Promise((s) => setTimeout(s, 350)); }
+      const lipat = await p.evaluateHandle(() => [...document.querySelectorAll('.MuiAccordionSummary-root')].find((e) => /^(Contoh|Examples)/.test(e.innerText.trim())) ?? null);
+      if (lipat.asElement()) { await lipat.asElement().evaluate((e) => e.click()); await new Promise((s) => setTimeout(s, 350)); }
       const c = await p.$('[data-contoh="0"]');
       if (c) await c.evaluate((e) => e.click());
       r.contoh = !!c;
@@ -90,7 +105,8 @@ for (const alat of daftar.filter((a) => !saring || saring.test(a))) {
       }, { timeout: +(process.env.BATAS ?? 60000) });
       await new Promise((s) => setTimeout(s, 500));
       r.angka = await p.$$eval('#tool input[type=number]', (e) => e.map((x) => x.value)).catch(() => []);
-      r.teks = await p.evaluate(() => [...document.querySelectorAll('[data-testid=text-result]')].map((e) => e.value).join('\n---\n') || document.querySelector('#hasil')?.innerText?.slice(0, 400));
+      r.teks = await p.evaluate(() => [...document.querySelectorAll('[data-testid=text-result]')].map((e) => e.value).join('\n---\n') || document.querySelector('#hasil')?.innerText?.slice(0, 3000));
+      r.tampil = await p.evaluate(() => document.querySelector('#tool')?.innerText.slice(0, 3000));
       const s = await p.$('#simpan:not([disabled])');
       if (s) {
         await s.evaluate((e) => e.click());

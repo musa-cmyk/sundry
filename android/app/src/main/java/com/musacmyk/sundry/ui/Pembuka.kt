@@ -42,7 +42,7 @@ private val KUNING = Color(0xFFFFC94A)
 private const val LAMA = 1500
 
 /**
- * Empat bentuk yang tercecer berkumpul menjadi tanda Sundry ("aneka barang kecil"), lalu namanya muncul.
+ * Empat bentuk yang tercecer berkumpul menjadi tanda Olahin ("aneka barang kecil"), lalu namanya muncul.
  * Ketukan melewatinya. Kalau animasi dimatikan di pengaturan HP, hanya gambar akhirnya yang tampil sebentar.
  */
 @Composable

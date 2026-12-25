@@ -1,3 +1,4 @@
+import { acakBulat } from 'sundry/alat/acak';
 import { InitialValuesType, RandomPortResult, PortRange } from './types';
 
 // Standard port ranges according to IANA
@@ -84,7 +85,7 @@ export function generateRandomPorts(
 
     // Shuffle the available ports
     for (let i = availableArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = acakBulat(i + 1);
       [availableArray[i], availableArray[j]] = [
         availableArray[j],
         availableArray[i]
@@ -119,7 +120,7 @@ export function generateRandomPorts(
  * Generate a single random port within the specified range
  */
 function generateRandomPort(min: number, max: number): number {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  return acakBulat(max - min + 1) + min;
 }
 
 /**

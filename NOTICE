@@ -1,4 +1,4 @@
-Sundry
+Olahin (dulu / formerly Sundry)
 Copyright (C) 2026 musa-cmyk · Ruang Digital
 SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -39,13 +39,13 @@ Catatan / Note
 ------------------------------------------------------------------------------------------
 Asal kode / Origin
 ------------------------------------------------------------------------------------------
-Sundry berbasis OmniTools (https://github.com/iib0011/omni-tools),
+Olahin berbasis OmniTools (https://github.com/iib0011/omni-tools),
 Copyright (c) 2024 Ibrahima Gaye Coulibaly, lisensi MIT. Teks lisensi aslinya ada di web/LICENSE.
-Sundry adalah proyek terpisah dan tidak berafiliasi dengan atau didukung oleh OmniTools.
+Olahin adalah proyek terpisah dan tidak berafiliasi dengan atau didukung oleh OmniTools.
 
-Sundry is based on OmniTools (https://github.com/iib0011/omni-tools),
+Olahin is based on OmniTools (https://github.com/iib0011/omni-tools),
 Copyright (c) 2024 Ibrahima Gaye Coulibaly, MIT licence. Its original licence text is in web/LICENSE.
-Sundry is a separate project, not affiliated with or endorsed by OmniTools.
+Olahin is a separate project, not affiliated with or endorsed by OmniTools.
 
 Komponen lain / Other components: THIRD_PARTY_LICENSES.txt (dibuat saat build, tampil di
 Tentang > Lisensi komponen). Kode sumber komponen GPL dan LGPL: SUMBER.md.

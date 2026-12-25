@@ -1,3 +1,4 @@
+import { acakBulat, acakPecahan } from 'sundry/alat/acak';
 import { InitialValuesType, RandomNumberResult } from './types';
 
 /**
@@ -154,7 +155,7 @@ function buildUniqueDomain(
  */
 function shuffle(array: number[]): void {
   for (let i = array.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = acakBulat(i + 1);
 
     [array[i], array[j]] = [array[j], array[i]];
   }
@@ -170,11 +171,11 @@ function generateRandomNumber(
 ): number {
   if (allowDecimals) {
     return Number(
-      (Math.random() * (max - min) + min).toFixed(DECIMAL_PRECISION)
+      (acakPecahan() * (max - min) + min).toFixed(DECIMAL_PRECISION)
     );
   }
 
-  return Math.floor(Math.random() * (max - min + 1)) + min;
+  return acakBulat(Math.floor(max) - Math.ceil(min) + 1) + Math.ceil(min);
 }
 
 /**

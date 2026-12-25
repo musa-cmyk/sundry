@@ -33,7 +33,7 @@ export function LembarTersimpan() {
         <Box sx={{ display: 'flex', gap: 1.5, alignItems: 'center' }}>
           <Box sx={{ color: 'success.main' }}><Ikon nama="check-circle" ukuran={28} /></Box>
           <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h3">{dwi('Tersimpan di Download/Sundry', 'Saved to Download/Sundry')}</Typography>
+            <Typography variant="h3">{dwi('Tersimpan di Download/Olahin', 'Saved to Download/Olahin')}</Typography>
             <Typography variant="body2" color="text.secondary" noWrap>{t?.nama}</Typography>
           </Box>
         </Box>
