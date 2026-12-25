@@ -98,7 +98,7 @@ class Halaman:
         time.sleep(2)
         if s.js("!!document.querySelector('#proses')"):
             s.tunggu("!document.querySelector('#proses').disabled", 15); s.js("document.querySelector('#proses').click()"); time.sleep(1)
-        return s.tunggu("""!document.querySelector('#hasil [role=status]') && ([...document.querySelectorAll('[data-ada-hasil]')].some(x => x.dataset.adaHasil === 'true')
+        return s.tunggu("""!document.querySelector('#hasil [role=status]:not([data-benar])') && ([...document.querySelectorAll('[data-ada-hasil]')].some(x => x.dataset.adaHasil === 'true')
           || [...document.querySelectorAll('[data-testid=text-result]')].some(x => x.value))""", detik)
     def simpan(s):
         lama = set(unduhan())
@@ -268,7 +268,9 @@ def tulis(*isi): return h.js("(" + """(isi) => { const k = [...document.querySel
   isi.forEach((v, i) => { const e = k[i], s = Object.getOwnPropertyDescriptor(e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set; s.call(e, v); e.dispatchEvent(new Event('input', {bubbles: true})); }); return k.length }""" + f")({json.dumps(isi)})")
 def isi(): return h.js("[...document.querySelectorAll('[data-testid=text-result]')].map(e => e.value).join('\\n') || document.querySelector('#hasil')?.innerText || ''")
 for jalur, masuk, harap in (("number/persen", ("150.000", "20"), "120.000"), ("number/rumus", ("(25.000 × 3) + 10%",), "82.500"), ("time/format-tanggal", ("25 Desember 2026 14.30",), "Jumat, 25 Desember 2026"),
-        ("string/telepon", ("0812-3456-7890",), "+62 812"), ("string/teks-biner", ("Hai",), "01001000 01100001 01101001"), ("string/emoji", ("kucing",), "🐈"), ("image-generic/kode-warna", ("merah",), "#FF0000"), ("keamanan/otp", ("JBSW Y3DP EHPK 3PXP",), "Kode sekarang")):
+        ("string/telepon", ("0812-3456-7890",), "+62 812"), ("string/teks-biner", ("Hai",), "01001000 01100001 01101001"), ("string/emoji", ("kucing",), "🐈"), ("image-generic/kode-warna", ("merah",), "#FF0000"), ("keamanan/otp", ("JBSW Y3DP EHPK 3PXP",), "Kode sekarang"),
+        ("teknis/ubah-data", ("nip: 198503152010011002",), '"nip": 198503152010011002'), ("teknis/regex", ("\\d+", "kelas 4", "5"), "kelas 5"), ("teknis/sql", ("select a from b",), "SELECT"), ("teknis/mac", ("00:03:93:12:34:56",), "Apple"),
+        ("teknis/docker-compose", ("docker run -p 80:80 nginx",), "image: nginx"), ("teknis/jwt", ("eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLCJleHAiOjEzMDA4MTkzODB9.x",), "sudah habis"), ("teknis/ipv4", ("10.0.5.7/20",), "10.0.15.255"), ("teknis/info-perangkat", (), "14")):
     h.log = []; h.buka(jalur); tulis(*masuk); time.sleep(2); t = isi(); cek(jalur, harap in t, repr(t[:120])); foto("9b-" + jalur.replace("/", "-"))
 h.buka("keamanan/kunci-teks"); tulis("rahasia 🌙", "sandi uji"); h.proses(60); kunci = isi(); cek("teks terkunci", kunci.startswith("OLAHIN1.600000."), kunci[:60])
 h.js("document.querySelector('[data-pilih=buka]').click()"); time.sleep(1); tulis(kunci, "sandi uji"); h.proses(60); cek("teks terbuka lagi", isi() == "rahasia 🌙", repr(isi()))

@@ -23,6 +23,9 @@ const TEKS = {
   'number/number-to-words': '1250000', 'number/sum': '10\n20\n12.5', 'xml/xml-validator': '<a><b/></a>', 'xml/xml-beautifier': '<a><b>1</b></a>', 'string/url-editor': 'https://contoh.id/a?x=1&y=2',
   'string/gaya-huruf': 'Nama lengkap siswa', 'string/teks-biner': 'Hai 😀', 'string/telepon': '0812-3456-7890\n6281234567891\n123',
   'string/markdown': '# Judul\n\nTulisan **tebal**.\n\n<script>alert(1)</script>', 'keamanan/kunci-teks': 'rahasia سلام 🌙',
+  'teknis/ubah-data': 'nama: Budi\nnip: 198503152010011002\nnilai: [90, 85]', 'teknis/karakter-html': '<b>Halo & "apa"</b>',
+  'teknis/jwt': 'eyJ0eXAiOiJKV1QiLA0KICJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqb2UiLA0KICJleHAiOjEzMDA4MTkzODAsDQogImh0dHA6Ly9leGFtcGxlLmNvbS9pc19yb290Ijp0cnVlfQ.dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk',
+  'teknis/regex': 'Lahir 2015-03-12 dan 2016-07-01', 'teknis/sql': "select nama,nilai from siswa where kelas='4A' order by nama", 'teknis/docker-compose': 'docker run -d --name web -p 8080:80 nginx',
   'keamanan/safelinks': 'https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fcontoh.id%2Fsurat&data=x',
   'number/byte-converter': '5\n10', 'string/text-compare': 'satu dua'
 };
@@ -36,6 +39,9 @@ const LANGKAH = {
   'time/stopwatch': async (p) => { await p.click('#utama'); await new Promise((s) => setTimeout(s, 1200)); await p.click('#utama'); },
   'time/perkiraan-selesai': ketik('25', '3', '10', '19.30'), 'time/format-tanggal': ketik('25 Desember 2026 14.30'),
   'string/ejaan-radio': ketik('AD 43'), 'string/emoji': async (p) => { await ketik('ketawa')(p); }, 'image-generic/kode-warna': ketik('biru tua'),
+  'teknis/regex': async (p) => { await ketik('(\\d{4})-(\\d\\d)', '$2/$1')(p); await p.waitForFunction(() => document.querySelector('#hasil')?.innerText.length > 3); },
+  'teknis/basic-auth': ketik('Aladdin', 'open sesame'), 'teknis/kode-http': ketik('404'), 'teknis/mime': ketik('docx'), 'teknis/ipv4': ketik('10.0.5.7/20'), 'teknis/chmod': ketik('640'), 'teknis/contekan-git': ketik('batalkan'),
+  'teknis/mac': async (p) => { await ketik('00:03:93:12:34:56')(p); await p.waitForFunction(() => /Apple/.test(document.querySelector('#hasil')?.innerText), { timeout: 15000 }); },
   'keamanan/kekuatan-sandi': ketik('kuda-baterai-jendela-awan'), 'keamanan/kunci-teks': ketik('sandi uji'),
   'keamanan/otp': ketik('JBSW Y3DP EHPK 3PXP'), 'keamanan/sidik': async (p) => { await p.waitForSelector('#hasil', { timeout: 30000 }); await p.type('[data-cocok]', createHash('sha256').update(fs.readFileSync(B('dokumen.pdf'))).digest('hex').toUpperCase()); },
   'pdf/protect-pdf': async (p) => { for (const e of await p.$$('input[type=password]')) await e.type('Rahasia123'); },
@@ -96,7 +102,7 @@ for (const alat of daftar.filter((a) => !saring || saring.test(a))) {
       r.ok = true; r.teks = 'editor terbuka';
     } else {
       await p.waitForFunction(() => {
-        if (document.querySelector('#hasil [role=status]')) return false;
+        if (document.querySelector('#hasil [role=status]:not([data-benar])')) return false;
         const h = [...document.querySelectorAll('[data-ada-hasil]')];
         if (h.length) return h.some((x) => x.dataset.adaHasil === 'true');
         const x = [...document.querySelectorAll('[data-testid=text-result]')];

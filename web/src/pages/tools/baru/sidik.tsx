@@ -1,12 +1,10 @@
-import { Box, Button, ButtonBase, LinearProgress, TextField, Typography } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
+import { Box, Button, LinearProgress, TextField, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
 import ToolTextInput from '@components/input/ToolTextInput';
-import { Alat, BarisSalin, Benar, Galat, Kolom, MONO, Pilihan, usePesan } from 'sundry/Alat';
-import { Ikon } from 'sundry/Ikon';
+import { Alat, BarisSalin, Benar, Galat, Kolom, MONO, Pilihan, PilihBerkas, usePesan } from 'sundry/Alat';
 import { JENIS_SIDIK, lemah, type JenisSidik } from 'sundry/alat/keamanan';
 import type { Jawab, Tugas } from 'sundry/alat/sidik.worker';
 import { panggil } from 'sundry/native';
-import { ukuranTeks } from 'sundry/berkas';
 import { dwi } from 'sundry/tx';
 
 const aturLayar = (ya: boolean) => void panggil('sibuk', { ya }).catch(() => {});
@@ -18,7 +16,6 @@ export default function Sidik() {
   const [lengkap, setLengkap] = useState(false);
   const [hasil, setHasil] = useState<Partial<Record<JenisSidik, string>> | null>(null);
   const [maju, setMaju] = useState<number | null>(null);
-  const pilih = useRef<HTMLInputElement>(null);
   const galat = usePesan();
   const besar = asal === 'berkas' && !!berkas && berkas.size > BESAR;
 
@@ -48,16 +45,9 @@ export default function Sidik() {
     <Alat>
       <Pilihan label={dwi('Yang diperiksa', 'What to check')} nilai={asal} pilih={setAsal} isi={[['berkas', dwi('Berkas', 'File')], ['teks', dwi('Teks', 'Text')], ['hmac', dwi('Teks dengan kunci (HMAC)', 'Text with a key (HMAC)')]]} />
       {asal === 'berkas' ? (
-        <ButtonBase onClick={() => pilih.current?.click()} sx={{ width: '100%', justifyContent: 'flex-start', textAlign: 'left', gap: 1.75, p: 1.75, borderRadius: 3.5, border: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
-          <Box sx={{ color: 'primary.main' }}><Ikon nama="folder-open" ukuran={26} /></Box>
-          <Box sx={{ minWidth: 0, flex: 1 }}>
-            <Typography variant="h3" noWrap>{berkas?.name ?? dwi('Pilih berkas', 'Choose a file')}</Typography>
-            <Typography variant="body2" color="text.secondary">{berkas ? ukuranTeks(berkas.size) : dwi('Berkas apa pun. Tidak dikirim ke mana pun.', 'Any file. It never leaves your phone.')}</Typography>
-          </Box>
-        </ButtonBase>
+        <PilihBerkas berkas={berkas} pilih={setBerkas} />
       ) : <ToolTextInput title={dwi('Teks', 'Text')} value={teks} onChange={setTeks} />}
       {asal === 'hmac' && <Kolom kode label={dwi('Kunci', 'Key')} nilai={kunci} ubah={setKunci} />}
-      <input ref={pilih} hidden type="file" data-masukan="sidik" onChange={(e) => { setBerkas(e.target.files?.[0] ?? null); e.target.value = ''; }} />
       {maju !== null && (
         <Box role="status"><Typography sx={{ mb: 1 }}>{dwi('Membaca berkas…', 'Reading the file…')} {Math.round(maju * 100)}%</Typography><LinearProgress variant="determinate" value={maju * 100} sx={{ height: 8, borderRadius: 4 }} /></Box>
       )}

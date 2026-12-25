@@ -1,9 +1,9 @@
 /** Bagian tampilan bersama untuk alat buatan Olahin: hasil langsung saat mengetik, tombol Salin besar. */
 import { Box, Button, ButtonBase, TextField, type TextFieldProps, Typography } from '@mui/material';
-import { ReactNode, useContext } from 'react';
+import { ReactNode, useContext, useRef } from 'react';
 import { CustomSnackBarContext } from '../contexts/CustomSnackBarContext';
 import { Ikon } from './Ikon';
-import { salinTeks } from './berkas';
+import { salinTeks, ukuranTeks } from './berkas';
 import { dwi, pesanGalat } from './tx';
 
 /** Yang tampil dipotong supaya layar tidak tersendat; yang disalin tetap utuh. */
@@ -121,7 +121,7 @@ export const Galat = ({ children }: { children: ReactNode }) => (
   </Box>
 );
 export const Benar = ({ children }: { children: ReactNode }) => (
-  <Box role="status" sx={{ display: 'flex', gap: 1, color: 'success.main', py: 0.5 }}>
+  <Box role="status" data-benar sx={{ display: 'flex', gap: 1, color: 'success.main', py: 0.5 }}>
     <Box sx={{ pt: 0.2 }}><Ikon nama="check-circle" ukuran={20} /></Box><Typography fontWeight={600}>{children}</Typography>
   </Box>
 );
@@ -131,3 +131,42 @@ export const Catatan = ({ children }: { children: ReactNode }) => (
 export const Berjajar = ({ children, kolom = '1fr 1fr' }: { children: ReactNode; kolom?: string }) => (
   <Box sx={{ display: 'grid', gridTemplateColumns: kolom, gap: 1.25, '& > *': { minWidth: 0 } }}>{children}</Box>
 );
+
+/** Tombol besar untuk memilih berkas apa pun. */
+export function PilihBerkas({ berkas, pilih }: { berkas: File | null; pilih: (f: File | null) => void }) {
+  const r = useRef<HTMLInputElement>(null);
+  return (
+    <>
+      <ButtonBase onClick={() => r.current?.click()} sx={{ width: '100%', justifyContent: 'flex-start', textAlign: 'left', gap: 1.75, p: 1.75, borderRadius: 3.5, border: 1, borderColor: 'divider', bgcolor: 'background.paper' }}>
+        <Box sx={{ color: 'primary.main' }}><Ikon nama="folder-open" ukuran={26} /></Box>
+        <Box sx={{ minWidth: 0, flex: 1 }}>
+          <Typography variant="h3" noWrap>{berkas?.name ?? dwi('Pilih berkas', 'Choose a file')}</Typography>
+          <Typography variant="body2" color="text.secondary">{berkas ? ukuranTeks(berkas.size) : dwi('Berkas apa pun. Tidak dikirim ke mana pun.', 'Any file. It never leaves your phone.')}</Typography>
+        </Box>
+      </ButtonBase>
+      <input ref={r} hidden type="file" data-masukan="sidik" onChange={(e) => { pilih(e.target.files?.[0] ?? null); e.target.value = ''; }} />
+    </>
+  );
+}
+
+/** Daftar yang bisa dicari. Seluruh barisnya bisa diketuk untuk menyalin. */
+export function DaftarSalin({ isi }: { isi: { judul: string; isi: string; salin: string; kode?: boolean; kepala?: string }[] }) {
+  const s = useSalin();
+  return (
+    <Box id="hasil" aria-live="polite">
+      {isi.map((x, i) => (
+        <Box key={x.salin + i}>
+          {x.kepala && x.kepala !== isi[i - 1]?.kepala && <Typography variant="h2" component="h2" sx={{ mt: i ? 3 : 0.5, mb: 1 }}>{x.kepala}</Typography>}
+          <ButtonBase onClick={() => s(x.salin)} aria-label={dwi(`Salin ${x.salin}`, `Copy ${x.salin}`)} sx={{ width: '100%', textAlign: 'left', gap: 1.5, py: 1.25, borderTop: 1, borderColor: 'divider' }}>
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Typography data-nilai sx={{ overflowWrap: 'anywhere', fontWeight: x.kode ? 500 : 650, ...(x.kode ? { fontFamily: MONO, fontSize: 14.5 } : {}) }}>{x.judul}</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: 'anywhere' }}>{x.isi}</Typography>
+            </Box>
+            <Box sx={{ color: 'primary.main', p: 1 }}><Ikon nama="copy" ukuran={20} /></Box>
+          </ButtonBase>
+        </Box>
+      ))}
+      {!isi.length && <Typography color="text.secondary" sx={{ py: 2 }}>{dwi('Tidak ditemukan. Coba kata lain.', 'Nothing found. Try another word.')}</Typography>}
+    </Box>
+  );
+}
