@@ -24,7 +24,7 @@ export function KepalaUtama() {
     <Box component="header" sx={{ display: 'flex', alignItems: 'center', pt: 1.25, mr: -1.25 }}>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography sx={{ fontWeight: 750, fontSize: 20, letterSpacing: '-0.03em', lineHeight: 1.1 }}>Olahin</Typography>
-        <Typography sx={{ fontSize: 11.5, color: 'text.secondary', lineHeight: 1.3 }}>by musa-cmyk</Typography>
+        <Typography sx={{ fontSize: 11.5, color: 'text.secondary', lineHeight: 1.3 }}>by musa-cmyk · <Box component="a" href="https://ruangdigital-id.vercel.app/" sx={{ color: 'inherit' }}>Ruang Digital</Box></Typography>
       </Box>
       <ButtonBase onClick={() => void gantiBahasa()} aria-label={dwi('Ganti bahasa ke Inggris', 'Switch language to Indonesian')}
         sx={{ height: 44, px: 1, borderRadius: 3, gap: 0.6, fontSize: 13.5, fontWeight: 650 }}>

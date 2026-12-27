@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.musacmyk.sundry.dwi
 import com.musacmyk.sundry.standar.StandarConfig
+import com.musacmyk.sundry.standar.kredit
 
 /** "Tentang": the app's Appropriate Legal Notices (GPL-3.0), incl. the attribution required by NOTICE. */
 @Composable
@@ -36,7 +37,7 @@ fun AboutDialog(version: String, onSupport: () -> Unit, onLicenses: () -> Unit, 
         },
         text = {
             Column(Modifier.heightIn(max = 540.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(StandarConfig.ATTRIBUTION, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+                Text(kredit(StandarConfig.ATTRIBUTION), fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
                 Text(
                     dwi("Alat harian untuk gambar, PDF, video, audio, dan teks. Semua berkas diproses di HP ini dan tidak dikirim ke mana pun. Gratis, tanpa iklan, tanpa pelacakan.",
                         "Everyday tools for images, PDF, video, audio and text. All files are processed on this phone and never sent anywhere. Free, no ads, no tracking."),
